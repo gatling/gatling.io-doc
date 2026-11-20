@@ -20,7 +20,8 @@ change, by topic, each with its default:
 - [Model endpoint and token budgets]({{< ref "/ai/server/configuration/model-endpoint" >}}): how the server calls your
   model endpoint, how many model calls run at once, and the tokens they may spend.
 - [Conversions and limits]({{< ref "/ai/server/configuration/conversions-and-limits" >}}): what a conversion may do
-  and how long it may take, the MCP endpoint and uploads, and the work and memory the server takes on.
+  and how long it may take, the MCP endpoint and uploads, HTTPS from the server itself, and the work and memory the
+  server takes on.
 - [Telemetry and logs]({{< ref "/ai/server/configuration/telemetry-and-logs" >}}): OpenTelemetry traces and the
   server's log.
 
