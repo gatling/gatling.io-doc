@@ -23,6 +23,9 @@ If you run into an issue, please contact their respective owners.
 * [Ftp plugin (Gatling 3.13)](https://github.com/fherbreteau/gatling-ftp) by François Herbreteau
 * [JDBC plugin (Gatling 3.13)](https://github.com/galax-io/gatling-jdbc-plugin) by jigarkhwar
 * [Kafka plugin (Gatling 3.13)](https://github.com/galax-io/gatling-kafka-plugin) by jigarkhwar [Gatling blog starter guide](https://gatling.io/blog/kafka-load-test)
+* [LLM streaming plugin (Gatling 3.9, 3.16)](https://github.com/MaxoPerf/load-testing-plugins/tree/main/gatling/llm) by MaxoPerf
+* [gRPC plugin, fork of phiSgr/gatling-grpc (Gatling 3.9, 3.16)](https://github.com/MaxoPerf/load-testing-plugins/tree/main/gatling/grpc) by MaxoPerf
+* [Live control helper (Gatling 3.9, 3.16)](https://github.com/MaxoPerf/load-testing-plugins/tree/main/gatling/live-control) by MaxoPerf
 
 ### Inactive
 
