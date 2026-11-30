@@ -58,6 +58,6 @@ lazy val root = rootProject
       "software.amazon.awssdk" % "secretsmanager"  % awsSdkVersion,
       "software.amazon.awssdk" % "s3"              % awsSdkVersion,
       "org.apache.activemq"    % "activemq-broker" % "6.4.0",
-      "com.nimbusds"           % "nimbus-jose-jwt" % "10.10"
+      "com.nimbusds"           % "nimbus-jose-jwt" % "10.11"
     )
   )
