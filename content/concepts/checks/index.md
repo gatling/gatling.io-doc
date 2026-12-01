@@ -192,7 +192,9 @@ For example, considering the following JSON payload:
 {{< include-code "jmesPath-Int" >}}
 
 {{< alert tip >}}
-You can use `registerJmesPathFunctions(io.burt.jmespath.function.Function*)` to register custom functions.
+You can use `registerJmesPathFunctions(io.gatling.jmespath.function.Function*)` to register [custom functions](https://github.com/gatling/jmespath-java#adding-custom-functions).
+
+Since Gatling 3.17, JMESPath support relies on [Gatling's fork of jmespath-java](https://github.com/gatling/jmespath-java): custom functions previously written against `io.burt.jmespath` must import `io.gatling.jmespath` instead.
 {{< /alert >}}
 
 #### `jsonpJmesPath`
