@@ -48,7 +48,9 @@ jobs:
 
       - name: Build JVM code samples
         run: |
-          sbt "all headerCheckAll scalafmtSbtCheck;" "test;"
+          # --server runs sbt in the foreground: the thin client leaves a background server behind,
+          # which can still write into target while it is removed
+          sbt --server "all headerCheckAll scalafmtSbtCheck;" "test;"
           # sbt 2 links its outputs into its cache, outside the paths Hugo lets Node.js read
           rm -rf target project/target
 
