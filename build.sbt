@@ -3,8 +3,6 @@ import sbt.io.ExtensionFilter
 import sbt.Keys.*
 import sbtheader.FileType
 import _root_.io.gatling.build.license.ApacheV2License
-import com.typesafe.sbt.packager.graalvmnativeimage.GraalVMNativeImagePlugin
-import com.typesafe.sbt.packager.graalvmnativeimage.GraalVMNativeImagePlugin.autoImport.*
 import org.jetbrains.sbt.kotlin.Keys.*
 
 private val gatlingVersion = "3.16.1"
@@ -86,8 +84,7 @@ lazy val checksWasm = (project in file("checks-wasm"))
   .enablePlugins(
     GatlingCompilerSettingsPlugin,
     GatlingAutomatedScalafmtPlugin,
-    AutomateHeaderPlugin,
-    GraalVMNativeImagePlugin
+    AutomateHeaderPlugin
   )
   .settings(commonSettings)
   .settings(
@@ -100,12 +97,7 @@ lazy val checksWasm = (project in file("checks-wasm"))
       "io.burt"         % "jmespath-jackson" % "0.6.0",
       "org.graalvm.sdk" % "webimage-preview" % graalVmVersion
     ),
-    graalVMNativeImageCommand :=
-      (checksWasmJavaHome.value / "bin" / (if (scala.util.Properties.isWin) "native-image.cmd" else "native-image")).getAbsolutePath,
-    // Fail early with a meaningful message, but only when building the module: other tasks, such as compile, work on any JDK 21+
-    GraalVMNativeImage / packageBin := Def.uncached {
-      (GraalVMNativeImage / packageBin).dependsOn(checkChecksWasmToolchain).value
-    },
+    // Fails early with a meaningful message, only when building the module: other tasks, such as compile, work on any JDK 21+
     checkChecksWasmToolchain := Def.uncached {
       val jdk = checksWasmJavaHome.value
       val jdkGraalVmVersion = {
@@ -123,22 +115,42 @@ lazy val checksWasm = (project in file("checks-wasm"))
         )
       }
     },
-    graalVMNativeImageOptions ++= Seq(
-      "--tool:svm-wasm",
-      // Don't start the VM when the generated JS is loaded, assets/js/check-validators.ts starts it
-      "-H:-AutoRunVM"
-    ),
-    // native-image generates <name>.js (the JavaScript glue code, that defines `GraalVM` on globalThis) and <name>.js.wasm
     buildChecksWasm := Def.uncached {
-      val nativeImageBase = fileConverter.value.toPath((GraalVMNativeImage / packageBin).value).toFile.getAbsolutePath
+      checkChecksWasmToolchain.value
+      val log = streams.value.log
+      val converter = fileConverter.value
+      val classpath = (Compile / fullClasspath).value.map(entry => converter.toPath(entry.data).toFile)
+      val mainClassName = (Compile / mainClass).value.getOrElse(sys.error("Could not find the main class of the checks WebAssembly module"))
+      val nativeImage = checksWasmJavaHome.value / "bin" / (if (scala.util.Properties.isWin) "native-image.cmd" else "native-image")
+      // native-image's working directory, where it generates its outputs
+      val outputDir = target.value / "native-image"
+      IO.createDirectory(outputDir)
+      // native-image is run directly, as sbt-native-packager passes -H:Name, an experimental option
+      val command = Seq(
+        nativeImage.getAbsolutePath,
+        "--class-path",
+        classpath.map(_.getAbsolutePath).mkString(java.io.File.pathSeparator),
+        "--tool:svm-wasm",
+        "-H:+UnlockExperimentalVMOptions",
+        // Don't start the VM when the generated JS is loaded, assets/js/check-validators.ts starts it
+        "-H:-AutoRunVM",
+        "-H:-UnlockExperimentalVMOptions",
+        "-o",
+        "gatling-checks",
+        mainClassName
+      )
+      log.info(s"Running ${command.mkString(" ")}")
+      val exitCode = scala.sys.process.Process(command, outputDir).!(scala.sys.process.ProcessLogger(log.info(_), log.warn(_)))
+      if (exitCode != 0) sys.error(s"native-image failed with exit code $exitCode")
+      // native-image generates <name>.js (the JavaScript glue code, that defines `GraalVM` on globalThis) and <name>.js.wasm
       val targetDir = (LocalRootProject / baseDirectory).value / "assets" / "wasm"
       val copies = Seq(
-        file(s"$nativeImageBase.js") -> targetDir / "gatling-checks.js",
-        file(s"$nativeImageBase.js.wasm") -> targetDir / "gatling-checks.wasm"
+        outputDir / "gatling-checks.js" -> targetDir / "gatling-checks.js",
+        outputDir / "gatling-checks.js.wasm" -> targetDir / "gatling-checks.wasm"
       )
       // copy, don't link: sbt 2 outputs live in its cache, outside the paths Hugo can read
       copies.foreach { case (from, to) => IO.copyFile(from, to) }
-      streams.value.log.info(s"Checks WebAssembly module built into $targetDir")
+      log.info(s"Checks WebAssembly module built into $targetDir")
       copies.map(_._2)
     }
   )
