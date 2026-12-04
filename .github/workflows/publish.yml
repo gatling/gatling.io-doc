@@ -25,7 +25,7 @@ jobs:
     environment:
       name: prod
       url: https://docs.gatling.io
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - name: Checkout current project
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -43,21 +43,37 @@ jobs:
           mkdir --parents ~/.config/sbt/2 || true
           echo "$PRIVATE_REPOSITORY_SBT" > ~/.config/sbt/2/privateRepository.sbt
 
+      # Oracle GraalVM, as GraalVM Community lacks the WebAssembly backend used to build the checks module
       - name: Setup JDK
-        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        uses: graalvm/setup-graalvm@aa9f8f0403ea5923f3136e7d965d41f98c28ac37 # v1.6.11
         with:
-          distribution: 'zulu'
-          java-version: '25'
+          distribution: 'graalvm'
+          version: '25.6.5.1' # must match graalVmVersion in build.sbt
+          check-for-updates: 'false'
           # no cache
+
+      # Used by native-image to build the checks WebAssembly module
+      - name: Setup Binaryen
+        env:
+          BINARYEN_VERSION: '133'
+          BINARYEN_SHA256: '2dc9c7813f5375db93d96ead4b78222fcc3e2677bbb832297af4797782a37489'
+        run: |
+          archive="binaryen-version_${BINARYEN_VERSION}-x86_64-linux.tar.gz"
+          cd "$RUNNER_TEMP"
+          curl --fail --silent --show-error --location --retry 3 --output "$archive" \
+            "https://github.com/WebAssembly/binaryen/releases/download/version_${BINARYEN_VERSION}/${archive}"
+          echo "${BINARYEN_SHA256}  ${archive}" | sha256sum --check -
+          tar -xzf "$archive"
+          echo "$RUNNER_TEMP/binaryen-version_${BINARYEN_VERSION}/bin" >> "$GITHUB_PATH"
 
       - name: Setup sbt
         uses: sbt/setup-sbt@7e114eae4f32ec3f93c851c2793376a77f384409 # v1.5.15
 
-      - name: Build JVM code samples
+      - name: Build JVM code samples and checks WebAssembly module
         run: |
           # --server runs sbt in the foreground: the thin client leaves a background server behind,
           # which can still write into target while it is removed
-          sbt --server "all headerCheckAll scalafmtSbtCheck;" "test;"
+          sbt --server "all headerCheckAll scalafmtSbtCheck" "test" "checksWasm/buildChecksWasm"
           # sbt 2 links its outputs into its cache, outside the paths Hugo lets Node.js read
           rm -rf target project/target
 

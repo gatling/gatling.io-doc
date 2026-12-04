@@ -9,5 +9,5 @@
     "noImplicitAny": false,
     "forceConsistentCasingInFileNames": true
   },
-  "include": ["content/**/code/*.ts"]
+  "include": ["content/**/code/*.ts", "assets/js/*.ts"]
 }

@@ -1,0 +1,13 @@
+{
+  "reflection": [
+    {
+      "type": "io.gatling.studio.Checks",
+      "methods": [
+        { "name": "<init>", "parameterTypes": [] },
+        { "name": "regex", "parameterTypes": ["org.graalvm.webimage.api.JSString", "org.graalvm.webimage.api.JSString"] },
+        { "name": "jmesPath", "parameterTypes": ["org.graalvm.webimage.api.JSString", "org.graalvm.webimage.api.JSString"] },
+        { "name": "jsonPath", "parameterTypes": ["org.graalvm.webimage.api.JSString", "org.graalvm.webimage.api.JSString"] }
+      ]
+    }
+  ]
+}

@@ -40,6 +40,8 @@ npm install
 hugo server
 ```
 
+The [check validators page](content/concepts/checks/validators.md) will only work properly if you also build the WebAssembly module. You need [Oracle GraalVM](https://www.graalvm.org/downloads/) (GraalVM Community lacks WebAssembly support) and [Binaryen](https://github.com/WebAssembly/binaryen) in the `PATH`, then run `sbt --server checksWasm/buildChecksWasm`.
+
 ## Troubleshooting
 
 ### Invalid version: unknown revision
