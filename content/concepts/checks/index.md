@@ -125,10 +125,20 @@ If you're looking for path based engine for parsing HTML documents, please have 
 
 #### `jsonPath`
 
-[JsonPath](http://goessner.net/articles/JsonPath) is an XPath-like syntax for JSON.
+JsonPath is an XPath-like syntax for JSON, based on [Stefan Gössner's original proposal](https://goessner.net/articles/JsonPath) and standardized in [RFC 9535](https://www.rfc-editor.org/rfc/rfc9535).
+
+Gatling follows RFC 9535, with the following differences:
+* A filter applied to an object tests the object itself: `$.data[?(@.status == 'OK')]` selects `data` if its `status` is `OK`, while the RFC tests the member values of `data`.
+  To filter the member values of an object, for example an object used as a map, apply the wildcard first: `$.users.*[?(@.age > 18)]`.
+* As a consequence, a filter applied with the descendant segment, for example `$..[?(@.id == 1)]`, tests each object once, including the one it's applied to, but doesn't test arrays.
+* The descendant segment `..` selects the nodes in a single depth-first pass, in document order: `$..id` on `{"data": {"id": 1}, "id": 2}` selects `1` then `2`, while the RFC selects `2` then `1`.
+* On top of names and single indexes, comparisons accept queries with filters, compared by the first node they select, so you can compare with a value found elsewhere in the document: `$.orders[?(@.item == $.items[?(@.name == 'foo')].id)]`.
+* The dot notation accepts names that the RFC only allows in the bracket notation, for example `$.foo-bar` or `$.1`.
+* Function extensions such as `length()` or `match()`, and unions mixing names, indexes and slices such as `$[0:2,5]`, aren't supported.
+* Objects and arrays are never equal in comparisons, even with the same content.
 
 {{< alert tip >}}
-It lacks a proper specification, so behavior can differ depending on the implementation. Typically, some weird expressions supported in lax implementations in online evaluators might not work in Gatling.
+Implementations, including online evaluators, don't all follow RFC 9535, so an expression that works in one of them might behave differently in Gatling.
 You might want to consider using our [JMESPath support]({{< ref "#jmespath" >}}) instead.
 {{< /alert >}}
 
