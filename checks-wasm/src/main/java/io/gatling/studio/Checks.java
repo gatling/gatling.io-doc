@@ -30,7 +30,7 @@ import java.util.regex.Pattern;
  * is the value the {@code GraalVM.run(...)} promise resolves to.
  *
  * <p>Methods callable from JavaScript must be registered in {@code reachability-metadata.json}. They
- * take {@link JSString}s, as JavaScript strings are not converted to {@link String}s.
+ * take {@code JSString}s, as JavaScript strings are not converted to {@code String}s.
  */
 public class Checks {
     // Instantiating Checks from JavaScript doesn't run its static initializer, so static state must
