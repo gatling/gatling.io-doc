@@ -135,7 +135,6 @@ Gatling follows RFC 9535, with the following differences:
 * On top of names and single indexes, comparisons accept queries with filters, compared by the first node they select, so you can compare with a value found elsewhere in the document: `$.orders[?(@.item == $.items[?(@.name == 'foo')].id)]`.
 * The dot notation accepts names that the RFC only allows in the bracket notation, for example `$.foo-bar` or `$.1`.
 * Function extensions such as `length()` or `match()`, and unions mixing names, indexes and slices such as `$[0:2,5]`, aren't supported.
-* Objects and arrays are never equal in comparisons, even with the same content.
 
 {{< alert tip >}}
 Implementations, including online evaluators, don't all follow RFC 9535, so an expression that works in one of them might behave differently in Gatling.
