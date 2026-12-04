@@ -16,42 +16,43 @@
 
 package io.gatling.studio;
 
-import java.io.IOException;
-
 import com.fasterxml.jackson.core.JsonFactoryBuilder;
 import com.fasterxml.jackson.core.StreamReadConstraints;
 import com.fasterxml.jackson.core.StreamReadFeature;
 import com.fasterxml.jackson.databind.JavaType;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import java.io.IOException;
 
 public class Json {
-    public static JsonNode parse(String input) {
-        try {
-            return OBJECT_MAPPER.readValue(input, JSON_NODE_VALUE_TYPE);
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
+  public static JsonNode parse(String input) {
+    try {
+      return OBJECT_MAPPER.readValue(input, JSON_NODE_VALUE_TYPE);
+    } catch (IOException e) {
+      throw new RuntimeException(e);
+    }
+  }
+
+  public static final ObjectMapper OBJECT_MAPPER;
+  private static final JavaType JSON_NODE_VALUE_TYPE;
+
+  static {
+    var jsonFactoryBuilder =
+        new JsonFactoryBuilder()
+            .streamReadConstraints(
+                StreamReadConstraints.builder().maxStringLength(Integer.MAX_VALUE).build())
+            .enable(StreamReadFeature.USE_FAST_DOUBLE_PARSER)
+            .enable(StreamReadFeature.USE_FAST_BIG_NUMBER_PARSER);
+
+    try {
+      jsonFactoryBuilder
+          .enable(StreamReadFeature.USE_FAST_DOUBLE_PARSER) // introduced in 2.14
+          .enable(StreamReadFeature.USE_FAST_BIG_NUMBER_PARSER); // introduced in 2.15
+    } catch (NoSuchFieldError e) {
+      // Do nothing.
     }
 
-    public static final ObjectMapper OBJECT_MAPPER;
-    private static final JavaType JSON_NODE_VALUE_TYPE;
-
-    static {
-        var jsonFactoryBuilder = new JsonFactoryBuilder()
-                .streamReadConstraints(StreamReadConstraints.builder().maxStringLength(Integer.MAX_VALUE).build())
-                .enable(StreamReadFeature.USE_FAST_DOUBLE_PARSER)
-                .enable(StreamReadFeature.USE_FAST_BIG_NUMBER_PARSER);
-
-        try {
-            jsonFactoryBuilder
-                    .enable(StreamReadFeature.USE_FAST_DOUBLE_PARSER) // introduced in 2.14
-                    .enable(StreamReadFeature.USE_FAST_BIG_NUMBER_PARSER); // introduced in 2.15
-        } catch (NoSuchFieldError e) {
-            // Do nothing.
-        }
-
-        OBJECT_MAPPER = new ObjectMapper(jsonFactoryBuilder.build());
-        JSON_NODE_VALUE_TYPE = OBJECT_MAPPER.getTypeFactory().constructType(JsonNode.class);
-    }
+    OBJECT_MAPPER = new ObjectMapper(jsonFactoryBuilder.build());
+    JSON_NODE_VALUE_TYPE = OBJECT_MAPPER.getTypeFactory().constructType(JsonNode.class);
+  }
 }
