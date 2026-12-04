@@ -22,6 +22,17 @@ jobs:
     steps:
       - name: Checkout current project
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # the pull request merge commit and its base, to list the changed files
+          fetch-depth: 2
+
+      - name: List changes
+        id: changes
+        run: |
+          changed_files=$(git diff --name-only HEAD^1 HEAD)
+          if grep --quiet --extended-regexp '^(checks-wasm/|project/|build\.sbt$)' <<< "$changed_files"; then
+            echo "checks-wasm=true" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Configure AWS Credentials (for CodeArtifact)
         uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
@@ -47,10 +58,18 @@ jobs:
         uses: sbt/setup-sbt@7e114eae4f32ec3f93c851c2793376a77f384409 # v1.5.15
 
       - name: Build JVM code samples
+        env:
+          CHECKS_WASM_CHANGED: ${{ steps.changes.outputs.checks-wasm }}
         run: |
+          commands=("all headerCheckAll scalafmtSbtCheck" "codeSamples/test")
+          # The checks WebAssembly module is only built when publishing (it needs Oracle GraalVM),
+          # but its code compiles on any JDK 21+
+          if [[ "$CHECKS_WASM_CHANGED" == "true" ]]; then
+            commands+=("checksWasm/compile")
+          fi
           # --server runs sbt in the foreground: the thin client leaves a background server behind,
           # which can still write into target while it is removed
-          sbt --server "all headerCheckAll scalafmtSbtCheck;" "test;"
+          sbt --server "${commands[@]}"
           # sbt 2 links its outputs into its cache, outside the paths Hugo lets Node.js read
           rm -rf target project/target
 
@@ -71,6 +90,13 @@ jobs:
 
       - name: Build TypeScript code samples
         run: npm run test-ts-samples
+
+      # The checks WebAssembly module is only built when publishing (it needs Oracle GraalVM),
+      # empty placeholders let Hugo build the check validators as in production
+      - name: Create placeholder checks WebAssembly module
+        run: |
+          mkdir --parents assets/wasm
+          touch assets/wasm/gatling-checks.js assets/wasm/gatling-checks.wasm
 
       - name: Generate documentation
         run: ./bin/entrypoint.sh --noprepare generate

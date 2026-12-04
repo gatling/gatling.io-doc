@@ -3,3 +3,7 @@ deployment:
     name: prod
     cloudFrontDistributionID: HUGO_DEPLOYMENT_CLOUDFRONT_DISTRIBUTION_ID
     URL: s3://HUGO_DEPLOYMENT_BUCKET
+  matchers:
+    # CloudFront only compresses files up to 10 MB on the fly
+    - pattern: "^.+\\.wasm$"
+      gzip: true

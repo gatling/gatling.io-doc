@@ -3,7 +3,7 @@ import cf from "cloudfront";
 const kvsId = "kvsId"
 const kvsHandle = cf.kvs(kvsId);
 
-const extensions = [".css", ".gif", ".html", ".ico", ".js", ".json", ".md", ".png", ".svg", ".ttf", ".txt", ".webmanifest", ".webp", ".woff", ".woff2", ".xml"];
+const extensions = [".css", ".gif", ".html", ".ico", ".js", ".json", ".md", ".png", ".svg", ".ttf", ".txt", ".wasm", ".webmanifest", ".webp", ".woff", ".woff2", ".xml"];
 
 function hasKnownFileExtension(uri) {
   for (const index in extensions) {
