@@ -6,7 +6,6 @@ lead: Checks can be used to validate your request and extract elements which can
 date: 2021-04-20T18:30:56+02:00
 aliases:
   - /reference/script/core/checks/
-ordering: []
 ---
 
 This page describes generic checks that can in theory be supported in all official protocols supported in Gatling.
