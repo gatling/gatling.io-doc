@@ -134,7 +134,8 @@ Gatling follows RFC 9535, with the following differences:
 * The descendant segment `..` selects the nodes in a single depth-first pass, in document order: `$..id` on `{"data": {"id": 1}, "id": 2}` selects `1` then `2`, while the RFC selects `2` then `1`.
 * On top of names and single indexes, comparisons accept queries with filters, compared by the first node they select, so you can compare with a value found elsewhere in the document: `$.orders[?(@.item == $.items[?(@.name == 'foo')].id)]`.
 * The dot notation accepts names that the RFC only allows in the bracket notation, for example `$.foo-bar` or `$.1`.
-* Function extensions such as `length()` or `match()`, and unions mixing names, indexes and slices such as `$[0:2,5]`, aren't supported.
+* Function extensions such as `length()` or `match()` aren't supported.
+* After the descendant segment, filters can't be mixed with other selectors in the same brackets: `$..[?(@.a),0]` is rejected.
 
 {{< alert tip >}}
 Implementations, including online evaluators, don't all follow RFC 9535, so an expression that works in one of them might behave differently in Gatling.
