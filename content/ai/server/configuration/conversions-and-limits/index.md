@@ -95,10 +95,11 @@ With the key store set, the server:
 - Reads the key store once, at startup: a new certificate takes a restart.
 - Logs `Listening on: https://0.0.0.0:8080` once it serves.
 
-The server refuses to start when it can't read the key store, when the password doesn't open it, when it holds no
-private key, when you set a password without a path, or when `GATLING_SERVER_PUBLIC_BASE_URL` isn't an `https` URL. It
-also refuses to start when you set, beside the key store, one of the settings it derives from it:
-`QUARKUS_HTTP_INSECURE_REQUESTS`, `QUARKUS_HTTP_SSL_PORT`, `QUARKUS_HTTP_HTTP2`, or `QUARKUS_HTTP_SSL_PROTOCOLS`.
+The server refuses to start when it can't read the key store, when the password doesn't open it, when the key store
+holds no private key, when you set a password without a path, or when `GATLING_SERVER_PUBLIC_BASE_URL` isn't an
+`https` URL. It also refuses to start when you set, together with the key store, one of the settings the server
+derives from it: `QUARKUS_HTTP_INSECURE_REQUESTS`, `QUARKUS_HTTP_SSL_PORT`, `QUARKUS_HTTP_HTTP2`, or
+`QUARKUS_HTTP_SSL_PROTOCOLS`.
 
 ## Configure the limits
 

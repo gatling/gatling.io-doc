@@ -68,8 +68,9 @@ canceled. For longer conversions, use the Helm chart on AKS.
 ## Understand who connects to what
 
 Your users' browsers open Gatling's sign-in page on `auth.gatling.io` when their AI assistant connects for the first
-time. Their AI assistants then call the server through your ingress or load balancer. The current release of the
-server doesn't call Gatling Enterprise, and the server needs no inbound connection from Gatling.
+time. Their AI assistants then call the server through your ingress or load balancer, or directly when the server
+serves HTTPS itself. The current release of the server doesn't call Gatling Enterprise, and the server needs no
+inbound connection from Gatling.
 
 ## Next steps
 
