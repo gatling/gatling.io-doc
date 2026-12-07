@@ -27,7 +27,8 @@ Before you begin, make sure you have the following:
 - Outbound HTTPS from the server to `auth.gatling.io`, Gatling's sign-in service, to `api.gatling.io`, the Gatling
   Enterprise API, which upcoming releases call, and to your model endpoint.
 - An HTTPS URL for your users' MCP clients: a hostname and its TLS certificate, served by your ingress controller or
-  load balancer. The Azure and Google Cloud modules serve the platform's own HTTPS address instead.
+  load balancer, or by the server itself from a key store you mount. The Azure and Google Cloud modules serve the
+  platform's own HTTPS address instead.
 
 The [network requirements]({{< ref "/ai/server/network" >}}) list everything the server needs from the network.
 
@@ -37,7 +38,7 @@ Gatling AI Server reads its settings from environment variables. Every installat
 
 | **Variable** | **Value** |
 | --- | --- |
-| `GATLING_SERVER_PUBLIC_BASE_URL` | The HTTPS URL your users' MCP clients reach, for example `https://gatling-ai.example.com`. It's the URL your ingress or load balancer serves, not the container's address: the server builds its upload and download URLs and its OAuth protected resource metadata from it. |
+| `GATLING_SERVER_PUBLIC_BASE_URL` | The HTTPS URL your users' MCP clients reach, for example `https://gatling-ai.example.com`. It's the URL served by your ingress or load balancer, or by the server itself, not the container's address: the server builds its upload and download URLs and its OAuth protected resource metadata from it. |
 | `GATLING_MODEL_ENDPOINT_BASE_URL` | The root URL of your OpenAI-compatible model endpoint, for example `https://api.anthropic.com/v1/`. |
 | `GATLING_MODEL_ENDPOINT_MODEL` | The model's name at the provider. |
 | `GATLING_MODEL_ENDPOINT_API_KEY` | Your model endpoint's API key. A secret. |
