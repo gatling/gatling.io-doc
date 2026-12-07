@@ -6,6 +6,8 @@ lead: Checks can be used to validate your request and extract elements which can
 date: 2021-04-20T18:30:56+02:00
 aliases:
   - /reference/script/core/checks/
+ordering:
+  - validators
 ---
 
 This page describes generic checks that can in theory be supported in all official protocols supported in Gatling.
@@ -15,7 +17,7 @@ Some protocols might implement specific checks, for example `status` for HTTP. T
 ## Concepts
 
 Checks are used for 2 things:
-
+run locally with the local theme changes
 * verifying that the response to a request matches some expectations
 * capturing some elements in the response
 
@@ -93,6 +95,8 @@ It takes one single parameter:
 
 {{< include-code "regex" >}}
 
+You can test your patterns against a sample response body with the [regex validator]({{< ref "/concepts/checks/validators#regex" >}}).
+
 {{< alert tip >}}
 In Java 15+ (Text blocks), Scala and Kotlin, you can use escaped strings with this notation: `"""my "non-escaped" string"""`.
 This simplifies the writing and reading of regular expressions.
@@ -137,6 +141,8 @@ It takes one single parameter:
 
 {{< include-code "jsonPath" >}}
 
+You can test your expressions against a sample JSON payload with the [JsonPath validator]({{< ref "/concepts/checks/validators#jsonpath" >}}).
+
 By default, it extracts Strings, meaning that non String values get serialized back into JSON.
 You can tell Gatling the expected type with an extra step.
 Note that the check will then fail if the actual value doesn't match the expected type.
@@ -172,6 +178,8 @@ It takes one single parameter:
 * *expression*  can be a plain `String`, a Gatling Expression Language `String` or a function.
 
 {{< include-code "jmesPath" >}}
+
+You can test your expressions against a sample JSON payload with the [JMESPath validator]({{< ref "/concepts/checks/validators#jmespath" >}}).
 
 By default, it extracts Strings, meaning that non String values get serialized back into JSON.
 You can tell Gatling the expected type with an extra step.
