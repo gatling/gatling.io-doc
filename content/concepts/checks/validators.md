@@ -4,7 +4,6 @@ seotitle: Test your Gatling regex, JsonPath and JMESPath check expressions onlin
 description: Interactive validators to test regular expressions, JsonPath and JMESPath expressions against sample payloads, with the same implementations as Gatling checks.
 lead: Test your check expressions against sample payloads before using them in your simulations
 date: 2026-12-03T00:00:00+01:00
-draft: true
 ---
 
 The forms below let you test the expressions you use in [checks]({{< ref "/concepts/checks" >}}) against sample payloads.
