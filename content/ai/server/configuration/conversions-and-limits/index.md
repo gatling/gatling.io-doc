@@ -74,9 +74,8 @@ stateless MCP session: a session in which the server can't send requests to the 
 ## Serve HTTPS from the server
 
 By default, the server serves plain HTTP, and your ingress controller or load balancer terminates TLS, as
-[Network]({{< ref "/ai/server/network" >}}) describes. The Helm chart and the Terraform modules work that way. Keep
-that setup for anything beyond one certificate, such as PEM files, mutual TLS, or a certificate renewed without a
-restart.
+[Network]({{< ref "/ai/server/network" >}}) describes. The Helm chart and the Terraform modules work that way and it
+is the recommended setup if your infrastructure allows it.
 
 The server can also serve HTTPS itself, from a PKCS#12 key store (`.p12` or `.pfx`) that you mount read-only in the
 container. The server's user, UID `1001` or any user in group `0`, must be able to read it. Mount it outside the data
@@ -92,7 +91,7 @@ With the key store set, the server:
 
 - Serves HTTPS on port 8080, and no plain HTTP at all. Port mappings stay as they are, and health checks change their
   scheme only: `https://<host>:8080/q/health/ready`.
-- Speaks HTTP/1.1, over TLS 1.3 or 1.2, with the JDK's default cipher suites.
+- Speaks HTTP/1.1, over TLS 1.3 or 1.2, with OpenJDK's default cipher suites.
 - Reads the key store once, at startup: a new certificate takes a restart.
 - Logs `Listening on: https://0.0.0.0:8080` once it serves.
 
