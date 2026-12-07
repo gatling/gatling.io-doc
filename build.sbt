@@ -49,7 +49,7 @@ lazy val codeSamples = (project in file("code-samples"))
     Compile / javacOptions ++= Seq("-encoding", "utf8", "--release", "17"),
     Test / javacOptions ++= Seq("-encoding", "utf8", "-Xlint:unchecked"),
     // Kotlin
-    kotlinVersion := "2.4.21",
+    kotlinVersion := "2.5.0",
     kotlincJvmTarget := "11",
     // Dependencies
     libraryDependencies ++= Seq(
