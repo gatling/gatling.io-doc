@@ -251,7 +251,7 @@ static final PopulationBuilder injectionProfile(ScenarioBuilder scn) {
 
 //#assertions
 // Define assertions for different test types
-// Reference: https://docs.gatling.io/reference/script/core/assertions/
+// Reference: https://docs.gatling.io/concepts/assertions/
 static final List<Assertion> assertions = List.of(
   global().responseTime().percentile(90.0).lt(500),
   global().failedRequests().percent().lt(5.0));
