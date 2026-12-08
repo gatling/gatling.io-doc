@@ -7,16 +7,13 @@ deployment:
     # CloudFront only compresses files up to 10 MB on the fly
     - pattern: "^.+\\.wasm$"
       gzip: true
-    # Hugo takes .xml for an RSS feed: the sitemaps are plain XML. Remove force after the first deploy, as below.
+    # Hugo takes .xml for an RSS feed: the sitemaps are plain XML
     - pattern: "^(.+/)?sitemap\\.xml$"
       contentType: "application/xml"
-      force: true
     # The text files hold UTF-8 (em dashes, curly quotes): without a charset, browsers decode them as Windows-1252.
-    # hugo deploy uploads a file again only when its content changes, not when its Content-Type does: force uploads
-    # them all on every deploy, so that the files already online get their charset. Remove it after the first deploy.
+    # hugo deploy uploads a file again only when its content changes, not when its Content-Type does: after a change
+    # to these content types, add force: true to the matcher for one deploy.
     - pattern: "^.+\\.txt$"
       contentType: "text/plain; charset=utf-8"
-      force: true
     - pattern: "^.+\\.md$"
       contentType: "text/markdown; charset=utf-8"
-      force: true
