@@ -433,7 +433,6 @@ http("name").get("/")
   .silent()
 //#silent
 
-//#silent
 http("name").get("/") //#notSilent
   .resources(
     http("resource").get("/assets/images/img1.png")
