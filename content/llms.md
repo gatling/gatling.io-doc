@@ -14,4 +14,4 @@ optional:
   - project
 ---
 
-Each page below links to its Markdown version. Code samples show every SDK language, one labelled block each: use the block that matches the project's language. The whole documentation in one file, https://docs.gatling.io/llms-full.txt, is large and meant for tools that index everything: fetch the pages you need instead. Product, pricing and customer stories: https://gatling.io/llms.txt.
+Each page below links to its Markdown version. Code samples show every SDK language, one labelled block each: use the block that matches the project's language. The whole documentation in one file, [llms-full.txt]({{< ref "/llms-full" >}}), is large and meant for tools that index everything: fetch the pages you need instead. Product, pricing and customer stories: https://gatling.io/llms.txt.
