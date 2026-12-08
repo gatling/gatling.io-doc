@@ -8,8 +8,11 @@ deployment:
     - pattern: "^.+\\.wasm$"
       gzip: true
     # The text files hold UTF-8 (em dashes, curly quotes): without a charset, browsers decode them as Windows-1252.
-    # hugo deploy uploads a file again only when its content changes, not when its Content-Type does.
+    # hugo deploy uploads a file again only when its content changes, not when its Content-Type does: force uploads
+    # them all on every deploy, so that the files already online get their charset. Remove it after the first deploy.
     - pattern: "^.+\\.txt$"
       contentType: "text/plain; charset=utf-8"
+      force: true
     - pattern: "^.+\\.md$"
       contentType: "text/markdown; charset=utf-8"
+      force: true
