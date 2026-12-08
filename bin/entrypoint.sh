@@ -81,6 +81,19 @@ self_hosted_legacy() {
   mv "$tmp_dir" "$destination"
 }
 
+# llms.txt and llms-full.txt come from layouts of the theme: with a theme that lacks them, the build still passes,
+# but llms.txt holds its page's source and llms-full.txt is not written
+check_llms() {
+  if ! grep --quiet '/index\.md)' public/llms.txt; then
+    echo "public/llms.txt does not list the pages: is the theme up to date?" >&2
+    exit 1
+  fi
+  if [[ ! -s public/llms-full.txt ]]; then
+    echo "public/llms-full.txt is missing or empty: is the theme up to date?" >&2
+    exit 1
+  fi
+}
+
 POSITIONAL=()
 while [[ $# -gt 0 ]]
 do
@@ -149,6 +162,7 @@ case "$COMMAND" in
     prepare
     self_hosted_legacy
     hugo "${HUGO_OPTS[@]}"
+    check_llms
     ;;
   clean)
     clean
