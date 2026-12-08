@@ -49,7 +49,7 @@ HttpProtocolBuilder httpProtocol = http.baseUrl("https://gatling.io");
 ScenarioBuilder scn = scenario("Scenario")
   // will make a request to "https://gatling.io/docs/"
   .exec(
-    http("Relative").get("/doc/")
+    http("Relative").get("/docs/")
   )
   // will make a request to "https://github.com/gatling/gatling"
   .exec(

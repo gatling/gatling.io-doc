@@ -173,7 +173,7 @@ val indexOfLoadGeneratorInRun = deploymentInfo.indexOfLoadGeneratorInRun
 
 // the log files this Load Generators generated
 // multiple because of log file rotation
-// enty when not deploying on Gatling Enterprise Edition
+// empty when not deploying on Gatling Enterprise Edition
 val logFiles = deploymentInfo.logFiles()
 //#deployment-info
 }

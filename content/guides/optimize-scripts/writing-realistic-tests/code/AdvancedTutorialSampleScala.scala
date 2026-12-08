@@ -224,7 +224,7 @@ private def injectionProfile(scn: ScenarioBuilder): PopulationBuilder = {
 
 //#assertions
 // Define assertions for different test types
-// Reference: https://docs.gatling.io/reference/script/core/assertions/
+// Reference: https://docs.gatling.io/concepts/assertions/
 private def assertions: Seq[Assertion] = Seq(
   global.responseTime.percentile(90.0).lt(500),
   global.failedRequests.percent.lt(5.0))

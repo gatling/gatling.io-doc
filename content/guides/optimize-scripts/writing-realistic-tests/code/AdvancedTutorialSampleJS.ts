@@ -236,7 +236,7 @@ const injectionProfile = (scn) => {
 
 //#assertions
 // Define assertions for different test types
-// Reference: https://docs.gatling.io/reference/script/core/assertions/
+// Reference: https://docs.gatling.io/concepts/assertions/
 const assertions = [
   global().responseTime().percentile(90.0).lt(500),
   global().failedRequests().percent().lt(5.0)

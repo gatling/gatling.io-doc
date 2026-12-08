@@ -44,7 +44,7 @@ val scn2 = scenario("scn2") // etc...
 setUp(
   scn1.inject(atOnceUsers(1)),
   scn2.inject(atOnceUsers(1))
-);
+)
 //#setUp-multiple
 
 //#protocols
@@ -165,6 +165,7 @@ val indexOfLoadGeneratorInRun = deploymentInfo.indexOfLoadGeneratorInRun
 
 // the log files this Load Generators generated
 // multiple because of log file rotation
-// enty when not deploying on Gatling Enterprise Edition
+// empty when not deploying on Gatling Enterprise Edition
 val logFiles: List[File] = deploymentInfo.logFiles
+//#deployment-info
 }

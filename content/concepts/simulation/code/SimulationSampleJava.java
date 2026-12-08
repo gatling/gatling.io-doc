@@ -177,7 +177,7 @@ int indexOfLoadGeneratorInRun = deploymentInfo.indexOfLoadGeneratorInRun;
 
 // the log files this Load Generators generated
 // multiple because of log file rotation
-// enty when not deploying on Gatling Enterprise Edition
+// empty when not deploying on Gatling Enterprise Edition
 List<File> logFiles = deploymentInfo.logFiles();
 //#deployment-info
 }
