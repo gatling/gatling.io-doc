@@ -107,9 +107,8 @@ There are some limitations to the trial.
 
 The self-service trial has the following limits:
 
-|                          |                       |                                                                                                         |
-| :----------------------: | :-------------------: | :-----------------------------------------------------------------------------------------------------: |
 |           Item           |      Trial Limit      |                                                 Comment                                                 |
+| :----------------------: | :-------------------: | :-----------------------------------------------------------------------------------------------------: |
 |          Period          |        14 days        |                          The remaining credits are reset to 0 after this period                         |
 |    Minutes of testing    |           30          |  If you need more minutes of testing, please [contact the Sales team](https://gatling.io/book-a-demo).  |
 |           Users          |           2           |                 Inviting your team members to test the product with you is always best.                 |
@@ -126,9 +125,8 @@ The self-service trial has the following limits:
 
 The sales-assisted trial as the following limits:
 
-|                          |                      |                                                                                                      |
-| :----------------------: | :------------------: | :--------------------------------------------------------------------------------------------------: |
 |           Item           |         Limit        |                                                Comment                                               |
+| :----------------------: | :------------------: | :--------------------------------------------------------------------------------------------------: |
 |           Users          |       Unlimited      |                                                                                                      |
 |           Team           |       Unlimited      |                                                                                                      |
 |      Load generators     |       Up to 20       |                                      It depends on the use case                                      |
@@ -184,9 +182,8 @@ You can contact the sales team to request access. Our teams will develop your us
 
 For example, you will be able to achieve the following:
 
-|      |     |                |                         |         |
-| :--: | :-: | :------------: | :---------------------: | :-----: |
 | Test | Run | Load Generator | Test Duration (minutes) | Credits |
+| :--: | :-: | :------------: | :---------------------: | :-----: |
 |   1  |  1  |        1       |            30           |    30   |
 |   1  |  6  |        1       |            5            |    30   |
 
