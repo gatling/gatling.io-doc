@@ -83,8 +83,6 @@ exec(sse("SetCheck").setCheck()
   .await(30).on(sseCheck))
 //#check-from-flow
 
-//#check-from-flow
-
 //#check-single-sequence
 // expecting 2 messages
 // 1st message will be validated against sseCheck1
