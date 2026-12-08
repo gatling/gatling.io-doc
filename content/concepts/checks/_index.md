@@ -17,7 +17,6 @@ Some protocols might implement specific checks, for example `status` for HTTP. T
 ## Concepts
 
 Checks are used for 2 things:
-run locally with the local theme changes
 * verifying that the response to a request matches some expectations
 * capturing some elements in the response
 
