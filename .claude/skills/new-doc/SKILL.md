@@ -13,24 +13,24 @@ allowed-tools: Read Write
 ## Step 1: Gather information
 Ask the user for the following if not already provided:
 
-1. **Doc type** — `guide`, `reference`, or `tutorial`
-2. **Title** — short human-readable title (for navigation)
-3. **Purpose** — one sentence: what does this page help the user do or understand?
-4. **Parent path** — where in `content/` should this live? (e.g., `content/guides/use-cases/`)
-5. **Slug** — the directory name / URL segment (lowercase, hyphenated, e.g., `load-test-rabbitmq`)
-6. **Languages** — which SDK languages does this page cover? (Java, Kotlin, Scala, JavaScript, TypeScript — or "all JVM", "all", etc.)
+1. **Doc type**: `guide`, `reference`, or `tutorial`
+2. **Title**: short human-readable title (for navigation)
+3. **Purpose**: in one sentence, what does this page help the user do or understand?
+4. **Parent path**: where in `content/` should this live? (e.g., `content/guides/use-cases/`)
+5. **Slug**: the directory name / URL segment (lowercase, hyphenated, e.g., `load-test-rabbitmq`)
+6. **Languages**: which SDK languages does this page cover? (Java, Kotlin, Scala, JavaScript, TypeScript, or "all JVM", "all", etc.)
 
 If the user provides a rough description, infer reasonable answers and confirm before generating.
 
 ---
 
 ## Step 2: Generate front matter
-Fill in this template from the gathered information. The `seotitle` must be more keyword-rich than `title`. The `lead` must be an engaging first sentence — not a copy of `description` and not identical to `title`.
+Fill in this template from the gathered information. The `seotitle` must be more keyword-rich than `title`. The `lead` must be an engaging first sentence, distinct from both `description` and `title`.
 
 ```yaml
 ---
 title: <Short nav title>
-seotitle: <Keyword-rich SEO title — different from title>
+seotitle: <Keyword-rich SEO title, different from title>
 description: <One sentence for meta tags and search>
 lead: <Engaging first sentence shown at the top of the page>
 date: <today's date in RFC3339, e.g. 2025-06-10T00:00:00+00:00>
@@ -60,7 +60,7 @@ Before you begin, make sure you have the following:
 - [Other requirement]
 
 ## Understand how [topic] works
-[One or two short paragraphs explaining the relevant concept — enough context without being a full reference.]
+[One or two short paragraphs explaining the relevant concept: enough context, short of a full reference.]
 
 ## Set up [first major step]
 [Intro sentence explaining what this step accomplishes.]
@@ -103,7 +103,7 @@ Reference pages describe how things work. They do **not** walk through steps. Us
 ```
 
 ### Tutorial
-Tutorials are learning-oriented, start-to-finish. Explain every step with full context — assume the user may be new to the technology.
+Tutorials are learning-oriented, start-to-finish. Explain every step with full context: assume the user may be new to the technology.
 
 ```markdown
 ## What you'll learn

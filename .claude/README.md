@@ -2,7 +2,7 @@
 
 This directory contains [Claude Code](https://docs.anthropic.com/en/docs/claude-code) configuration and [Agent Skills](https://agentskills.io) for the Gatling documentation repository.
 
-The skills help you write, review, and scaffold documentation that follows our style guide and Hugo conventions — without having to memorize every rule.
+The skills help you write, review, and scaffold documentation that follows our style guide and Hugo conventions, without having to memorize every rule.
 
 ---
 
@@ -39,7 +39,7 @@ Scaffolds a new documentation page with correct front matter, directory structur
 ---
 
 ### update-doc
-Applies a specific change to an existing page while enforcing style compliance on the content it touches. Unlike `review-doc`, this skill edits — it doesn't just report. It fixes style issues opportunistically and surfaces any follow-up actions you need to take manually (such as updating the parent `_index.md` ordering or adding code sample files).
+Applies a specific change to an existing page while enforcing style compliance on the content it touches. Unlike `review-doc`, this skill edits the page instead of only reporting. It fixes style issues opportunistically and surfaces any follow-up actions you need to take manually (such as updating the parent `_index.md` ordering or adding code sample files).
 
 **Usage:** Ask Claude Code to update a file using the `update-doc` skill, describing what needs to change.
 
