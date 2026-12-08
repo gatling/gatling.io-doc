@@ -8,12 +8,12 @@ The [Google developer documentation style guide](https://developers.google.com/s
 
 Every page must have all of these fields. Flag any that are missing or look copy-pasted (e.g., `description` and `lead` are identical to `title`):
 
-- `title` — Short page title used in navigation
-- `seotitle` — Longer, keyword-rich SEO title (must differ from `title`)
-- `description` — One-sentence description for meta tags and search
-- `lead` — Intro sentence shown at the top of the page (can match `description` but should be engaging, not a copy of `title`)
-- `ordering` — Required in `_index.md` files; lists child slugs in nav order
-- `aliases` — Required when a page was moved; lists previous URL paths
+- `title`: Short page title used in navigation
+- `seotitle`: Longer, keyword-rich SEO title (must differ from `title`)
+- `description`: One-sentence description for meta tags and search
+- `lead`: Intro sentence shown at the top of the page (can match `description` but should be engaging, not a copy of `title`)
+- `ordering`: Required in `_index.md` files; lists child slugs in nav order
+- `aliases`: Required when a page was moved; lists previous URL paths
 
 ---
 
@@ -62,9 +62,9 @@ H2 and H3 headers must start with a verb. H4 and below are exempt.
 
 | Type | Location | Purpose | Shows how-to steps? |
 | --- | --- | --- | --- |
-| Reference | `content/reference/` | Describes how things work, API options, config | No — describe, don't instruct |
-| Guide | `content/guides/` | Practical how-to for a specific use case | Yes — step-by-step |
-| Tutorial | `content/tutorials/` | Start-to-finish learning experience | Yes — with full context |
+| Reference | `content/reference/` | Describes how things work, API options, config | No: describe, don't instruct |
+| Guide | `content/guides/` | Practical how-to for a specific use case | Yes, step by step |
+| Tutorial | `content/tutorials/` | Start-to-finish learning experience | Yes, with full context |
 
 Flag content that doesn't match its section. Examples: a reference page that walks through steps, or a guide with no actionable instructions.
 
@@ -77,15 +77,15 @@ Flag content that doesn't match its section. Examples: a reference page that wal
   - ✅ "Add the following dependency to your `pom.xml`:" then the code
 - **Code must be usable.** Snippets should be runnable or have clearly labeled placeholders (e.g., `YOUR_API_KEY`). Flag unexplained gaps.
 - **Correct language tags.** Use the right syntax identifier:
-  - `java` — Java only (not XML, not Gradle Groovy)
-  - `xml` — Maven `pom.xml` content
-  - `gradle` — Gradle Groovy DSL
-  - `kotlin` — Kotlin
-  - `scala` — Scala
-  - `javascript` / `typescript` — JS/TS SDK
-  - `console` — Shell commands (not `bash` or `shell`)
-  - `yaml` — YAML config files
-  - `dockerfile` — Dockerfile content
+  - `java`: Java only (not XML, not Gradle Groovy)
+  - `xml`: Maven `pom.xml` content
+  - `gradle`: Gradle Groovy DSL
+  - `kotlin`: Kotlin
+  - `scala`: Scala
+  - `javascript` / `typescript`: JS/TS SDK
+  - `console`: Shell commands (not `bash` or `shell`)
+  - `yaml`: YAML config files
+  - `dockerfile`: Dockerfile content
 - **Multi-language pages.** If the page covers JVM languages, check whether Java, Kotlin, and Scala examples are all present. Flag missing variants.
 
 ---
@@ -101,8 +101,8 @@ Flag content that doesn't match its section. Examples: a reference page that wal
 ## Screenshots
 
 Flag any screenshot that shows:
-- Gatling Enterprise UI — changes with product updates
-- Third-party UIs — AWS Console, GCP, Azure, GitHub, etc.
+- Gatling Enterprise UI: changes with product updates
+- Third-party UIs: AWS Console, GCP, Azure, GitHub, etc.
 
 For each flagged screenshot, suggest replacing it with descriptive prose. If the screenshot is a diagram (not a UI screenshot), it can stay but must have a strong `alt` description.
 
@@ -132,7 +132,7 @@ Apply these specific rules. Flag violations with the exact text and a correction
 | No minimizing language | "simply", "just", "easy", "straightforward" | Remove or rephrase |
 | No weak callout phrases | "Note that", "keep in mind", "it's important to note" | Use `{{< alert info >}}` |
 | Numbers under 10 spelled out in prose | "add 3 dependencies" | "add three dependencies" |
-| Em dash not double hyphen | "foo -- bar" | "foo — bar" |
+| Em dash not double hyphen | "foo -- bar" | "foo—bar" |
 | Oxford comma | "X, Y and Z" | "X, Y, and Z" |
 | "log in" is a verb; "login" is a noun/adjective | "login to the dashboard" | "log in to the dashboard" |
 | Product names capitalized correctly | "gatling", "GEE" | "Gatling", "Gatling Enterprise Edition" |

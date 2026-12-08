@@ -1,6 +1,6 @@
 ---
 name: update-doc
-description: Applies a specific change to an existing Gatling documentation page while enforcing style guide compliance on touched content. Use when making targeted edits — adding a section, updating prerequisites, rewriting for voice and tense, or updating code examples. Does not do a full style audit; use review-doc for that.
+description: Applies a specific change to an existing Gatling documentation page while enforcing style guide compliance on touched content. Use when making targeted edits: adding a section, updating prerequisites, rewriting for voice and tense, or updating code examples. Does not do a full style audit; use review-doc for that.
 compatibility: Designed for Claude Code. Requires Read and Edit access to documentation files.
 metadata:
   author: gatling
@@ -13,8 +13,8 @@ allowed-tools: Read Edit
 ## Step 1: Understand the request
 You need two things from the user before proceeding:
 
-1. **File path** — the page to edit (e.g., `content/guides/use-cases/kafka/index.md`)
-2. **Change description** — what needs to change (e.g., "Update prerequisites to require Gatling 3.14+", "Add a SASL authentication section", "Rewrite the intro in active voice")
+1. **File path**: the page to edit (e.g., `content/guides/use-cases/kafka/index.md`)
+2. **Change description**: what needs to change (e.g., "Update prerequisites to require Gatling 3.14+", "Add a SASL authentication section", "Rewrite the intro in active voice")
 
 If either is missing, ask for it.
 
@@ -25,7 +25,7 @@ Read the full file before making any edits. Identify:
 
 - The section(s) affected by the change
 - The surrounding context to preserve
-- Any style violations **in the sections you're about to touch** — note these and fix them opportunistically
+- Any style violations **in the sections you're about to touch**: note them and fix them opportunistically
 
 Do **not** audit the entire file. Only touch content you are directly modifying.
 
@@ -40,7 +40,7 @@ Make the requested edit. Apply these rules to any content you write or rewrite.
 - `description` and `lead` must not be identical to each other or to `title`
 
 ### Structure
-- New sections: H2 or H3 — never skip heading levels
+- New sections: H2 or H3, without skipping a heading level
 - Bullet lists: use `-` not `*` or `+`
 - Numbered lists: sequential steps only
 
@@ -67,7 +67,7 @@ Make the requested edit. Apply these rules to any content you write or rewrite.
 - If adding code for one language on a multi-language page, add variants for all other languages the page already covers
 
 ### Hugo shortcodes
-- Internal links: `{{< ref "/path/to/page" >}}` — never raw relative URLs
+- Internal links: `{{< ref "/path/to/page" >}}`, not raw relative URLs
 - Images: `{{< img src="file.webp" alt="Descriptive alt text" >}}`
 - Callouts: `{{< alert info >}}` / `{{< alert warning >}}` / `{{< alert tip >}}`
 
@@ -75,12 +75,12 @@ Make the requested edit. Apply these rules to any content you write or rewrite.
 - When adding a list of items with consistent attributes (options, parameters, functions), use a markdown table instead of bullets
 
 ### Screenshots
-- Do not add screenshots of Gatling Enterprise UI or third-party UIs — describe behavior in prose instead
+- Describe Gatling Enterprise UI and third-party UIs in prose instead of adding screenshots of them
 
 ---
 
 ## Step 4: Output the result
-Show only the changed sections, not the entire file — unless the change is small enough that the full file is cleaner.
+Show only the changed sections, or the entire file when the change is small enough that the full file reads more clearly.
 
 Use this structure:
 
