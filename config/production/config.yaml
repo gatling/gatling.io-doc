@@ -7,3 +7,9 @@ deployment:
     # CloudFront only compresses files up to 10 MB on the fly
     - pattern: "^.+\\.wasm$"
       gzip: true
+    # The text files hold UTF-8 (em dashes, curly quotes): without a charset, browsers decode them as Windows-1252.
+    # hugo deploy uploads a file again only when its content changes, not when its Content-Type does.
+    - pattern: "^.+\\.txt$"
+      contentType: "text/plain; charset=utf-8"
+    - pattern: "^.+\\.md$"
+      contentType: "text/markdown; charset=utf-8"
