@@ -7,3 +7,4 @@ Add the following dependency to your `pom.xml`:
   <version>10.10</version>
   <scope>test</scope>
 </dependency>
+```
