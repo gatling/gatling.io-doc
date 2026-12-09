@@ -69,6 +69,10 @@ Gatling EL provides the following built-in functions:
 // true if the session doesn't contain a `foo` attribute
 "#{foo.isUndefined()}"
   
+// the value of `foo`, or `bar` if `foo` can't be resolved (since 3.17)
+// the default is a literal, typed like randomOneOf values: Boolean, Int, Long, Double, or String otherwise
+"#{foo.default(bar)}"
+  
 // properly formats into a JSON value (wrap Strings with double quotes, deal with null)
 "#{foo.jsonStringify()}"
   
@@ -129,8 +133,10 @@ Gatling EL provides the following built-in functions:
 "#{userId()}"
 ```
 
-For `randomString` and `randomOneOf`, arguments are literal values: they can't contain Gatling EL placeholders, and the charset or values can't contain `#`, `{` or `}`.
+For `randomString`, `randomOneOf` and `default`, arguments are literal values: they can't contain Gatling EL placeholders, and the charset or values can't contain `#`, `{` or `}`.
 `randomOneOf` values are separated with commas, so they can't contain commas or parentheses.
+`default` values can't contain parentheses either.
+`default` applies to the whole expression on its left: `#{foo.bar(0).default(baz)}` returns `baz` if `foo` is undefined, has no `bar` key, or if `bar` is empty.
 Use `#{foo.random()}` instead if you want to pick a random element from a collection stored in the Session.
 
 You can combine different Gatling EL built-in functions, eg:
