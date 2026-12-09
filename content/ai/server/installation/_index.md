@@ -27,7 +27,8 @@ Before you begin, make sure you have the following:
 - Outbound HTTPS from the server to `auth.gatling.io`, Gatling's sign-in service, to `api.gatling.io`, the Gatling
   Enterprise API, which upcoming releases call, and to your model endpoint.
 - An HTTPS URL for your users' MCP clients: a hostname and its TLS certificate, served by your ingress controller or
-  load balancer. The Azure and Google Cloud modules serve the platform's own HTTPS address instead.
+  load balancer, or by the server itself from a key store you mount. The Azure and Google Cloud modules serve the
+  platform's own HTTPS address instead.
 
 The [network requirements]({{< ref "/ai/server/network" >}}) list everything the server needs from the network.
 
@@ -37,7 +38,7 @@ Gatling AI Server reads its settings from environment variables. Every installat
 
 | **Variable** | **Value** |
 | --- | --- |
-| `GATLING_SERVER_PUBLIC_BASE_URL` | The HTTPS URL your users' MCP clients reach, for example `https://gatling-ai.example.com`. It's the URL your ingress or load balancer serves, not the container's address: the server builds its upload and download URLs and its OAuth protected resource metadata from it. |
+| `GATLING_SERVER_PUBLIC_BASE_URL` | The HTTPS URL your users' MCP clients reach, for example `https://gatling-ai.example.com`. It's the URL served by your ingress or load balancer, or by the server itself, not the container's address: the server builds its upload and download URLs and its OAuth protected resource metadata from it. |
 | `GATLING_MODEL_ENDPOINT_BASE_URL` | The root URL of your OpenAI-compatible model endpoint, for example `https://api.anthropic.com/v1/`. |
 | `GATLING_MODEL_ENDPOINT_MODEL` | The model's name at the provider. |
 | `GATLING_MODEL_ENDPOINT_API_KEY` | Your model endpoint's API key. A secret. |
@@ -85,8 +86,11 @@ Container Apps, a tool call waits at most 3 minutes: read
 
 On any other container platform, run the image `gatlingcorp/gatling-ai-server:<version>` with these environment
 variables, one replica, port 8080 behind TLS with a read timeout of at least 630 seconds, and a writable
-`/deployments/data`, not mounted `noexec`. Nothing in that folder needs to survive a restart. Check the server's health
-on `/q/health/ready` only, as the [network requirements]({{< ref "/ai/server/network" >}}) describe.
+`/deployments/data`, not mounted `noexec`. Nothing in that folder needs to survive a restart. Instead of TLS in front
+of it, the server can serve HTTPS itself on port 8080 from a key store you mount, as
+[Serve HTTPS from the server]({{< ref "/ai/server/configuration/conversions-and-limits#serve-https-from-the-server" >}})
+describes. Check the server's health on `/q/health/ready` only, as the
+[network requirements]({{< ref "/ai/server/network" >}}) describe.
 
 {{< alert warning >}}
 Pin the image to a release version in production, and upgrade on purpose. The `latest` tag, the default of the chart

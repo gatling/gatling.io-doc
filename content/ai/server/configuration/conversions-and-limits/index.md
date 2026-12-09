@@ -2,8 +2,8 @@
 title: Conversion and limit settings for Gatling AI Server
 menutitle: Conversions and limits
 seotitle: Gatling AI Server settings for conversions, the MCP endpoint, uploads, and limits
-description: Choose what a Gatling AI Server conversion may do and how long it may take, tune the MCP endpoint and uploads, and bound the work and memory the server takes on.
-lead: Choose what a conversion may do and how long it may take, tune the MCP endpoint and uploads, and bound the work and memory the server takes on.
+description: Choose what a Gatling AI Server conversion may do and how long it may take, tune the MCP endpoint and uploads, serve HTTPS from the server, and bound the work and memory the server takes on.
+lead: Choose what a conversion may do and how long it may take, tune the MCP endpoint and uploads, serve HTTPS from the server, and bound the work and memory the server takes on.
 date: 2026-11-23T00:00:00+00:00
 ---
 
@@ -70,6 +70,36 @@ stateless MCP session: a session in which the server can't send requests to the 
 | `GATLING_UPLOAD_MAX_BYTES` | `10485760` (10 MiB) | The largest upload, in bytes. The HTTP body limit and each converter's largest input follow it. Raise the body size your ingress or load balancer accepts to match. It must stay at or under the [memory cap for files](#configure-the-limits), 128 MiB by default, or the server refuses to start. On Cloud Run, keep it under 32 MiB, the largest HTTP/1 request Cloud Run accepts. |
 | `GATLING_UPLOAD_TTL` | `PT15M` | How long an upload URL accepts its upload. |
 | `QUARKUS_HTTP_CORS_ORIGINS` | None: only the server's own origin | The browser origins, besides the server's own, allowed to call `/mcp`: a web MCP client's. |
+
+## Serve HTTPS from the server
+
+By default, the server serves plain HTTP, and your ingress controller or load balancer terminates TLS, as
+[Network]({{< ref "/ai/server/network" >}}) describes. The Helm chart and the Terraform modules work that way and it
+is the recommended setup if your infrastructure allows it.
+
+The server can also serve HTTPS itself, from a PKCS#12 key store (`.p12` or `.pfx`) that you mount read-only in the
+container. The server's user, UID `1001` or any user in group `0`, must be able to read it. Mount it outside the data
+folder, `/deployments/data`, for example at `/deployments/tls/server.p12`. The following settings point the server
+at it:
+
+| **Environment variable** | **Default** | **What it does** |
+| --- | --- | --- |
+| `GATLING_SERVER_CERTIFICATE_PATH` | None: the server serves plain HTTP | The PKCS#12 key store holding the server's private key and its certificate chain, for the host of `GATLING_SERVER_PUBLIC_BASE_URL`. |
+| `GATLING_SERVER_CERTIFICATE_PASSWORD` | None | The key store's password, which also opens its private key. A secret. Without it, the server opens the key store with an empty password. |
+
+With the key store set, the server:
+
+- Serves HTTPS on port 8080, and no plain HTTP at all. Port mappings stay as they are, and health checks change their
+  scheme only: `https://<host>:8080/q/health/ready`.
+- Speaks HTTP/1.1, over TLS 1.3 or 1.2, with OpenJDK's default cipher suites.
+- Reads the key store once, at startup: a new certificate takes a restart.
+- Logs `Listening on: https://0.0.0.0:8080` once it serves.
+
+The server refuses to start when it can't read the key store, when the password doesn't open it, when the key store
+holds no private key, when you set a password without a path, or when `GATLING_SERVER_PUBLIC_BASE_URL` isn't an
+`https` URL. It also refuses to start when you set, together with the key store, one of the settings the server
+derives from it: `QUARKUS_HTTP_INSECURE_REQUESTS`, `QUARKUS_HTTP_SSL_PORT`, `QUARKUS_HTTP_HTTP2`, or
+`QUARKUS_HTTP_SSL_PROTOCOLS`.
 
 ## Configure the limits
 
