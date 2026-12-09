@@ -145,6 +145,21 @@ class GrpcChecksSampleScala extends Simulation {
         response((result: ResponseMessage) => result.message).is("message value")
       )
     //#unaryChecks
+    //#checkIf
+    grpc("unary")
+      .unary(ExampleServiceGrpc.METHOD_EXAMPLE)
+      .send(message)
+      .check(
+        // with a Gatling Expression Language String that resolves a Boolean
+        checkIf("#{checkMessage}")(
+          response((result: ResponseMessage) => result.message).is("message value")
+        ),
+        // with a function of the Session
+        checkIf((session: Session) => session("checkStatus").validate[Boolean])(
+          statusCode.is(Status.Code.OK)
+        )
+      )
+    //#checkIf
   }
 
   {

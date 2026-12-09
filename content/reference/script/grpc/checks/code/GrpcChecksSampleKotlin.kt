@@ -147,6 +147,19 @@ class GrpcChecksSampleKotlin : Simulation() {
         response(ResponseMessage::getMessage).shouldBe("message value")
       )
     //#unaryChecks
+    //#checkIf
+    grpc("unary")
+      .unary(ExampleServiceGrpc.getExampleMethod())
+      .send(message)
+      // with a Gatling Expression Language String that resolves a Boolean
+      .checkIf("#{checkMessage}").then(
+        response(ResponseMessage::getMessage).shouldBe("message value")
+      )
+      // with a function of the Session
+      .checkIf { session -> session.getBoolean("checkStatus") }.then(
+        statusCode().shouldBe(Status.Code.OK)
+      )
+    //#checkIf
 
     //#serverStreamChecks
     val serverStream =
