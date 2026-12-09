@@ -133,6 +133,24 @@ Targets the message part.
 
 Note that the lambda's parameter type cannot be inferred by the compiler and must be specified explicitly.
 
+## Apply checks conditionally
+
+Use `checkIf` to apply checks only when a condition holds.
+The condition is a Gatling Expression Language String that resolves a Boolean, or a function of the Session.
+
+{{< include-code "checkIf" java kt scala >}}
+
+Conditional checks keep their [scope]({{< ref "#scope-by-grpc-method-kind" >}}): on a stream, a conditional message check applies to every received message, while conditional status, header, and trailer checks apply once, when the stream ends.
+
+{{< alert warning >}}
+A conditional status code check replaces the [default status code check]({{< ref "#statuscode" >}}).
+When the condition doesn't hold, Gatling doesn't check the status code at all.
+{{< /alert >}}
+
+{{< alert info >}}
+`checkIf` isn't available in the JavaScript and TypeScript SDK yet.
+{{< /alert >}}
+
 ## Priorities
 
 Checks are performed in the following order independently of the order in which they are defined:
