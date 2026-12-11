@@ -39,11 +39,15 @@ The module creates the following resources, each named after the `name` input, `
 
 - An ECS cluster, and a Fargate service that runs one task, never two at once.
 - An internet-facing Application Load Balancer, which serves HTTPS on port 443 with your ACM certificate, keeps a
-  connection open for 630 seconds of silence, and checks the server's health on `/q/health/ready`.
+  connection open for 630 seconds of silence, and checks the server's health on `/q/health/ready`. With
+  `load_balancer.access_logs`, it also writes its access logs to your S3 bucket.
 - The security groups of the load balancer, open on port 443 to `load_balancer.ingress_cidrs`, `0.0.0.0/0` by
   default, and of the task, open on port 8080 to the load balancer only.
-- The task's IAM roles. The execution role can read the secrets you name, and no other secret.
-- A CloudWatch log group, `/ecs/<name>-service`, which keeps the server's log 30 days by default.
+- The task's IAM roles. The execution role can read the secrets you name, and no other secret. With
+  `task.cloudwatch_logs.kms_key_arn`, it can also use that KMS key to write the server's log, through CloudWatch Logs
+  only.
+- A CloudWatch log group, `/ecs/<name>-service`, which keeps the server's log 30 days by default. CloudWatch Logs
+  encrypts the log with a key AWS manages, or with your KMS key when you set `task.cloudwatch_logs.kms_key_arn`.
 
 ### Gather what you supply
 
@@ -57,13 +61,20 @@ The module creates no network, certificate, or DNS record. Before you apply it, 
   Allow `api.gatling.io` too: it's the Gatling Enterprise API, which upcoming releases of the server call.
 - A hostname for the server, such as `gatling-ai.example.com`, in a DNS zone you manage, and an ACM certificate for it
   in the region you deploy to.
+- Optionally, a KMS key to encrypt the server's log with, and an S3 bucket for the load balancer's access logs, both in
+  the region you deploy to. The module's README gives the key policy that
+  [encrypting the log with your KMS key](https://github.com/gatling/terraform-aws-ai-server#encrypt-the-servers-log-with-your-kms-key)
+  needs, and the bucket policy that
+  [writing the access logs to S3](https://github.com/gatling/terraform-aws-ai-server#write-the-load-balancers-access-logs-to-s3)
+  needs.
 - An AWS identity to run Terraform with, allowed to create, read, tag, update, and delete what the module manages: the
   ECS cluster, task definition, and service; the Elastic Load Balancing load balancer, target group, and listener; the
-  EC2 security groups; the IAM roles and policy, with `iam:PassRole` on the two roles; and the CloudWatch Logs log
-  group and its retention. It also reads the VPC, its subnets, and the Availability Zones, and needs the other EC2
-  actions that Elastic Load Balancing requires to create the load balancer. In an account where ECS or Elastic Load
-  Balancing has no service-linked role yet, it needs `iam:CreateServiceLinkedRole`. The module's
-  [prerequisites](https://github.com/gatling/terraform-aws-ai-server#prerequisites) list these actions by service.
+  EC2 security groups; the IAM roles and policies, with `iam:PassRole` on the two roles; and the CloudWatch Logs log
+  group and its retention. With a KMS key, it also needs `kms:DescribeKey` on the key, and `logs:AssociateKmsKey` and
+  `logs:DisassociateKmsKey` to change the log group's key later. It also reads the VPC, its subnets, and the
+  Availability Zones, and needs the other EC2 actions that Elastic Load Balancing requires to create the load balancer.
+  In an account where ECS or Elastic Load Balancing has no service-linked role yet, it needs
+  `iam:CreateServiceLinkedRole`. The module's [prerequisites](https://github.com/gatling/terraform-aws-ai-server#prerequisites) list these actions by service.
 
 Then store the secrets in AWS Secrets Manager:
 
