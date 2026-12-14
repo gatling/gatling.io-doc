@@ -1,0 +1,6 @@
+{{- /* Returns a list item linking a page's Markdown version, with its description: the format llms.txt uses. */ -}}
+{{- $item := printf "- [%s](%s)" .Title (.OutputFormats.Get "markdown").Permalink -}}
+{{- with .Description -}}
+  {{- $item = printf "%s: %s" $item . -}}
+{{- end -}}
+{{- return $item -}}

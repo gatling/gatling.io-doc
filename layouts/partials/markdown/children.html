@@ -1,0 +1,14 @@
+{{- /*
+  Returns a section's child pages in sidebar order (its `ordering` front matter, as partials/sidebar/menu.html reads
+  it), without private pages and pages that have no Markdown version. Shared by the section lists of the Markdown
+  pages and by llms.txt, so both list the same pages in the same order.
+*/ -}}
+{{- $children := slice -}}
+{{- range .Params.ordering -}}
+  {{- with $.GetPage . -}}
+    {{- if and (ne .Params.private true) (.OutputFormats.Get "markdown") -}}
+      {{- $children = $children | append . -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $children -}}

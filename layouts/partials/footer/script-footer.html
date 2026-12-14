@@ -1,0 +1,58 @@
+
+{{ $jq := resources.Get "js/jquery.ts" -}}
+{{ $jq := $jq | babel | js.Build -}}
+
+{{ $templates := slice -}}
+{{ $templates = $templates | append "clipboard" -}}
+{{ $templates = $templates | append "cookies" -}}
+{{ $templates = $templates | append "darkmode" -}}
+{{ $templates = $templates | append "docsearch" -}}
+{{ $templates = $templates | append "instant.page" -}}
+{{ $templates = $templates | append "lazysizes" -}}
+{{ $templates = $templates | append "lightbox" -}}
+{{ $templates = $templates | append "menu" -}}
+{{ $templates = $templates | append "tabs" -}}
+
+{{ $context := . -}}
+{{ $resources := slice -}}
+{{ range $templates -}}
+  {{ $template := resources.Get (printf "js/%s.ts" .) -}}
+  {{ $resource := $template | resources.ExecuteAsTemplate "main.js" $context | babel -}}
+  {{ $resources = $resources | append $resource -}}
+{{ end -}}
+{{ $main := $resources | resources.Concat "main.js" | js.Build -}}
+
+{{ if eq (hugo.Environment) "development" -}}
+  <script src="{{ $jq.Permalink }}" defer></script>
+  <script src="{{ $main.Permalink }}" defer></script>
+{{ else -}}
+  {{ $jq := $jq | minify | fingerprint "sha512" -}}
+  <script src="{{ $jq.Permalink }}" integrity="{{ $jq.Data.Integrity }}" crossorigin="anonymous" defer></script>
+  {{ $main := $main | minify | fingerprint "sha512" -}}
+  <script src="{{ $main.Permalink }}" integrity="{{ $main.Data.Integrity }}" crossorigin="anonymous" defer></script>
+{{ end -}}
+
+{{ if and (.Store.Get "hasMermaid") (isset .Site.Params "mermaid") (isset .Site.Params.mermaid "moduleurl") -}}
+{{- $mermaidInit := resources.Get "js/mermaid-init.js" | resources.ExecuteAsTemplate "mermaid-init.js" . -}}
+<script type="module">{{ $mermaidInit.Content | safeJS }}</script>
+{{- end }}
+
+{{ if .Page.Param "swagger-ui" -}}
+  {{ $swaggerUIJS := resources.Get "js/swagger-ui.ts" -}}
+  {{ $options := dict
+    "minify" (cond hugo.IsDevelopment false true)
+    "targetPath" (cond hugo.IsDevelopment "swagger-ui.js" "swagger-ui.min.js")
+  -}}
+  {{ $swaggerUIJS := $swaggerUIJS | babel | js.Build $options -}}
+  {{ if hugo.IsDevelopment -}}
+    <script src="{{ $swaggerUIJS.Permalink }}" defer></script>
+  {{ else -}}
+    {{ $swaggerUIJS := $swaggerUIJS | fingerprint "sha512" -}}
+    <script src="{{ $swaggerUIJS.Permalink }}" integrity="{{ $swaggerUIJS.Data.Integrity }}" crossorigin="anonymous" defer></script>
+  {{ end }}
+{{ end -}}
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  document.querySelector(".docs-link.active")?.scrollIntoView({ behavior: "instant", block: "center" });
+});
+</script>

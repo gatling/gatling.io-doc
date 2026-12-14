@@ -1,0 +1,21 @@
+.home .card,
+.contributors.list .card,
+.tutorials.list .card {
+  margin-top: 2rem;
+  margin-bottom: 2rem;
+}
+
+.home .card:hover,
+.contributors.list .card:hover,
+.tutorials.list .card:hover {
+  transform: scale(1.025);
+}
+
+.tutorials-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.tutorials-footer {
+  text-align: center;
+}

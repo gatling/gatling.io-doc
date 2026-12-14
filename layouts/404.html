@@ -1,0 +1,13 @@
+{{ define "main" }}
+<div class="row flex-xl-nowrap">
+  <div class="col-lg-5 col-xl-4 docs-sidebar">
+    <nav class="docs-links" aria-label="Main navigation">
+      {{ partial "sidebar/menu.html" . }}
+    </nav>
+  </div>
+  <main class="docs-content col-lg-10 col-xl-11 mx-xl-auto">
+    <h1>Page not found</h1>
+    <p class="lead">The page you are looking for doesn't exist or has been moved.</p>
+  </main>
+</div>
+{{ end }}

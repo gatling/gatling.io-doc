@@ -1,0 +1,64 @@
+{{ if .IsHome -}}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "url": "{{ "/" | absURL }}",
+    "name": "{{ .Site.Params.title }}",
+    "logo": "{{ "/" | absURL }}{{ .Site.Params.schemaLogo }}",
+    "sameAs": [
+      "{{ .Site.Params.schemaTwitter | safeURL }}",
+      "{{ .Site.Params.schemaLinkedIn | safeURL }}",
+      "{{ .Site.Params.schemaGitHub | safeURL }}"
+    ]
+  }
+  </script>
+  {{ if .Site.Params.siteLinksSearchBox -}}
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "url": "{{ "/" | absURL }}",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "{{ "/" | absURL }}?q={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    }
+    </script>
+  {{ end -}}
+{{ end -}}
+
+{{- /* Source: https://bullaki.com/projects/web-design/seo-with-hugo-5-breadcrumbs/ */}}
+{{- $scratch := newScratch -}}
+{{- $scratch.Set "count" 1 -}}
+
+{{- define "partials/inline/breadcrumbData" -}}
+  {{- $scratchCtx := .scratch -}}
+  {{- with .parent }}
+    {{ partial "inline/breadcrumbData" (dict "scratch" $scratchCtx "parent" .Parent) }}
+    {{- $scratchCtx.Add "listItem" (slice (dict 
+      "@type" "ListItem"
+      "position" ($scratchCtx.Get "count")
+      "name" (default .Title .Params.menutitle)
+      "item" .Permalink
+    )) -}}
+    {{- $scratchCtx.Add "count" 1 -}}
+  {{- end }}
+{{- end -}}
+
+{{ partial "inline/breadcrumbData" (dict "scratch" $scratch "parent" .Parent) }}
+
+{{- $scratch.Add "listItem" (slice (dict 
+  "@type" "ListItem"
+  "position" ($scratch.Get "count")
+  "name" (default .Title .Params.menutitle)
+)) -}}
+
+{{- $scratch.SetInMap "breadcrumb" "@context" "https://schema.org" -}}
+{{- $scratch.SetInMap "breadcrumb" "@type" "BreadcrumbList" -}}
+{{- $scratch.SetInMap "breadcrumb" "itemListElement" ($scratch.Get "listItem") -}}
+
+<script type="application/ld+json">
+  {{- $scratch.Get "breadcrumb" | jsonify (dict "prefix" " " "indent" "  ") | safeJS -}}
+</script>

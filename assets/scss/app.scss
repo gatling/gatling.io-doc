@@ -1,0 +1,57 @@
+$baseUrl: "{{ strings.TrimRight "/" .Site.BaseURL }}";
+
+/** Import Bootstrap functions */
+@import "bootstrap/scss/functions";
+
+/** Import theme variables */
+@import "common/variables";
+@import "themes/root";
+
+/** Import Bootstrap */
+@import "bootstrap/scss/bootstrap";
+
+/** Import Font Awesome */
+$fa-font-path: $baseUrl + "/webfonts";
+
+@import "@fortawesome/fontawesome-free/scss/fontawesome";
+@import "@fortawesome/fontawesome-free/scss/brands";
+@import "@fortawesome/fontawesome-free/scss/regular";
+@import "@fortawesome/fontawesome-free/scss/solid";
+
+/** Import theme styles */
+
+@import "common/global";
+@import "common/dark";
+@import "common/scrollbar";
+
+@import "components/alerts";
+@import "components/badges";
+@import "components/buttons";
+@import "components/cards";
+@import "components/code";
+@import "components/colors";
+@import "components/cookies";
+@import "components/comments";
+@import "components/embed";
+@import "components/forms";
+@import "components/highlight";
+@import "components/images";
+@import "components/lightbox";
+@import "components/menu";
+@import "components/mermaid";
+@import "components/search";
+@import "components/syntax";
+@import "components/tables";
+
+@import "docsearch/variables";
+@import "@docsearch/css/dist/modal";
+@import "docsearch/overrides";
+
+@import "layouts/footer";
+@import "layouts/header";
+@import "layouts/home";
+@import "layouts/pages";
+@import "layouts/posts";
+@import "layouts/sidebar";
+
+@import "components/home-blocks";

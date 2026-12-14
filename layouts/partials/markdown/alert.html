@@ -1,0 +1,7 @@
+{{- /* Returns .text as a GitHub-style Markdown alert, the alert shortcode's .type mapped to the closest alert type. */ -}}
+{{- $types := dict "info" "NOTE" "tip" "TIP" "warning" "WARNING" "danger" "CAUTION" "enterprise" "IMPORTANT" -}}
+{{- $lines := slice (printf "> [!%s]" (index $types .type | default "NOTE")) -}}
+{{- range split (strings.TrimSpace .text) "\n" -}}
+  {{- $lines = $lines | append (strings.TrimRight " " (printf "> %s" .)) -}}
+{{- end -}}
+{{- return delimit $lines "\n" -}}

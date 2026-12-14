@@ -1,0 +1,9 @@
+{{- /* Returns every page below a section, depth first, in sidebar order (see markdown/children.html). */ -}}
+{{- $pages := slice -}}
+{{- range partial "markdown/children.html" . -}}
+  {{- $pages = $pages | append . -}}
+  {{- range partial "markdown/descendants.html" . -}}
+    {{- $pages = $pages | append . -}}
+  {{- end -}}
+{{- end -}}
+{{- return $pages -}}

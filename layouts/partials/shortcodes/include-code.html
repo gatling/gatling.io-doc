@@ -1,0 +1,114 @@
+{{- /*
+  Cuts the snippets an include-code shortcode shows, one per language, out of the page bundle's sample files.
+  Takes the shortcode context, returns a dict: languages (in display order), code (language to snippet), labels
+  (language to tab label). Shared by include-code.html and include-code.markdown.md, so both show the same code.
+*/ -}}
+
+{{- if isset .Site.Params "languages" -}}
+  {{- if not (isset .Site.Params.languages "default") -}}
+    {{- errorf "%s: missing parameter languages.default, check params.yml" .Position -}}
+  {{- end -}}
+  {{- if not (isset .Site.Params.languages "labels") -}}
+    {{- errorf "%s: missing parameter languages.labels, check params.yml" .Position -}}
+  {{- end -}}
+{{- else -}}
+  {{- errorf "%s: missing parameter languages, check params.yml" .Position -}}
+{{- end -}}
+
+{{- $labels := dict -}}
+{{- $ordering := slice -}}
+{{- range .Site.Params.languages.labels -}}
+  {{- range $language, $label := . -}}
+    {{- $labels = merge $labels (dict $language $label) -}}
+    {{- $ordering = $ordering | append $language -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $pathWithAnchorTag := (.Get 0) -}}
+{{- if not $pathWithAnchorTag -}}
+  {{- errorf "%s: missing resource name" .Position -}}
+{{- end -}}
+
+{{- $path := "" -}}
+{{- $tag := "" -}}
+
+{{- if in $pathWithAnchorTag "#" -}}
+  {{- $split := split $pathWithAnchorTag "#" -}}
+  {{- $path = index $split 0 -}}
+  {{- $tag = index $split 1 -}}
+{{- else -}}
+  {{- $path = $pathWithAnchorTag -}}
+{{- end -}}
+
+{{- $languages := slice -}}
+{{- if eq (len .Params) 1 -}}
+  {{- $languages = append $languages $ordering -}}
+{{- else -}}
+  {{- if and (in $path ".") (gt (len .Params) 2) -}}
+    {{- warnf "%s: shouldn't specify file extension with multiple languages" .Position -}}
+  {{- end -}}
+  {{- range $element := (after 1 .Params) -}}
+    {{- $languages = $languages | append $element -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $code := dict -}}
+{{- range $languages -}}
+  {{- $page := $.Page.Resources.GetMatch (printf "**%s" $path) -}}
+  {{- if not $page -}}
+    {{- if in $path "." -}}
+      {{- $split := split $path "." -}}
+      {{- $path = index $split 0 -}}
+    {{- end -}}
+    {{- $pathWithExt := printf "**%s*.%s" $path . -}}
+    {{- $page = $.Page.Resources.GetMatch $pathWithExt -}}
+    {{- if not $page -}}
+      {{- $tag = $path -}}
+      {{- $page = $.Page.Resources.GetMatch (printf "**.%s" .) -}}
+      {{- if not $page -}}
+        {{- errorf "%s: could not find file %s or any file with extension .%s" $.Position $pathWithExt . -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+
+  {{- $content := $page.Content -}}
+  {{- if $tag -}}
+    {{- $content = "" -}}
+    {{- range (split $tag ",") -}}
+      {{- $anchor := printf "//#%s" . -}}
+      {{- if in ($page.Content) $anchor -}}
+        {{- $extract := index (split ($page.Content) $anchor) 1 -}}
+        {{- $trimmed := trim $extract "\r\n" -}}
+        {{- if $content -}}
+          {{- $content = printf "%s\n\n%s" $content $trimmed -}}
+        {{- else -}}
+          {{- $content = $trimmed -}}
+        {{- end -}}
+      {{- else -}}
+        {{- errorf "%s: missing anchor tag %s inside file %s" $.Position $anchor $path -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $split := split $content "\n" -}}
+  {{- $indent := 100 -}}
+  {{- range $split -}}
+    {{- if gt (len .) 0 -}}
+      {{- $subindent := sub (len .) (len (trim . " ")) -}}
+      {{- $indent = cond (lt $subindent $indent) $subindent $indent -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $reindent := $split -}}
+  {{- if gt $indent 0 -}}
+    {{- $reindent = apply $split "substr" "." $indent -}}
+  {{- end -}}
+  {{- $cleaned := slice -}}
+  {{- range $reindent -}}
+    {{- if not (strings.Contains . "@ts-ignore") -}}
+      {{- $cleaned = $cleaned | append . -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $content = delimit $cleaned "\n" -}}
+  {{- $code = merge $code (dict . $content) -}}
+{{- end -}}
+
+{{- return dict "languages" $languages "code" $code "labels" $labels -}}

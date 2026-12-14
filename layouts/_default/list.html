@@ -1,0 +1,22 @@
+{{ define "main" }}
+<div class="row flex-xl-nowrap">
+  <div class="col-lg-5 col-xl-4 docs-sidebar">
+    <nav class="docs-links" aria-label="Main navigation">
+      {{ partial "sidebar/menu.html" . }}
+    </nav>
+  </div>
+  {{- /* Section pages show the same table of contents as regular pages, as long as their own content has headings */ -}}
+  {{ if and (not .IsHome) (ne .Params.toc false) (in .TableOfContents "<li>") -}}
+  <nav class="docs-toc d-none d-xl-block col-xl-3" aria-label="Secondary navigation">
+    {{ partial "sidebar/toc.html" . }}
+  </nav>
+  <div class="docs-content col-lg-10 col-xl-8 mx-xl-auto">
+  {{ else -}}
+  <div class="docs-content col-lg-10 col-xl-11 mx-xl-auto">
+  {{ end -}}
+    <article>
+      {{ partial "list/default" . }}
+    </article>
+  </div>
+</div>
+{{ end }}
