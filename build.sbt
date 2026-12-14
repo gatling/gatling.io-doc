@@ -6,7 +6,7 @@ import _root_.io.gatling.build.license.ApacheV2License
 import org.jetbrains.sbt.kotlin.Keys.*
 
 private val gatlingVersion = "3.17.0"
-private val gatlingGrpcVersion = "3.16.1"
+private val gatlingGrpcVersion = "3.17.0"
 private val gatlingMqttVersion = "3.16.1"
 private val gatlingGraphqlVersion = "3.17.0"
 private val gatlingJdbcVersion = "3.17.0"
