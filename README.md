@@ -17,7 +17,7 @@ brew install sass/sass/sass
 
 Either way, once launched, you can visit at [http://localhost:1313](http://localhost:1313)
 
-Served locally, the site starts its menu with a Shortcodes section: every shortcode, with its parameters, its source and how it renders. Production builds leave it out.
+Served locally, the site's header links to a Shortcodes page: every shortcode, with its parameters, its source and how it renders. Production builds leave it out.
 
 ### Docker-compose
 

@@ -13,7 +13,7 @@ pygmentsUseClasses: true
 # The shortcode showcase is for contributors: served locally, never published
 cascade:
   - target:
-      path: "{/showcase,/showcase/**}"
+      path: /showcase
       environment: production
     build:
       list: never

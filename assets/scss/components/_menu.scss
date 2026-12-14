@@ -38,13 +38,15 @@
   color: #aaa;
 }
 
-.navbar-light .navbar-nav .active .nav-link,
-.navbar-light .navbar-nav .active .banner .nav a,
-.banner .nav .navbar-light .navbar-nav .active a {
-  color: #fff;
-  border-radius: 20px;
-  padding:3px 10px;
-  margin-top: 5px;
+// The header link to the page being read: bold, in the Gatling Enterprise purple
+.navbar-light .navbar-nav .nav-link[aria-current="page"] {
+  color: #6161d6;
+  font-weight: 700;
+}
+
+// Lightened in dark mode, where the plain purple falls short of a 4.5:1 contrast on the header
+[data-dark-mode] body .navbar-light .navbar-nav .nav-link[aria-current="page"] {
+  color: color-mix(in srgb, #6161d6, #fff 30%);
 }
 
 [data-dark-mode] body .navbar-light .navbar-nav .show > .nav-link,

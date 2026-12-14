@@ -5,7 +5,8 @@
       {{ partial "sidebar/menu.html" . }}
     </nav>
   </div>
-  {{ if .Param "swagger-ui" -}}
+  {{- /* Swagger UI gets the full width, without the table of contents, unless the page asks for it (the shortcode showcase) */}}
+  {{ if and (.Param "swagger-ui") (ne .Params.toc true) -}}
   <main class="docs-content col-xl-12 col-lg-11 col-xl-9">
   {{ else -}}
     {{ if ne .Params.toc false -}}
