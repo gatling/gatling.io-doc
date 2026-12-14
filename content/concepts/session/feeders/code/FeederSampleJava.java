@@ -65,6 +65,9 @@ csv("foo").random();
 //#circular
 csv("foo").circular();
 //#circular
+//#per-user
+feed(csv("products.csv").perUser());
+//#per-user
   }
 
   {
