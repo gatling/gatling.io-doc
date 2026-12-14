@@ -354,11 +354,11 @@ gatling.enterprise.package {
   }
   simulations = [
     {
-      # id = "00000000-0000-0000-0000-000000000001"
+      # id = "test_00000000000000000000000000"
       simulation = "com.example.SimulationA"
     },
     {
-      # id = "00000000-0000-0000-0000-000000000002"
+      # id = "test_00000000000000000000000000"
       simulation = "com.example.SimulationB"
       parameters {
         ignoreDefaults = true
@@ -394,7 +394,7 @@ For **`com.example.SimulationB`** in the example, its properties are combined wi
 
 ```hocon
 {
-  # id = "00000000-0000-0000-0000-000000000002"
+  # id = "test_00000000000000000000000000"
   simulation = "com.example.SimulationB"
   parameters {
     ignoreDefaults = true
