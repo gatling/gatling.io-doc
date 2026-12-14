@@ -19,7 +19,7 @@ import io.gatling.javaapi.core.FeederBuilder;
 import io.gatling.javaapi.core.ScenarioBuilder;
 import io.gatling.javaapi.core.PopulationBuilder;
 import io.gatling.javaapi.core.Simulation;
-import io.gatling.javaapi.core.Assertion;
+import io.gatling.javaapi.core.Slo;
 import io.gatling.javaapi.http.HttpProtocolBuilder;
 import io.gatling.javaapi.http.HttpRequestActionBuilder;
 
@@ -250,17 +250,17 @@ static final PopulationBuilder injectionProfile(ScenarioBuilder scn) {
 //#injection-profile-switch
 
 //#assertions
-// Define assertions for different test types
-// Reference: https://docs.gatling.io/concepts/assertions/
-static final List<Assertion> assertions = List.of(
-  global().responseTime().percentile(90.0).lt(500),
-  global().failedRequests().percent().lt(5.0));
+// Define SLOs for different test types
+// Reference: https://docs.gatling.io/concepts/slos/
+static final List<Slo> slos = List.of(
+  slo.requests().responseTime().percentile(90.0).lt(500.0),
+  slo.requests().errorRatio().lt(5.0));
 
-static final List<Assertion> getAssertions() {
+static final List<Slo> getSlos() {
   return switch (testType) {
-    case "capacity", "soak", "stress", "breakpoint", "ramp-hold" -> assertions;
-    case "smoke" -> List.of(global().failedRequests().count().lt(1L));
-    default -> assertions;
+    case "capacity", "soak", "stress", "breakpoint", "ramp-hold" -> slos;
+    case "smoke" -> List.of(slo.requests().errorCount().lt(1.0));
+    default -> slos;
   };
 }
 //#assertions
@@ -269,7 +269,7 @@ static final List<Assertion> getAssertions() {
 // Set up the simulation with scenarios, load profiles, and assertions
 {
   setUp(injectionProfile(scn1), injectionProfile(scn2))
-    .assertions(getAssertions())
+    .slos(getSlos())
     .protocols(httpProtocolWithAuthentication);
 }
 //#setup-block

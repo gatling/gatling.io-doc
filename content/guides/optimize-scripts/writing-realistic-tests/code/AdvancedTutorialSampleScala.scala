@@ -223,17 +223,17 @@ private def injectionProfile(scn: ScenarioBuilder): PopulationBuilder = {
 //#injection-profile-switch
 
 //#assertions
-// Define assertions for different test types
-// Reference: https://docs.gatling.io/concepts/assertions/
-private def assertions: Seq[Assertion] = Seq(
-  global.responseTime.percentile(90.0).lt(500),
-  global.failedRequests.percent.lt(5.0))
+// Define SLOs for different test types
+// Reference: https://docs.gatling.io/concepts/slos/
+private def slos: Seq[Slo] = Seq(
+  slo.requests.responseTime.percentile(90.0).lt(500.0),
+  slo.requests.errorRatio.lt(5.0))
 
-private def getAssertions(): Seq[Assertion] = {
+private def getSlos(): Seq[Slo] = {
   testType match {
-    case "capacity" | "soak" | "stress" | "breakpoint" | "ramp-hold" => assertions
-    case "smoke" => Seq(global.failedRequests.count.lt(1L))
-    case _ => assertions
+    case "capacity" | "soak" | "stress" | "breakpoint" | "ramp-hold" => slos
+    case "smoke" => Seq(slo.requests.errorCount.lt(1.0))
+    case _ => slos
   }
 }
 //#assertions
@@ -241,7 +241,7 @@ private def getAssertions(): Seq[Assertion] = {
 //#setup-block
 // Set up the simulation with scenarios, load profiles, and assertions
 setUp(injectionProfile(scn1),injectionProfile(scn2))
-  .assertions(getAssertions(): _*)
+  .slos(getSlos(): _*)
   .protocols(httpProtocolWithAuthentication)
 //#setup-block
 

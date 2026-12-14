@@ -69,10 +69,10 @@ public class DualJourneySimulation extends Simulation {
         constantUsersPerSec(2).during(180)
       ).protocols(httpProtocol)
 
-    ).assertions(
-      global().successfulRequests().percent().gt(99.0),
-      forAll().responseTime().percentile3().lt(1500),
-      details("02 Purchase", "Submit Order").successfulRequests().percent().gt(98.0)
+    ).slos(
+      slo.requests().successRatio().gt(99.0),
+      slo.forEachRequest().responseTime().percentile(95.0).lt(1500.0),
+      slo.request("02 Purchase", "Submit Order").successRatio().gt(98.0)
     );
   }
 }

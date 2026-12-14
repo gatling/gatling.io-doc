@@ -61,11 +61,11 @@ For more information regarding protocols configurations, see the HttpProtocol se
 
 ## Acceptance criteria
 
-Assertions are configured on the setUp.
+Service Level Objectives (SLOs) are configured on the setUp.
 
 {{< include-code "assertions" >}}
 
-For more information regarding assertions, see the dedicated section [here]({{< ref "assertions" >}}).
+For more information regarding SLOs, see the dedicated section [here]({{< ref "slos" >}}).
 
 ## Global pause configuration
 

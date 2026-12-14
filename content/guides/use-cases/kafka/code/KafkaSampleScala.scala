@@ -55,7 +55,7 @@ class KafkaSampleScala extends Simulation {
   setUp(population)
     .protocols(kafkaProtocol)
     // fail the run when more than 1% of the records fail
-    .assertions(global.failedRequests.percent.lt(1.0))
+    .slos(slo.requests.errorRatio.lt(1.0))
 }
 //#complete
 

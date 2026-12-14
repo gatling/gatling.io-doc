@@ -54,4 +54,21 @@ setUp(scn.inject(injectionProfile))
 setUp(scn.inject(injectionProfile))
   .assertions(details("MyGroup").requestsPerSec.between(100, 1000))
 //#examples
+
+//#migrate
+// before
+setUp(scn.inject(injectionProfile))
+  .assertions(
+    global.responseTime.percentile(95).lt(500),
+    forAll.failedRequests.percent.lte(1),
+    details("MyGroup").responseTime.mean.lt(2000)
+  )
+// after
+setUp(scn.inject(injectionProfile))
+  .slos(
+    slo.requests.responseTime.percentile(95.0).lt(500.0),
+    slo.forEachRequest.errorRatio.lte(1.0),
+    slo.group("MyGroup").activeTime.mean.lt(2000.0)
+  )
+//#migrate
 }

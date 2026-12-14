@@ -35,8 +35,8 @@ class EcommerceGithubActionSampleKotlin : Simulation() {
     init {
         setUp(
             GetHome.injectOpen(atOnceUsers(1))
-        ).assertions(
-            global().successfulRequests().percent().gt(90.0)
+        ).slos(
+            slo.requests().successRatio().gt(90.0)
         ).protocols(httpProtocol)
     }
 //#set-up

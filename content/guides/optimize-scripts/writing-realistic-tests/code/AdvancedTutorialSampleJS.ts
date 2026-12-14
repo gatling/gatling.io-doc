@@ -24,13 +24,13 @@ import {
   randomSwitch,
   uniformRandomSwitch,
   percent,
-  global,
   constantUsersPerSec,
   incrementUsersPerSec,
   rampUsersPerSec,
   stressPeakUsers,
   getParameter,
   jsonFile,
+  slo
 } from "@gatling.io/core";
 import { http, status } from "@gatling.io/http";
 import { jmesPath } from "@gatling.io/core";
@@ -235,25 +235,25 @@ const injectionProfile = (scn) => {
 //#injection-profile-switch
 
 //#assertions
-// Define assertions for different test types
-// Reference: https://docs.gatling.io/concepts/assertions/
-const assertions = [
-  global().responseTime().percentile(90.0).lt(500),
-  global().failedRequests().percent().lt(5.0)
+// Define SLOs for different test types
+// Reference: https://docs.gatling.io/concepts/slos/
+const slos = [
+  slo.requests().responseTime().percentile(90.0).lt(500.0),
+  slo.requests().errorRatio().lt(5.0)
 ];
 
-const getAssertions = () => {
+const getSlos = () => {
   switch (testType) {
     case "capacity":
     case "soak":
     case "stress":
     case "breakpoint":
     case "ramp-hold":
-      return assertions;
+      return slos;
     case "smoke":
-      return [global().failedRequests().count().lt(1.0)];
+      return [slo.requests().errorCount().lt(1.0)];
     default:
-      return assertions;
+      return slos;
   }
 };
 //#assertions
@@ -270,7 +270,7 @@ const httpProtocol = withAuthenticationHeader(
 //#setup-block
 // Set up the simulation with scenarios, load profiles, and assertions
 setUp(injectionProfile(scn1), injectionProfile(scn2))
-.assertions(...getAssertions())
+.slos(...getSlos())
 .protocols(httpProtocol);
 //#setup-block
 }

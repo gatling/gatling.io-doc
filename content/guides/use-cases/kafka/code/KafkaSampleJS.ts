@@ -19,10 +19,10 @@ import {
   StringBody,
   atOnceUsers,
   getParameter,
-  global,
   incrementUsersPerSec,
   scenario,
-  simulation
+  simulation,
+  slo
 } from "@gatling.io/core";
 import { kafka } from "@gatling.io/kafka";
 
@@ -58,7 +58,7 @@ export default simulation((setUp) => {
   setUp(population)
     .protocols(kafkaProtocol)
     // fail the run when more than 1% of the records fail
-    .assertions(global().failedRequests().percent().lt(1.0));
+    .slos(slo.requests().errorRatio().lt(1.0));
 });
 //#complete
 

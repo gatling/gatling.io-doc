@@ -38,10 +38,10 @@ Need help with IDE configuration or directory layout? Revisit the [Installation 
 | Protocol | Shared configuration (e.g., base URL, headers) applied to one or more scenarios. | [HTTP protocol reference]({{< ref "/reference/script/http/protocol" >}}) |
 | Scenario | Virtual user behaviour—a sequence of actions that represents a workflow. | [Scenario SDK reference]({{< ref "/concepts/scenario" >}}) |
 | Feeder | Test data source (CSV, JSON, JDBC, custom code). | [Feeder reference]({{< ref "/concepts/session/feeders" >}}) |
-| Checks & Assertions | Response validations and pass/fail thresholds for your run. | [Checks]({{< ref "/concepts/checks" >}}), [Assertions]({{< ref "/concepts/assertions" >}}) |
+| Checks & SLOs | Response validations and pass/fail thresholds for your run. | [Checks]({{< ref "/concepts/checks" >}}), [SLOs]({{< ref "/concepts/slos" >}}) |
 | Injection Profile | Defines the arrival rate and ramp-up strategy for virtual users. | [Injection SDK reference]({{< ref "/concepts/injection" >}}) |
 
-**Mental model:** translate your business journey into scenarios, feed them data, run users through an injection profile, and guard the outcome with assertions.
+**Mental model:** translate your business journey into scenarios, feed them data, run users through an injection profile, and guard the outcome with SLOs.
 
 ## Assemble a baseline simulation
 Start from a single-scenario template, then break logic into helpers as the script grows.
@@ -87,7 +87,7 @@ Use injection profiles to express how traffic arrives. Combine warm-up, steady s
 
 Highlights:
 - Mix scenarios with distinct arrival rates to mirror different user personas.
-- Detect regressions with assertions on `global()` and `details("scenario", "request")`.
+- Detect regressions with SLOs on `slo.requests()` and `slo.request("group", "request")`.
 - Keep human-readable names (`"01 Browse"`) so reports stay sorted and readable.
 
 Common injection shortcuts:
@@ -112,7 +112,7 @@ Prefer pacing by arrival rate or closed workload models? Study the [injection SD
 ## Operational hygiene
 - Version your tests alongside application code and review them like any other pull request.
 - Externalize secrets via environment variables or the Gatling Enterprise console—never hard-code credentials.
-- Document target SLOs in code using assertions so CI builds surface performance regressions immediately.
+- Document target SLOs in code so CI builds surface performance regressions immediately.
 - Share knowledge: keep README notes or ADRs that explain scenarios, target metrics, and known limitations.
 
 ## Where to go next

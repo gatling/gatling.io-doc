@@ -65,7 +65,7 @@ setUp(
 
 //#assertions
 setUp(scn.inject(atOnceUsers(1)))
-  .assertions(global.failedRequests.count.is(0))
+  .slos(slo.requests.errorCount.is(0.0))
 //#assertions
 
 //#pauses

@@ -40,10 +40,10 @@ Need help with IDE configuration or project layout? Revisit the [Installation Gu
 | Protocol | Shared configuration (e.g., base URL, headers) applied to one or more scenarios. | [HTTP protocol reference]({{< ref "/reference/script/http/protocol" >}}) |
 | Scenario | Virtual user behavior—chains of requests, pauses, and logic. | [Scenario reference]({{< ref "/concepts/scenario" >}}) |
 | Feeder | Data source (arrays, CSV, custom functions) injected into sessions. | [Feeders reference]({{< ref "/concepts/session/feeders" >}}) |
-| Checks & Assertions | Response validations and pass/fail thresholds. | [Checks reference]({{< ref "/reference/script/http/checks" >}}), [Assertions]({{< ref "/concepts/assertions" >}}) |
+| Checks & SLOs | Response validations and pass/fail thresholds. | [Checks reference]({{< ref "/reference/script/http/checks" >}}), [SLOs]({{< ref "/concepts/slos" >}}) |
 | Injection Profile | Defines arrival rate and ramp-up strategy. | [Injection reference]({{< ref "/concepts/injection" >}}) |
 
-**Mental model:** translate your business journey into scenarios, feed them contextual data, drive them with an injection profile, and guard the outcome with assertions.
+**Mental model:** translate your business journey into scenarios, feed them contextual data, drive them with an injection profile, and guard the outcome with SLOs.
 
 ## Assemble a baseline simulation
 Start from a single module, then break logic into helpers as the script grows.
@@ -137,12 +137,12 @@ setUp(
     constantUsersPerSec(10).during(60)
   ),
   addWithCsrf.injectOpen(constantUsersPerSec(2).during(90))
-).assertions(
-  global().successfulRequests().percent().gt(99),
-  details("Browse", "Search").responseTime().percentile3().lt(1500)
+).slos(
+  slo.requests().successRatio().gt(99.0),
+  slo.request("Browse", "Search").responseTime().percentile(95.0).lt(1500.0)
 );
 
-// Import nothingFor, rampUsers, constantUsersPerSec, global, and details from "@gatling.io/core".
+// Import nothingFor, rampUsers, constantUsersPerSec, and slo from "@gatling.io/core".
 ```
 
 Need a refresher on each injection helper? Review the [injection reference]({{< ref "/concepts/injection" >}}) and the [workload modelling guide]({{< ref "/testing-concepts/workload-models" >}}).
@@ -155,7 +155,7 @@ Need a refresher on each injection helper? Review the [injection reference]({{< 
 ## Operational hygiene
 - Commit simulations alongside application code and review them like any other change.
 - Externalize secrets via environment variables or Gatling Enterprise [configuration-as-code]({{< ref "/reference/run-tests/sources/configuration-as-code/" >}}).
-- Encode SLOs with assertions so builds fail fast when thresholds are breached.
+- Encode SLOs in your simulations so builds fail fast when thresholds are breached.
 - Document scenario intent, metrics, and known caveats in README files or ADRs.
 
 ## Where to go next

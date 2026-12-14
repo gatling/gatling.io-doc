@@ -83,7 +83,7 @@ public class MqttSimulation extends Simulation {
 ```
 
 {{< alert tip >}}
-Consider adding assertions to your setup block. [Assertions]({{< ref "/concepts/assertions/#scope" >}}) allow you to specify the acceptable performance criteria for your test, and are returned on a pass/fail basis so you know instantly if your application is meeting the most important KPIs.
+Consider adding SLOs to your setup block. [SLOs]({{< ref "/concepts/slos" >}}) allow you to specify the acceptable performance criteria for your test, and are returned on a pass/fail basis so you know instantly if your application is meeting the most important KPIs.
 {{< /alert >}}
 
 ### Execute a performance test on Gatling Enterprise Edition

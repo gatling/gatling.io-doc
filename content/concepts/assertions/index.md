@@ -1,12 +1,16 @@
 ---
-title: Assertions
-seotitle: Gatling assertions scripting reference
-description: How to use assertions to define acceptance criteria and have your test pass or failed based on response time or request status statistics.
-lead: Learn how to set assertions on metrics like response time or number of failed requests, and export these results to a JUnit compatible format
+title: Assertions (deprecated)
+seotitle: Gatling assertions scripting reference, deprecated in favor of SLOs
+description: How to use the deprecated assertions to make your test pass or fail based on response time or request status statistics, and how to migrate them to SLOs.
+lead: Assertions are deprecated since Gatling 3.17 in favor of SLOs. Learn how they work and how to migrate them.
 date: 2021-04-20T18:30:56+02:00
 aliases:
   - /reference/script/core/assertions/
 ---
+
+{{< alert warning >}}
+Assertions are deprecated since Gatling 3.17: use [SLOs]({{< ref "/concepts/slos" >}}) instead, see [Migrate to SLOs](#migrate-to-slos).
+{{< /alert >}}
 
 ## Concepts
 
@@ -115,3 +119,31 @@ Gatling Enterprise Edition includes ramp up and ramp down [time window options](
 {{< alert warning >}}
 In Gatling Enterprise Edition, [Service Level Objectives (SLOs)]({{< ref "/reference/run-tests/tests/optional-config#slos" >}}) take precedence over assertions. When SLOs are configured on a test, assertions defined in the simulation code are not evaluated.
 {{< /alert >}}
+
+## Migrate to SLOs
+
+Gatling evaluates each assertion as the equivalent [SLO]({{< ref "/concepts/slos" >}}), so migrating doesn't change the result of your runs.
+At the end of a run with assertions, Gatling logs a warning with the `slos(...)` code that replaces them, in the Java, Kotlin, or Scala language of your simulation, ready to paste.
+
+Replace `assertions` with `slos` on the `setUp`, then translate each assertion:
+
+| Assertion | SLO |
+| --- | --- |
+| `global()` | `slo.requests()` |
+| `forAll()` | `slo.forEachRequest()` |
+| `details("MyGroup", "MyRequest")` | `slo.request("MyGroup", "MyRequest")` |
+| `details("MyGroup")` | `slo.group("MyGroup")` |
+| `responseTime()` on requests | `responseTime()` |
+| `responseTime()` on a group | `activeTime()` |
+| `percentile1()` to `percentile4()` | `percentile(value)`, with the percentiles of `gatling.conf`, 50, 75, 95, and 99 by default |
+| `allRequests().count()` | `count()` |
+| `successfulRequests().count()` | `successCount()` |
+| `failedRequests().count()` | `errorCount()` |
+| `successfulRequests().percent()` | `successRatio()` |
+| `failedRequests().percent()` | `errorRatio()` |
+| `requestsPerSec()` | `throughput()` |
+| `around(value, plusOrMinus)` | `between(value - plusOrMinus, value + plusOrMinus)` |
+
+For example:
+
+{{< include-code "migrate" >}}

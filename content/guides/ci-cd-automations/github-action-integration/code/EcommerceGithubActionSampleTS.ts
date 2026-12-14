@@ -19,7 +19,7 @@ import {
   simulation,
   scenario,
   atOnceUsers,
-  global,
+  slo
 } from "@gatling.io/core";
 import { http } from "@gatling.io/http";
 
@@ -38,8 +38,8 @@ export default simulation((setUp) => {
 //#set-up
 setUp(
     GetHome.injectOpen(atOnceUsers(1)),
-).assertions(
-    global().successfulRequests().percent().gt(90.0)
+).slos(
+    slo.requests().successRatio().gt(90.0)
 ).protocols(httpProtocol);
 //#set-up
 });

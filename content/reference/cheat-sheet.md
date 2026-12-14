@@ -455,156 +455,152 @@ content:
                   Inject a succession of <i>numberOfSteps</i> levels each one during <i>levelDuration</i> and increasing the number of users per sec by <i>incrementConcurrentUsers</i> starting from zero
                   or the optional <i>initialConcurrentUsers</i> and separated by optional ramps lasting <i>rampDuration</i>
 
-  - title: Assertions
-    description: Check that your results match your expectations
+  - title: SLOs
+    description: Check that your results match your objectives
     sections:
 
-      - title: Assertions
+      - title: SLOs
         functions:
 
-          - keyword: assertions
-            description: Declare the assertions on your simulation
+          - keyword: slos
+            description: Declare the SLOs of your simulation, which fail the run when they're not met
             syntax:
-              - signature: (assertions)
-                description: The assertions your simulation will be checked against
+              - signature: (slos)
+                description: The SLOs your simulation will be checked against
 
       - title: Scopes
         functions:
 
-          - keyword: global
-            description: Use statistics calculated from all requests
+          - keyword: slo.requests
+            description: All the requests of the run, as one
 
-          - keyword: forAll
-            description: Use statistics calculated for each individual request.
+          - keyword: slo.forEachRequest
+            description: Each request of the run, one by one
 
-          - keyword: details
-            description: Use statistics calculated from a group or a request
+          - keyword: slo.request
+            description: One request
             syntax:
               - signature: (path)
-                description: The request or group path
+                description: The groups of the request, then its name
 
-      - title: Statistics
+          - keyword: slo.group
+            description: One group
+            syntax:
+              - signature: (path)
+                description: The path of the group from the root group
+
+          - keyword: slo.forEachGroup
+            description: Each group of the run, one by one
+
+      - title: Measures
         functions:
 
           - keyword: responseTime
-            description: Target the response time in milliseconds
+            description: The response time of the requests, in milliseconds
 
-          - keyword: allRequests
-            description: Target the number of requests
+          - keyword: activeTime
+            description: The time spent in the requests of a group, in milliseconds
 
-          - keyword: failedRequests
-            description: Target the number of failed requests
+          - keyword: duration
+            description: The duration of a group, pauses included, in milliseconds (Gatling Enterprise only)
 
-          - keyword: successfulRequests
-            description: Target the number of successful requests
+          - keyword: count
+            description: The number of requests or groups
 
-          - keyword: requestsPerSec
-            description: Target the rate of requests per second
+          - keyword: successCount
+            description: The number of successful requests or groups
 
-      - title: Response time selectors
+          - keyword: errorCount
+            description: The number of failed requests or groups
+
+          - keyword: successRatio
+            description: The percentage of successful requests or groups
+
+          - keyword: errorRatio
+            description: The percentage of failed requests or groups
+
+          - keyword: throughput
+            description: The mean number of requests or groups per second
+
+      - title: Statistics of durations
         functions:
 
           - keyword: min
-            description: Perform the assertion on the minimum of the stat
+            description: The minimum
 
           - keyword: max
-            description: Perform the assertion on the maximum of the stat
+            description: The maximum
 
           - keyword: mean
-            description: Perform the assertion on the mean of the stat
+            description: The mean
 
           - keyword: stdDev
-            description: Perform the assertion on the standard deviation of the stat
-
-          - keyword: percentile1
-            description: Perform the assertion on the first percentile of the stat
-
-          - keyword: percentile2
-            description: Perform the assertion on the second percentile of the stat
-
-          - keyword: percentile3
-            description: Perform the assertion on the third percentile of the stat
-
-          - keyword: percentile4
-            description: Perform the assertion on the fourth percentile of the stat
+            description: The standard deviation
 
           - keyword: percentile
-            description: Perform the assertion on the given percentile of the stat
+            description: The given percentile
             syntax:
               - signature: (value)
-                description: The double value of percentile rank, between 0 and 100
+                description: The percentile rank, between 0 and 100
 
-      - title: Count selectors
-        functions:
-
-          - keyword: percent
-            description: Use the value as a percentage between 0 and 100
-
-          - keyword: count
-            description: Perform the assertion on the count of requests
-
-      - title: Assertions conditions
+      - title: Conditions
         functions:
 
           - keyword: lt
-            description: Check that the value of the statistic is less than the threshold
+            description: Check that the measure is less than the threshold
             syntax:
               - signature: (threshold)
-                description: the statistic's higher bound
+                description: the higher bound
 
           - keyword: lte
-            description: Check that the value of the statistic is less than or equal to the threshold
+            description: Check that the measure is less than or equal to the threshold
             syntax:
               - signature: (threshold)
-                description: the statistic's higher bound
+                description: the higher bound
 
           - keyword: gt
-            description: Check that the value of the statistic is greater than the threshold
+            description: Check that the measure is greater than the threshold
             syntax:
               - signature: (threshold)
-                description: the statistic's lower bound
+                description: the lower bound
 
           - keyword: gte
-            description: Check that the value of the statistic is greater than or equal to the threshold
+            description: Check that the measure is greater than or equal to the threshold
             syntax:
               - signature: (threshold)
-                description: the statistic's lower bound
+                description: the lower bound
 
           - keyword: between
-            description: Check that the value of the statistic is between two thresholds
+            description: Check that the measure is between two thresholds
             syntax:
-              - signature: (thresholdMin, thresholdMax)
-                description: the statistic's bounds
-              - signature: (thresholdMin,thresholdMax, inclusive = false)
-                description: the statistic's bounds, excluded
-
-          - keyword: around
-            description: Check that the value of the metric is around a target value plus or minus a given margin.
-            syntax:
-              - signature: (value, margin)
-                description: the statistic's target and bounds margin
-              - signature: (value, margin, inclusive = false)
-                description: the statistic's bounds, excluded
-
-          - keyword: deviatesAround
-            description: Check that metric is around a target value plus or minus a given relative margin
-            syntax:
-              - signature: (value, relativeMargin)
-                description: the statistic's target and bounds margin
-              - signature: (thresholdMin, thresholdMax, inclusive = false)
-                description: the statistic's bounds, excluded
+              - signature: (min, max)
+                description: the bounds, included
+              - signature: (min, max, false)
+                description: the bounds, excluded
 
           - keyword: is
-            description: Check that the value of the statistic is equal to the given value
+            description: Check that the measure is equal to the given value
             syntax:
               - signature: (value)
-                description: the <i>value</i> the statistic must be equal to
+                description: the expected value
 
           - keyword: in
-            description: Check that the value of statistic is in a sequence
+            description: Check that the measure is one of the given values
             syntax:
-              - signature: (sequence)
-                description: the <i>sequence</i> the statistic has to be in
+              - signature: (values)
+                description: the expected values
+
+      - title: Periods
+        functions:
+
+          - keyword: inEveryMinute
+            description: Check the SLO on every minute of the run instead of the whole run (Gatling Enterprise only)
+
+          - keyword: inPercentOfMinutes
+            description: Check the SLO on this percentage of the minutes of the run (Gatling Enterprise only)
+            syntax:
+              - signature: (percent)
+                description: the percentage of the minutes
 
   - title: HTTP Action
     description: Define the HTTP requests sent in your scenario

@@ -17,11 +17,11 @@
 import {
   atOnceUsers,
   constantUsersPerSec,
-  global,
   holdFor,
   jumpToRps,
   rampUsers,
-  reachRps
+  reachRps,
+  slo
 } from "@gatling.io/core";
 
 //#imports
@@ -76,7 +76,7 @@ setUp(
 
 //#assertions
 setUp(scn.injectOpen(atOnceUsers(1)))
-  .assertions(global().failedRequests().count().is(0));
+  .slos(slo.requests().errorCount().is(0.0));
 //#assertions
 
 //#pauses
