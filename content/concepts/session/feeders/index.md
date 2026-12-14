@@ -309,6 +309,29 @@ When using the `circular` strategy:
 
 {{< include-code "circular" >}}
 
+## Give each virtual user its own sequence of records {#per-user}
+
+By default, all the virtual users of a load generator share one single sequence of records: each `feed` pulls the next record of this sequence.
+Use `perUser` to have each virtual user walk the records on its own, as if it had its own private copy of the feeder.
+For example, use it when every virtual user must go through the same list of products, in the same order.
+
+{{< include-code "per-user" >}}
+
+The strategy applies to each virtual user independently:
+
+- with `queue`, each virtual user gets the first record on its first `feed`, the second one on its second `feed`, and so on
+- with `shuffle`, each virtual user gets the records in its own random order, without duplicates
+- with `circular`, each virtual user goes back to the first record once it has consumed the last one
+- with `random`, each virtual user picks random records
+
+{{< alert warning >}}
+With `queue` and `shuffle`, Gatling stops the run as soon as one virtual user has consumed all the records.
+{{< /alert >}}
+
+Gatling loads the records in memory once, and all the virtual users share them: each virtual user only tracks its own position.
+The number of records of a `perUser` feeder is hence capped by the `gatling.core.feederPerUserMaxRecords` configuration option, 100,000 by default.
+Building the Simulation fails if the feeder has more records than this limit.
+
 ## Transforming records {#transform}
 
 Sometimes, you might want to transform the raw data you receive from your feeder.
