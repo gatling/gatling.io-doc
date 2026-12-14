@@ -8,7 +8,7 @@ import org.jetbrains.sbt.kotlin.Keys.*
 private val gatlingVersion = "3.17.0"
 private val gatlingGrpcVersion = "3.16.1"
 private val gatlingMqttVersion = "3.16.1"
-private val gatlingGraphqlVersion = "3.16.1.1"
+private val gatlingGraphqlVersion = "3.17.0"
 private val gatlingJdbcVersion = "3.16.1.1"
 private val gatlingKafkaVersion = "3.16.1.2"
 private val awsSdkVersion = "2.60.4"
