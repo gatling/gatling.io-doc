@@ -89,6 +89,15 @@ graphql.file("graphql/getUser.graphql")
   .ignoreProtocolChecks();
 //#options
 
+//#cors
+// send and store the cookies, even to another origin
+graphql.file("graphql/getUser.graphql")
+  .credentials("include");
+// no preflight and no CORS check
+graphql.file("graphql/getUser.graphql")
+  .disableCors();
+//#cors
+
 //#over-get
 graphql.query("query GetUser($id: ID!) { user(id: $id) { name } }")
   .variable("id", 42)

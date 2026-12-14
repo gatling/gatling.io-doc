@@ -95,6 +95,13 @@ A GraphQL request supports the following HTTP options:
 * `silent` and `notSilent`: control whether the request is reported in the statistics.
 * `ignoreProtocolChecks`: ignore the checks defined on the HTTP protocol.
 
+### Apply CORS
+
+When [CORS is enabled]({{< ref "/reference/script/http/protocol#enablecors" >}}) on the HTTP protocol, a GraphQL request to another origin behaves like an Apollo Client request from a browser: it gets a preflight and Gatling checks the CORS headers of the response.
+Use `credentials` to override the [credentials mode]({{< ref "/reference/script/http/protocol#credentials" >}}) of the HTTP protocol for this request, like the `credentials` option of Apollo Client, and `disableCors` to not apply CORS to this request.
+
+{{< include-code "cors" >}}
+
 ### Send a query over GET
 
 Use `overGet` to send a query with a `GET` request, with the `query`, `operationName` and `variables` as query string parameters.
