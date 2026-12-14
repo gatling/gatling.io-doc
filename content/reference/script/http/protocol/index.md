@@ -287,19 +287,19 @@ Each virtual user will pick one of the baseUrls from the list once and for all w
 
 #### `disableAutoReferer`
 
-By default, Gatling automatically computes the `Referer` HTTP header from the request history.
+By default, Gatling automatically computes the `Referer` HTTP header from the request history, like a browser, honoring the `Referrer-Policy` response header and, with [`inferHtmlResources`](#inferhtmlresources), the `meta` referrer and `referrerpolicy` attributes of HTML pages.
 You can disable this feature.
 
 {{< include-code "disableAutoReferer" >}}
 
 #### `disableCaching`
 
-By default, Gatling caches responses based on:
+By default, each virtual user caches responses like Chrome does, following [RFC 9111](https://www.rfc-editor.org/rfc/rfc9111):
 
-* Expires header
-* Cache-Control header
-* Last-Modified header
-* ETag
+* freshness from the `Cache-Control` and `Expires` response headers, or a heuristic freshness based on `Last-Modified` when they're absent
+* revalidation with conditional requests, based on `ETag` and `Last-Modified`
+* the cache directives and conditional headers you set on the requests, such as `Cache-Control: no-cache` or `If-None-Match`
+* invalidation of the cached responses when a request with an unsafe method, such as `POST`, succeeds
 
 You can disable this feature.
 
