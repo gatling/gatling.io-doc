@@ -1,0 +1,22 @@
+{{ if not (.HasShortcode "home-hero") }}<h1 class="text-left">{{ .Title }}</h1>{{ end }}
+<div class="text-left">{{ if .IsHome }}{{ .Content }}{{ else }}{{ partial "main/headline-hash.html" .Content }}{{ end }}</div>
+{{ if not .IsHome }}
+  <div class="card-list">
+    {{- $page := . -}}
+    {{ range .Params.ordering -}}
+      {{- with ($page.GetPage .) -}}
+        <div class="card my-4">
+          <div class="card-body">
+            <a class="stretched-link" href="{{ .Permalink }}">
+              {{ .Params.title }}
+            </a>
+            {{ if isset .Params "lead" -}}
+              <small>{{ .Params.lead }}</small>
+            {{- end }}
+          </div>
+        </div>
+      {{- end -}}
+    {{- end }}
+  </div>
+{{ end }}
+

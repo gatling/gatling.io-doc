@@ -1,0 +1,20 @@
+{{- /*
+  Returns .text, the Markdown output of a shortcode with inner content, indented like the shortcode itself: Hugo
+  indents only the first line of such a shortcode, so the rest of a block written inside a list item would fall out
+  of the list. A shortcode without inner content (include-code, img) is indented by Hugo. .shortcode is the
+  shortcode's context.
+*/ -}}
+{{- $text := .text -}}
+{{- $column := .shortcode.Position.ColumnNumber -}}
+{{- if gt $column 1 -}}
+  {{- $indent := strings.Repeat (sub $column 1) " " -}}
+  {{- $lines := slice -}}
+  {{- range $index, $line := split $text "\n" -}}
+    {{- if and $index $line -}}
+      {{- $line = printf "%s%s" $indent $line -}}
+    {{- end -}}
+    {{- $lines = $lines | append $line -}}
+  {{- end -}}
+  {{- $text = delimit $lines "\n" -}}
+{{- end -}}
+{{- return $text -}}

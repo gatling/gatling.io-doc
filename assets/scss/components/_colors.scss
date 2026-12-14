@@ -1,0 +1,26 @@
+body {
+  a:hover,
+  .docs-link:hover,
+  .docs-link.active,
+  .docs-link-chevron.active,
+  .page-links a:hover,
+  a.docs-link:hover,
+  article a,
+  .docs-content a {
+    color: #f78557;
+  }
+
+  .navbar-nav .active a {
+    background: #f78557;
+  }
+}
+
+[data-dark-mode] body {
+  a:hover,
+  .docs-link:hover,
+  .docs-link.active,
+  .docs-link-chevron.active,
+  .page-links a:hover {
+    color: #f78557;
+  }
+}

@@ -1,0 +1,198 @@
+// .alert-icon {
+//   margin-right: 0.75rem;
+// }
+
+// .docs .alert {
+//   margin: 2rem -1.5rem;
+// }
+
+// .alert .alert-link {
+//   text-decoration: underline;
+// }
+
+// .alert-dark {
+//   color: $white;
+//   background-color: $black;
+// }
+
+// .alert-dark .alert-link {
+//   color: $white;
+// }
+
+// .alert-light {
+//   color: $black;
+// }
+
+// .alert-danger {
+//   border-left: 0.5em solid #f5c6cb;
+//   background-color: #f8d7da;
+//   color: #721c24;
+// }
+
+// body.dark .alert-danger {
+//   border-left: 0.5em solid darken(#882d31, 10);
+//   background-color: #882d31;
+//   color: inherit;
+// }
+
+// .alert-tip {
+//   border-left: 0.5em solid #bee5eb;
+//   background-color: #d1ecf1;
+//   color: #0c5460;
+// }
+
+// body.dark .alert-tip {
+//   border-left: 0.5em solid darken(#106082, 10);
+//   background-color: #106082;
+//   color: inherit;
+// }
+
+// .alert-warning {
+//   border-left: 0.5em solid #ffeeba;
+//   background-color: #fff3cd;
+//   color: #856404;
+// }
+
+// body.dark .alert-warning {
+//   border-left: 0.5em solid darken(#7f650a, 10);
+//   background-color: #7f650a;
+//   color: inherit;
+// }
+
+/*
+.alert-light {
+  color: #215888;
+  background: linear-gradient(-45deg, rgb(212, 245, 255), rgb(234, 250, 255), rgb(234, 250, 255), #d3f6ef);
+}
+
+.alert-light .alert-link {
+  color: #215888;
+}
+*/
+
+// .alert-white {
+//   background-color: rgba(255, 255, 255, 0.95);
+// }
+
+// .alert-primary {
+//   color: $white;
+//   background-color: $primary;
+// }
+
+// .alert-primary .alert-link {
+//   color: $white;
+// }
+
+// .alert .alert-link:hover,
+// .alert .alert-link:focus {
+//   text-decoration: none;
+// }
+
+// THEME UPDATE
+
+.alert {
+  font-family: $font-family-monospace;
+  font-size: 0.875rem;
+  margin: 25px 0;
+  padding: 1.5rem 1rem 1.5rem 1.5rem;
+
+  a {
+    color: inherit;
+    font-weight: 700;
+  }
+
+  .alert-link {
+    text-decoration: underline;
+  }
+}
+
+.alert-danger,
+.alert-info,
+.alert-tip,
+.alert-warning,
+.alert-enterprise {
+  color: inherit;
+}
+
+.alert-danger::before,
+.alert-enterprise::before,
+.alert-info::before,
+.alert-tip::before,
+.alert-warning::before {
+  background-size: 15%;
+  background-position: 50% 50%;
+  background-repeat: no-repeat;
+  border-radius: 50%;
+  color: inherit;
+  content: "";
+  left: -0.85rem;
+  position: absolute;
+  padding: 0.75rem;
+  top: 1.5rem;
+  z-index: 3;
+}
+
+.alert-danger {
+  background-color: #f15b4f1a;
+  border-left: 0.3em solid #f15b4f;
+}
+
+.alert-danger::before {
+  background-color: #f15b4f;
+  background-image: url($baseUrl + "/images/alerts/fire-solid.svg");
+  background-size: 45%;
+}
+
+.alert-info {
+  background-color: #4a9fe51a;
+  border-left: 0.3em solid #4a9fe5;
+}
+
+.code-toggle-nav .tab-button.info.active {
+  background-color: #4a9fe51a;
+}
+
+.alert-info::before {
+  background-color: #4a9fe5;
+  background-image: url($baseUrl + "/images/alerts/info-solid.svg");
+}
+
+.alert-tip {
+  background-color: #34d0861a;
+  border-left: 0.3em solid #34d086;
+}
+
+.alert-tip::before {
+  background-color: #34d086;
+  background-image: url($baseUrl + "/images/alerts/lightbulb-regular.svg");
+  background-size: 45%;
+}
+
+.alert-warning {
+  background-color: #ffc9191a;
+  border-left: 0.3em solid #ffc919;
+}
+
+.code-toggle-nav .tab-button.warning.active {
+  background-color: #ffc9191a;
+}
+
+.alert-warning::before {
+  background-color: #ffc919;
+  background-image: url($baseUrl + "/images/alerts/exclamation-solid.svg");
+}
+
+.alert-enterprise {
+  background-color: #6161d61a;
+  border-left: 0.3em solid #6161d6;
+}
+
+.alert-enterprise::before {
+  background-color: #6161d6;
+  background-image:url($baseUrl + "/images/alerts/gatling-ent-logo.svg");
+  background-size: 85%;
+  // border-color: #6161d6;
+  // border-width: 0.1em;
+  // border-style: solid
+  //padding: 1rem;
+}

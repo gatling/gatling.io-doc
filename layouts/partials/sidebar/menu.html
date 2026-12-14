@@ -1,0 +1,73 @@
+{{- .Scratch.Set "pagesByOrdering" slice -}}
+{{ range .Scratch.Get "sections" -}}
+<ul class="list-unstyled">
+  {{ template "section-tree-nav" dict "currentPage" $ "depth" 0 "page" . "scratch" $.Scratch }}
+</ul>
+{{- end }}
+
+{{ define "section-tree-nav" }}
+  {{- $currentPage := .currentPage -}}
+  {{- $depth := .depth -}}
+  {{- $scratch := .scratch -}}
+  {{ with .page -}}
+    {{- if .IsPage -}}{{- $scratch.Add "pagesByOrdering" . -}}{{- end -}}
+    {{ if gt $depth 0 }}<li>{{ end }}
+      {{- $title := default .Title .Params.menutitle -}}
+      {{- /*
+        Sections below the top level always get a link to their own page (rendered from _index.md, which lists its
+        subpages even when its body is empty), next to the collapse toggle.
+        They highlight their chevron when the section page or one of its subpages is open,
+        and their name only when the section page itself is open.
+      */ -}}
+      {{- $isSection := and .IsSection (gt $depth 0) -}}
+      {{- $expanded := or (.IsAncestor $currentPage) (eq $currentPage .) -}}
+      {{- $active := cond $isSection (eq $currentPage .) (in $currentPage.RelPermalink .RelPermalink) -}}
+      {{- if $isSection }}
+      {{- $chevronClass := printf "fas docs-link-chevron%s" (cond $expanded " active" "") }}
+      <div class="docs-link-section">
+        <button type="button" class="docs-link-toggle" data-toggle="collapse" aria-expanded="{{ $expanded }}" aria-controls="collapsable-{{ .File.UniqueID }}" aria-label="Expand or collapse {{ $title }}">
+          <i class="{{ $chevronClass }} fa-chevron-{{ if $expanded }}down{{ else }}right{{ end }}"></i>
+        </button>
+        <a class="docs-link{{ if $active }} active{{ end }}" title="{{ $title }}" href="{{ .RelPermalink }}">
+          {{- $title }}{{ with .Params.badge }} <span class="badge badge-{{ .type }}">{{ .label }}</span>{{ end -}}
+        </a>
+      </div>
+      {{- else }}
+      <a class="docs-link{{ if $active }} active{{ end }}" title="{{ $title }}" href="{{ .RelPermalink }}">
+        {{ if eq $depth 0 }}<h3>{{ end }}{{ $title }}{{ with .Params.badge }} <span class="badge badge-{{ .type }}">{{ .label }}</span>{{ end }}{{ if eq $depth 0 }}</h3>{{ end }}
+      </a>
+      {{- end }}
+      {{ if .IsSection -}}
+        <ul {{ if $isSection }}id="collapsable-{{ .File.UniqueID }}"{{ end }} class="list-unstyled{{ if and $isSection (not $expanded) }} collapse{{ end }}">
+          {{- $page := . -}}
+          {{- $children := $page.Pages | union $page.Sections -}}
+          {{- $children := where $children ".Params.private" "ne" true -}}
+          {{- $ordering := slice -}}
+          {{- if isset .Params "ordering" -}}
+            {{- range .Params.ordering -}}
+              {{- if or (eq . nil) (eq . "") -}}
+                {{- errorf "[%s] REF_NOT_FOUND: ordering propery has a nil or empty value in file %s" $page.Language $page.File -}}
+              {{- end -}}
+              {{- $child := $page.GetPage . -}}
+              {{- if or (eq $child.Parent nil) (not ($page.IsAncestor $child)) -}}
+                {{- errorf "[%s] REF_NOT_FOUND: %q is referenced in the ordering property of the page %q but was not found" $page.Language . $page.File -}}
+              {{- else if eq $child.Params.private true -}}
+                {{- errorf "[%s] PRIVATE_REF_FOUND: %q is referenced in the ordering property of the page %q but is supposed to be private" $page.Language . $page.File -}}
+              {{- else -}}
+                {{- $ordering = $ordering | append $child -}}
+              {{- end -}}
+            {{- end -}}
+            {{- range (complement $ordering $children) -}}
+              {{- errorf "[%s] REF_NOT_FOUND: %q is not referenced in the ordering property of its parent page in file %q" $page.Language .File.ContentBaseName .Parent.File -}}
+            {{- end -}}
+            {{- range $ordering -}}
+              {{- template "section-tree-nav" dict "currentPage" $currentPage "depth" (add $depth 1) "page" . "scratch" $scratch -}}
+            {{- end -}}
+          {{- else -}}
+            {{- errorf "[%s] REF_NOT_FOUND: missing ordering property in file %q" $page.Language $page.File -}}
+          {{- end -}}
+        </ul>
+      {{- end }}
+    {{ if gt $depth 0 }}</li>{{ end }}
+  {{ end }}
+{{ end }}

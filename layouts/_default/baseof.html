@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="{{ .Site.Language.Locale | default "en" }}">
+  {{ if eq .Kind "home" -}}
+    {{ .Scratch.Set "class" "home" -}}
+  {{ else if eq .Kind "404" -}}
+    {{ .Scratch.Set "class" "error404" -}}
+  {{ else -}}
+    {{ .Scratch.Set "class" .Type -}}
+    {{ .Scratch.Add "class" (cond (eq .Kind "page") " single" " list") -}}
+  {{ end -}}
+  {{ partial "head/head.html" . }}
+  <body class="{{ .Scratch.Get "class" }}">
+    {{ partial "header/header.html" . }}
+    <div class="wrap container-fluid" role="document">
+      <div class="content">
+        {{ block "main" . }}{{ end }}
+      </div>
+    </div>
+    {{ block "sidebar-prefooter" . }}{{ end }}
+    {{ block "sidebar-footer" . }}{{ end }}
+    {{ partial "footer/footer.html" . }}
+    {{ if and .IsHome .Site.Params.alert }}
+      {{ partial "footer/alert.html" . }}
+    {{ end }}
+    {{ partial "footer/script-footer.html" . }}
+  </body>
+</html>

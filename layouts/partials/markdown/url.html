@@ -1,0 +1,15 @@
+{{- /* Returns the Markdown version's URL of the site page at .url (an anchor is kept), or .url when it is external. */ -}}
+{{- $url := .url -}}
+{{- if not (hasPrefix $url "http") -}}
+  {{- $parts := split $url "#" -}}
+  {{- $url = absURL $url -}}
+  {{- with site.GetPage (index $parts 0) -}}
+    {{- with .OutputFormats.Get "markdown" -}}
+      {{- $url = .Permalink -}}
+      {{- if gt (len $parts) 1 -}}
+        {{- $url = printf "%s#%s" $url (index $parts 1) -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $url -}}

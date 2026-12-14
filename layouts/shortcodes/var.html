@@ -1,0 +1,6 @@
+{{- $variable := .Get 0 -}}
+{{- if isset hugo.Data.variables $variable -}}
+  {{- index hugo.Data.variables $variable -}}
+{{- else -}}
+  {{- errorf "%s: variable %s not found in data/variables.toml" .Position $variable }}
+{{- end -}}

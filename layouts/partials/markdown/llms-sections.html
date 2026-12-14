@@ -1,0 +1,24 @@
+{{- /*
+  Returns the sections llms.txt lists, as dicts of title and pages: one per top-level section in the home page's
+  `ordering`, each with its own page and every page below it, then "Optional" with the sections that the llms page
+  (the context) names in its `optional` front matter. llms-full.txt uses the same pages in the same order.
+  Untitled pages are left out; their pages are not.
+*/ -}}
+{{- $optionalNames := .Params.optional | default slice -}}
+{{- $sections := slice -}}
+{{- $optional := slice -}}
+{{- range partial "markdown/children.html" site.Home -}}
+  {{- $pages := where (slice . | append (partial "markdown/descendants.html" .)) "Title" "ne" "" -}}
+  {{- if in $optionalNames .Section -}}
+    {{- $optional = $optional | append $pages -}}
+  {{- else if $pages -}}
+    {{- /* An untitled section (evaluate-enterprise) takes the sidebar title of its first page */ -}}
+    {{- $first := index $pages 0 -}}
+    {{- $title := .Title | default ($first.Params.menutitle | default $first.Title) -}}
+    {{- $sections = $sections | append (dict "title" $title "pages" $pages) -}}
+  {{- end -}}
+{{- end -}}
+{{- with $optional -}}
+  {{- $sections = $sections | append (dict "title" "Optional" "pages" .) -}}
+{{- end -}}
+{{- return $sections -}}

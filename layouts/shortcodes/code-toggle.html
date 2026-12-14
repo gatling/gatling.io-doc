@@ -1,0 +1,15 @@
+{{- $key := "undefined" }}
+{{- if .Get "key" -}}
+  {{- $key = .Get "key" -}}
+{{- else -}}
+  {{- .Page.Scratch.Add "code-toggle" 1 -}}
+  {{- $n := .Page.Scratch.Get "code-toggle" -}}
+  {{- $key = printf "code-toggle-%03d" $n -}}
+{{- end -}}
+
+{{- $lang := "console" -}}
+{{- if .Get "lang" -}}
+  {{- $lang = .Get "lang" -}}
+{{- end -}}
+
+{{- partial "shortcodes/code-toggle" (dict "inner" .InnerDeindent "key" $key "lang" $lang) -}}

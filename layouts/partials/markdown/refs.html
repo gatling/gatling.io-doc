@@ -1,0 +1,10 @@
+{{- /*
+  Returns .text with its ref and relref shortcodes resolved against .page, for text that Hugo does not render as
+  content: the INFO notes of include-code samples, which the HTML version renders with markdownify.
+*/ -}}
+{{- $text := .text -}}
+{{- range findRESubmatch `\{\{<\s*(ref|relref)\s+"([^"]+)"\s*>\}\}` $text -}}
+  {{- $url := cond (eq (index . 1) "ref") (ref $.page (index . 2)) (relref $.page (index . 2)) -}}
+  {{- $text = replace $text (index . 0) $url -}}
+{{- end -}}
+{{- return $text -}}

@@ -1,0 +1,38 @@
+{{- /*
+  A page's Markdown version: title, description and URL, the content with its shortcodes rendered (their
+  .markdown.md templates), then the section's pages. Served as the page's index.md and repeated in llms-full.txt.
+  Pages that open with home-hero get their title from it, as in the HTML layout.
+*/ -}}
+{{- $blocks := slice -}}
+{{- if not (.HasShortcode "home-hero") -}}
+  {{- with .Title -}}
+    {{- $blocks = $blocks | append (printf "# %s" .) -}}
+  {{- end -}}
+  {{- with .Description -}}
+    {{- $blocks = $blocks | append (printf "> %s" .) -}}
+  {{- end -}}
+  {{- with .OutputFormats.Get "html" -}}
+    {{- $blocks = $blocks | append (printf "URL: %s" .Permalink) -}}
+  {{- end -}}
+{{- end -}}
+{{- with strings.TrimSpace .RenderShortcodes -}}
+  {{- /* ref points to the Markdown version of its target: right for a link, but code is copied into the reader's
+    files, where a URL has to open the HTML page. Every other piece between two fences is a code block. */ -}}
+  {{- $markdownURL := printf `(%s[^\s"'<>)]*/)index\.md` (absURL "/") -}}
+  {{- $pieces := slice -}}
+  {{- range $index, $piece := split . "```" -}}
+    {{- if modBool $index 2 | not -}}
+      {{- $piece = replaceRE $markdownURL "$1" $piece -}}
+    {{- end -}}
+    {{- $pieces = $pieces | append $piece -}}
+  {{- end -}}
+  {{- $blocks = $blocks | append (delimit $pieces "```") -}}
+{{- end -}}
+{{- with partial "markdown/children.html" . -}}
+  {{- $links := slice -}}
+  {{- range where . "Title" "ne" "" -}}
+    {{- $links = $links | append (partial "markdown/link.html" .) -}}
+  {{- end -}}
+  {{- $blocks = $blocks | append (printf "## Pages in this section\n\n%s" (delimit $links "\n")) -}}
+{{- end -}}
+{{- return delimit $blocks "\n\n" -}}

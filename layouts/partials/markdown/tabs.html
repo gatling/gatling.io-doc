@@ -1,0 +1,8 @@
+{{- /* Returns every tab of a code-toggle or platform-toggle: a bold label, then the code in a fenced block. */ -}}
+{{- $blocks := slice -}}
+{{- range $label, $code := .tabs -}}
+  {{- $fence := partial "markdown/fence.html" (dict "code" (strings.Trim $code "\r\n") "lang" $.lang) -}}
+  {{- $blocks = $blocks | append (printf "**%s**\n\n%s" $label $fence) -}}
+{{- end -}}
+{{- /* A blank line first: a label right after a line of text would join its paragraph */ -}}
+{{- return printf "\n%s" (delimit $blocks "\n\n") -}}

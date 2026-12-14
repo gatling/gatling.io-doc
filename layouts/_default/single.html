@@ -1,0 +1,29 @@
+{{ define "main" }}
+<div class="row flex-xl-nowrap">
+  <div class="col-lg-5 col-xl-4 docs-sidebar">
+    <nav class="docs-links" aria-label="Main navigation">
+      {{ partial "sidebar/menu.html" . }}
+    </nav>
+  </div>
+  {{ if .Param "swagger-ui" -}}
+  <main class="docs-content col-xl-12 col-lg-11 col-xl-9">
+  {{ else -}}
+    {{ if ne .Params.toc false -}}
+    <nav class="docs-toc d-none d-xl-block col-xl-3" aria-label="Secondary navigation">
+      {{ partial "sidebar/toc.html" . }}
+    </nav>
+    <main class="docs-content col-lg-10 col-xl-8 mx-xl-auto">
+    {{ else -}}
+    <main class="docs-content col-lg-10 col-xl-11 mx-xl-auto">
+    {{ end -}}
+  {{ end -}}
+    <h1>{{ .Title }}</h1>
+    <p class="lead">{{ .Params.lead | safeHTML }}</p>
+    {{ partial "main/headline-hash.html" .Content }}
+    {{ if .Site.Params.editPage -}}
+      {{ partial "main/edit-page.html" . }}
+    {{ end -}}
+    {{ partial "main/navigation.html" . }}
+  </main>
+</div>
+{{ end }}

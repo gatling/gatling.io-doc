@@ -1,0 +1,3 @@
+{{- /* Returns .code as a fenced Markdown code block in language .lang, with a longer fence when the code holds one. */ -}}
+{{- $fence := cond (strings.Contains .code "```") "````" "```" -}}
+{{- return printf "%s%s\n%s\n%s" $fence .lang .code $fence -}}

@@ -9,5 +9,5 @@
     "noImplicitAny": false,
     "forceConsistentCasingInFileNames": true
   },
-  "include": ["content/**/code/*.ts", "assets/js/*.ts"]
+  "include": ["content/**/code/*.ts", "assets/js/check-validators.ts"]
 }

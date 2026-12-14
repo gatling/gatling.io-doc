@@ -1,0 +1,23 @@
+{{- $key := .key }}
+{{- $lang := .lang | default "console" -}}
+{{- $code := .inner | transform.Unmarshal -}}
+{{- $values := slice -}}
+{{- range $key, $value := $code -}}
+  {{- $values = $values | append $key -}}
+{{- end -}}
+
+<div class="code-toggle">
+  <div class="code-toggle-nav">
+  {{ range $index, $value := $values -}}
+    <button data-toggle-key="{{ $key }}" data-toggle-value="{{ $value }}" class="tab-button{{ if eq $index 0 }} active{{ end }}">{{ $value }}</button>
+    &nbsp;
+  {{- end }}
+  </div>
+  <div class="tab-content">
+  {{ range $index, $value := $values -}}
+    <div data-toggle-key="{{ $key }}" data-toggle-value="{{ $value }}" class="tab-pane{{ if eq $index 0 }} active {{ end }}">
+      {{- highlight (index $code .) $lang "" -}}
+    </div>
+  {{- end }}
+  </div>
+</div>
