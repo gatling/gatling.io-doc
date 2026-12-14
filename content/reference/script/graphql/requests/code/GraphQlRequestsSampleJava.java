@@ -15,6 +15,7 @@
  */
 
 import io.gatling.javaapi.core.*;
+import io.gatling.javaapi.http.Credentials;
 
 import java.time.Duration;
 import java.util.Map;
@@ -96,6 +97,15 @@ graphql.file("graphql/getUser.graphql")
   .silent()
   .ignoreProtocolChecks();
 //#options
+
+//#cors
+// send and store the cookies, even to another origin
+graphql.file("graphql/getUser.graphql")
+  .credentials(Credentials.INCLUDE);
+// no preflight and no CORS check
+graphql.file("graphql/getUser.graphql")
+  .disableCors();
+//#cors
 
 //#over-get
 graphql.query("query GetUser($id: ID!) { user(id: $id) { name } }")
