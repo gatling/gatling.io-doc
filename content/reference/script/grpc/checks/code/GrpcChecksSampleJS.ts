@@ -217,3 +217,19 @@ const reconcile = () => {
   );
   //#reconcile
 };
+
+const checkIf = () => {
+  //#checkIf
+  grpc("unary")
+    .unary("example.ExampleService/Example")
+    .send(message)
+    // with a Gatling Expression Language String that resolves a Boolean
+    .checkIf("#{checkMessage}").then(
+      response((response) => response.message).is("message value")
+    )
+    // with a function of the Session
+    .checkIf((session) => session.get<boolean>("checkStatus")).then(
+      statusCode().is("OK")
+    );
+  //#checkIf
+};
