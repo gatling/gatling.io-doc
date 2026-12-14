@@ -119,4 +119,20 @@ val newSession1: Session = session.markAsSucceeded()
 val newSession2: Session = session.markAsFailed()
 //#state
   }
+
+  init {
+//#group-status
+// force the status of the innermost group to success or failure
+val newSession1: Session = session.markGroupAsSucceeded()
+val newSession2: Session = session.markGroupAsFailed()
+// force the status of the innermost open group with this name
+val newSession3: Session = session.markGroupAsSucceededByName("Checkout")
+val newSession4: Session = session.markGroupAsFailedByName("Checkout")
+// force the status of all the open groups
+val newSession5: Session = session.markAllGroupsAsSucceeded()
+val newSession6: Session = session.markAllGroupsAsFailed()
+// return true if the status of the innermost group is failure
+val groupFailed: Boolean = session.isGroupFailed()
+//#group-status
+  }
 }

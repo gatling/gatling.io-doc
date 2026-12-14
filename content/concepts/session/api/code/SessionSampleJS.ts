@@ -83,3 +83,19 @@ const state = () => {
   const newSession2 = session.markAsFailed();
   //#state
 };
+
+const groupStatus = () => {
+  //#group-status
+  // force the status of the innermost group to success or failure
+  const newSession1 = session.markGroupAsSucceeded();
+  const newSession2 = session.markGroupAsFailed();
+  // force the status of the innermost open group with this name
+  const newSession3 = session.markGroupAsSucceededByName("Checkout");
+  const newSession4 = session.markGroupAsFailedByName("Checkout");
+  // force the status of all the open groups
+  const newSession5 = session.markAllGroupsAsSucceeded();
+  const newSession6 = session.markAllGroupsAsFailed();
+  // return true if the status of the innermost group is failure
+  const groupFailed = session.isGroupFailed();
+  //#group-status
+};

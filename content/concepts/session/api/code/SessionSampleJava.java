@@ -127,4 +127,20 @@ Session newSession1 = session.markAsSucceeded();
 Session newSession2 = session.markAsFailed();
 //#state
   }
+
+  {
+//#group-status
+// force the status of the innermost group to success or failure
+Session newSession1 = session.markGroupAsSucceeded();
+Session newSession2 = session.markGroupAsFailed();
+// force the status of the innermost open group with this name
+Session newSession3 = session.markGroupAsSucceededByName("Checkout");
+Session newSession4 = session.markGroupAsFailedByName("Checkout");
+// force the status of all the open groups
+Session newSession5 = session.markAllGroupsAsSucceeded();
+Session newSession6 = session.markAllGroupsAsFailed();
+// return true if the status of the innermost group is failure
+boolean groupFailed = session.isGroupFailed();
+//#group-status
+  }
 }

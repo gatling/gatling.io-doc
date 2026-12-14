@@ -379,6 +379,9 @@ Groups can be nested.
 Beware that group names mustn't contain commas.
 {{< /alert >}}
 
+A group fails when one of its requests fails.
+To decide the status of a group with your own logic, see [Set the status of a group]({{< ref "/concepts/session/api#group-status" >}}).
+
 ### Dummy
 
 Create a dummy action that simulates a call to a remote system, with response time, status outcome and session updates.
