@@ -91,3 +91,14 @@ This is typically useful when you want to use Gatling EL but its result is rando
 ### Handling session state
 
 {{< include-code "state" >}}
+
+### Set the status of a group {#group-status}
+
+`markAsFailed` fails the virtual user and every group it's currently in.
+To decide the status of a business transaction modeled with a [group]({{< ref "/concepts/scenario#group" >}}) without affecting the virtual user, use the group status methods instead:
+
+{{< include-code "group-status" >}}
+
+These methods leave the status of the virtual user untouched, so mechanisms such as `exitHereIfFailed` don't trigger.
+A forced status is final: the last call wins, and failures that happen afterwards in the group no longer change it.
+Outside a group, or if no open group has the given name, they do nothing.
