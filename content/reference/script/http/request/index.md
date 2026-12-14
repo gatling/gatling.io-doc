@@ -400,6 +400,19 @@ The setting on the request always wins over the one on the HttpProtocol.
 `enableFollowRedirect` is available since Gatling 3.16.1 and the JavaScript and TypeScript SDK 3.16.101.
 {{< /alert >}}
 
+#### `credentials` {#credentials}
+
+When [CORS is enabled]({{< ref "protocol#enablecors" >}}) on the protocol, overrides the protocol's [credentials mode]({{< ref "protocol#credentials" >}}) for this request, like the `credentials` option of `fetch`.
+
+{{< include-code "credentials" >}}
+
+#### `disableCors` {#disablecors}
+
+When [CORS is enabled]({{< ref "protocol#enablecors" >}}) on the protocol, doesn't apply CORS to this request.
+Use it for the navigations that carry an `Origin` header with another origin but aren't CORS requests, for example a form submitted to an identity provider.
+
+{{< include-code "disableCors" >}}
+
 #### `disableUrlEncoding`
 
 Just like you can [globally disable URL encoding on the HttpProtocol configuration]({{< ref "protocol#disableurlencoding" >}}), you can define one on individual requests.

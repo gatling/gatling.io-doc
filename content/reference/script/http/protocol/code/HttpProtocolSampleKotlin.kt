@@ -16,6 +16,7 @@
 
 import io.gatling.javaapi.core.CoreDsl.*
 import io.gatling.javaapi.core.Simulation
+import io.gatling.javaapi.http.Credentials
 import io.gatling.javaapi.http.HttpDsl.*
 import org.apache.commons.codec.digest.DigestUtils
 import java.security.KeyStore;
@@ -261,6 +262,18 @@ http.digestAuth("#{username}", "#{password}")
 // with functions
 http.digestAuth({ session -> session.getString("username") }) { session -> session.getString("password") }
 //#authorization
+
+//#enableCors
+http
+  .originHeader("https://www.example.com")
+  .enableCors()
+//#enableCors
+
+//#credentials
+http
+  .enableCors()
+  .credentials(Credentials.INCLUDE)
+//#credentials
 
 //#disableFollowRedirect
 http.disableFollowRedirect()

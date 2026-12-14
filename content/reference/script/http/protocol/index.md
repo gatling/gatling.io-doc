@@ -369,6 +369,40 @@ You can set the authentication methods at protocol level to be applied to all re
 
 To send a given request without these credentials, for example a health check or a request that expects a `401`, use [`ignoreProtocolAuth`]({{< ref "request#ignoreprotocolauth" >}}) on that request.
 
+#### `enableCors` {#enablecors}
+
+By default, Gatling doesn't apply [CORS (Cross-Origin Resource Sharing)](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS): it sends every request as is, and always sends and stores cookies.
+`enableCors` makes virtual users behave like a browser running `fetch` or `XMLHttpRequest` calls, for the requests carrying an `Origin` header with another origin than the request's, set with `originHeader` or as a plain header:
+
+- requests that aren't [simple](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS#simple_requests), for example a `PUT` or a `POST` with a JSON body, get a preflight `OPTIONS` request first, sent without credentials and reported as `<request name> Preflight`
+- a failed preflight fails both the preflight and the request, which Gatling doesn't send
+- like Chrome, each virtual user caches the results of the preflights, for the duration of the `Access-Control-Max-Age` response header, 5 seconds by default and 2 hours at most
+- Gatling checks every response, redirects included, against the `Access-Control-Allow-Origin` and `Access-Control-Allow-Credentials` headers: when this check fails, the request fails without running its checks nor following redirects
+- the [credentials mode](#credentials) decides whether the request sends cookies and HTTP authentication, and whether Gatling stores the cookies of the response
+
+{{< include-code "enableCors" >}}
+
+The HTML resources that [`inferHtmlResources`](#inferhtmlresources) fetches are never CORS requests.
+Navigations that carry an `Origin` header, such as cross-origin form submissions, aren't CORS requests either: use [`disableCors`]({{< ref "request#disablecors" >}}) on them.
+
+{{< alert warning >}}
+With `enableCors`, cross-origin requests no longer send nor store cookies by default, as the default credentials mode is `same-origin`, like `fetch`.
+Use the `include` credentials mode for the requests that a browser sends with `credentials: 'include'` or `withCredentials`.
+{{< /alert >}}
+
+#### `credentials` {#credentials}
+
+Defines the credentials mode of the requests, like the `credentials` option of `fetch`:
+
+- `omit`: never send cookies nor HTTP authentication, and never store the cookies of the responses
+- `same-origin`, the default: only send and store them for same-origin requests
+- `include`: always send and store them
+
+{{< include-code "credentials" >}}
+
+The credentials mode requires [`enableCors`](#enablecors): building a protocol with `credentials` but without `enableCors` fails.
+You can override it [per request]({{< ref "request#credentials" >}}).
+
 ## Response Handling
 
 #### `disableFollowRedirect`
