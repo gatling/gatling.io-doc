@@ -60,8 +60,8 @@
       <ul class="navbar-nav main-nav me-auto order-7 order-md-2">
         {{- $current := . -}}
         {{ range .Site.Menus.main -}}
-          <li class="nav-{{ .Identifier }} nav-item{{ if eq $current.Type .Identifier }} active{{ end }}">
-            <a class="nav-link" href="{{ .URL | absURL }}">{{ .Name }}</a>
+          <li class="nav-{{ .Identifier }} nav-item">
+            <a class="nav-link" href="{{ .URL | absURL }}"{{ if $current.IsMenuCurrent "main" . }} aria-current="page"{{ end }}>{{ .Name }}</a>
           </li>
         {{ end -}}
       </ul>

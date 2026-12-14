@@ -15,13 +15,6 @@
   {{- $sections = $root.Sections.ByWeight -}}
 {{- end -}}
 
-{{- /* The shortcode showcase heads the menu wherever it is built: outside production (see the cascade in hugo.yaml) */ -}}
-{{- with $root.GetPage "showcase" -}}
-  {{- if and .RelPermalink (not (in $sections .)) -}}
-    {{- $sections = slice . | append $sections -}}
-  {{- end -}}
-{{- end -}}
-
 {{- .Scratch.Set "sections" $sections -}}
 {{- .Scratch.Set "section" $section -}}
 {{- .Scratch.Set "root" $root -}}
