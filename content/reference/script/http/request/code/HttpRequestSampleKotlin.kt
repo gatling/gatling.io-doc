@@ -18,6 +18,7 @@ import io.gatling.http.response.ByteArrayResponseBody
 import io.gatling.http.response.Response
 import io.gatling.javaapi.core.CoreDsl.*
 import io.gatling.javaapi.core.Session
+import io.gatling.javaapi.http.Credentials
 import io.gatling.javaapi.http.HttpDsl.*
 import java.io.ByteArrayInputStream
 import java.nio.charset.StandardCharsets
@@ -427,6 +428,16 @@ http("name").get("/health")
 http("name").get("/login")
   .enableFollowRedirect()
 //#enableFollowRedirect
+
+//#credentials
+http("name").get("https://api.example.com/cart")
+  .credentials(Credentials.INCLUDE)
+//#credentials
+
+//#disableCors
+http("name").post("https://idp.example.com/login")
+  .disableCors()
+//#disableCors
 
 //#silent
 http("name").get("/")

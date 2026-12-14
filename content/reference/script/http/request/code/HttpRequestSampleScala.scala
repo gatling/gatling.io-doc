@@ -418,6 +418,16 @@ http("name").get("/login")
   .enableFollowRedirect
 //#enableFollowRedirect
 
+//#credentials
+http("name").get("https://api.example.com/cart")
+  .credentials(Credentials.Include)
+//#credentials
+
+//#disableCors
+http("name").post("https://idp.example.com/login")
+  .disableCors
+//#disableCors
+
 //#silent
 http("name").get("/")
   .silent

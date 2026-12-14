@@ -250,6 +250,18 @@ http.digestAuth("#{username}", "#{password}")
 http.digestAuth(session => session("username").as[String], session => session("password").as[String])
 //#authorization
 
+//#enableCors
+http
+  .originHeader("https://www.example.com")
+  .enableCors
+//#enableCors
+
+//#credentials
+http
+  .enableCors
+  .credentials(Credentials.Include)
+//#credentials
+
 //#disableFollowRedirect
 http.disableFollowRedirect
 //#disableFollowRedirect

@@ -16,6 +16,7 @@
 
 import io.gatling.javaapi.core.ScenarioBuilder;
 import io.gatling.javaapi.core.Simulation;
+import io.gatling.javaapi.http.Credentials;
 import io.gatling.javaapi.http.HttpProtocolBuilder;
 import org.apache.commons.codec.digest.DigestUtils;
 
@@ -277,6 +278,18 @@ http.digestAuth("#{username}", "#{password}");
 // with functions
 http.digestAuth(session -> session.getString("username"), session -> session.getString("password"));
 //#authorization
+
+//#enableCors
+http
+  .originHeader("https://www.example.com")
+  .enableCors();
+//#enableCors
+
+//#credentials
+http
+  .enableCors()
+  .credentials(Credentials.INCLUDE);
+//#credentials
 
 //#disableFollowRedirect
 http.disableFollowRedirect();

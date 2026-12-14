@@ -248,6 +248,18 @@ http.digestAuth("#{username}", "#{password}");
 http.digestAuth((session) => session.get("username"), (session) => session.get("password"));
 //#authorization
 
+//#enableCors
+http
+  .originHeader("https://www.example.com")
+  .enableCors();
+//#enableCors
+
+//#credentials
+http
+  .enableCors()
+  .credentials("include");
+//#credentials
+
 //#disableFollowRedirect
 http.disableFollowRedirect();
 //#disableFollowRedirect
