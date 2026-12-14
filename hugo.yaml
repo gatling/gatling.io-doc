@@ -51,12 +51,8 @@ minify:
       keepWhitespace: true
 
 module:
-  noProxy: none
-  noVendor: ''
-  private: '*.*'
-  proxy: direct
-  imports:
-    - path: github.com/gatling/gatling.io-doc-theme
+  hugoVersion:
+    min: 0.170.1
   mounts:
     - source: assets
       target: assets
