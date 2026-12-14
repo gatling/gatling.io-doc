@@ -88,7 +88,7 @@ Let's break it down:
 - **`resources/`**: Contains feeder files and request bodies that we reference throughout our script.
   - **`bodies/`**: Contains the request bodies. For more information on referencing request bodies, see [here]({{< ref "/reference/script/http/request/#request-body" >}}).
   - **`data/`**: Contains the feeder files.
-- **Advanced simulation file**: The main Gatling simulation file where we define the scenarios, http protocol, injection profile and assertions.
+- **Advanced simulation file**: The main Gatling simulation file where we define the scenarios, http protocol, injection profile and SLOs.
 
 ### Endpoints
 
@@ -222,15 +222,15 @@ In our script, we define the following injection profiles according to the desir
 
 For more information on defining injection profiles using the Gatling SDK, refer to this [section]({{< ref "/concepts/injection/#open-model" >}}).
 
-### Define assertions
+### Define SLOs
 
-Now, we need to define assertions—the benchmarks that determine whether the test is considered successful or failed.
+Now, we need to define [SLOs]({{< ref "/concepts/slos" >}}), the objectives that determine whether the test is considered successful or failed.
 
 {{< include-code "assertions" >}}
 
 ### Add setUp block
 
-Finally, we define the setup block. This configuration will execute both scenarios **simultaneously**. Based on the test type specified in the system properties, it will apply the corresponding injection profile and assertions.
+Finally, we define the setup block. This configuration will execute both scenarios **simultaneously**. Based on the test type specified in the system properties, it will apply the corresponding injection profile and SLOs.
 
 {{< include-code "setup-block" >}}
 

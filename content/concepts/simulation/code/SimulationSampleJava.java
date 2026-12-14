@@ -74,7 +74,7 @@ setUp(
 
 //#assertions
 setUp(scn.injectOpen(atOnceUsers(1)))
-  .assertions(global().failedRequests().count().is(0L));
+  .slos(slo.requests().errorCount().is(0.0));
 //#assertions
 
 //#pauses

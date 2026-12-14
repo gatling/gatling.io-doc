@@ -81,7 +81,7 @@ Open `gatling/typescript/src/deliveryVehicleSimulation.gatling.ts` to inspect th
 - **Parameter-driven profiles:** `getParameter()` exposes CLI overrides such as `loadProfile`, `deviceCount`, `telemetryIntervalMs`, or `topic`. The script catalogs ramp, spike, steady, soak, and smoke profiles so you can switch behaviors without editing code.
 - **MQTT protocol definition:** The `mqtt` builder points at the broker (`brokerHost`, `brokerPort`), enables TLS when required, and correlates messages by `vehicleId` so request/response pairs appear in Gatling reports.
 - **Stateful virtual users:** An `exec` block seeds each virtual user with coordinates, fuel level, and topic names. A `repeat` loop updates the session on every telemetry tick before publishing a JSON payload.
-- **Checks and assertions:** The simulation asserts connection success and bounds the 95th percentile publish latency—use these to catch regressions automatically.
+- **Checks and SLOs:** The simulation sets objectives on connection success and bounds the 95th percentile publish latency—use these to catch regressions automatically.
 
 The excerpt below highlights how the MQTT SDK is used inside the scenario:
 
@@ -110,9 +110,9 @@ const scn = scenario(`Telemetry-${profileKey}`)
 
 setUp(scn.injectOpen(...injectionSteps))
   .protocols(mqttProtocol)
-  .assertions(
-    details("Connect vehicle").successfulRequests().percent().gte(99),
-    details("Publish telemetry").responseTime().percentile(95).lt(200)
+  .slos(
+    slo.request("Connect vehicle").successRatio().gte(99.0),
+    slo.request("Publish telemetry").responseTime().percentile(95.0).lt(200.0)
   );
 ```
 

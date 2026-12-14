@@ -72,7 +72,7 @@ setUp(
 
 //#assertions
 setUp(scn.injectOpen(atOnceUsers(1)))
-  .assertions(global().failedRequests().count().shouldBe(0L))
+  .slos(slo.requests().errorCount().shouldBe(0.0))
 //#assertions
 
 //#pauses

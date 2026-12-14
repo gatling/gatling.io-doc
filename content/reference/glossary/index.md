@@ -3,7 +3,7 @@ menutitle: Glossary
 title: Gatling glossary
 seotitle: Reference glossary of Gatling concepts
 description: Learn the main Gatling concepts such as Virtual Users, Sessions, Scenarios, Injection Profiles and Simulations.
-lead: Learn more about virtual users, scenarios, simulations, sessions, feeders, checks, assertions, reports
+lead: Learn more about virtual users, scenarios, simulations, sessions, feeders, checks, SLOs, reports
 date: 2021-04-20T18:30:56+02:00
 ---
 
@@ -142,11 +142,12 @@ For example, when sending an HTTP request, you could expect a HTTP redirect; wit
 
 For more information, check the [Checks reference section]({{< ref "/reference/script/http/checks" >}}).
 
-## Assertions
+## SLOs
 
-*Assertions* are used to define acceptance criteria on Gatling statistics (e.g. 99th percentile response time) that would make Gatling fail and return an error status code for the test as a whole.
+*Service Level Objectives (SLOs)* are used to define acceptance criteria on Gatling statistics (for example, the 99th percentile of the response time) that would make Gatling fail and return an error status code for the test as a whole.
+They replace the deprecated *assertions*.
 
-For more information, check the [Assertions reference section]({{< ref "/concepts/assertions" >}}).
+For more information, check the [SLOs reference section]({{< ref "/concepts/slos" >}}).
 
 ## Reports
 

@@ -182,7 +182,7 @@ The wizard creates a foundation for your simulation. Customize it using resource
 | Update requests, add query parameters, set request bodies | [HTTP requests]({{< ref "/reference/script/http/request" >}}) |
 | Add multiple requests to your scenario | [Scenarios]({{< ref "/concepts/scenario" >}}) |
 | Load test data from CSV, JSON, or other sources | [Feeders]({{< ref "/concepts/session/feeders" >}}) |
-| Validate responses with checks and assertions | [Checks]({{< ref "/concepts/checks" >}}) & [Assertions]({{< ref "/concepts/assertions" >}}) |
+| Validate responses with checks and SLOs | [Checks]({{< ref "/concepts/checks" >}}) & [SLOs]({{< ref "/concepts/slos" >}}) |
 | Configure different load injection strategies | [Load injection]({{< ref "/concepts/injection" >}}) |
 | Extract values from responses for use in subsequent requests | [Session]({{< ref "/concepts/session" >}}) |
 | Add think times and pauses between requests | [Pauses]({{< ref "/concepts/scenario/#pause" >}}) |

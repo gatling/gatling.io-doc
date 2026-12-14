@@ -58,5 +58,22 @@ setUp(scn.injectOpen(injectionProfile))
 setUp(scn.injectOpen(injectionProfile))
   .assertions(details("MyGroup").requestsPerSec().between(100.0, 1000.0));
 //#examples
+
+//#migrate
+// before
+setUp(scn.injectOpen(injectionProfile))
+  .assertions(
+    global().responseTime().percentile(95.0).lt(500),
+    forAll().failedRequests().percent().lte(1.0),
+    details("MyGroup").responseTime().mean().lt(2000)
+  );
+// after
+setUp(scn.injectOpen(injectionProfile))
+  .slos(
+    slo.requests().responseTime().percentile(95.0).lt(500.0),
+    slo.forEachRequest().errorRatio().lte(1.0),
+    slo.group("MyGroup").activeTime().mean().lt(2000.0)
+  );
+//#migrate
   }
 }

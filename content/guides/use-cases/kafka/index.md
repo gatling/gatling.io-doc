@@ -120,9 +120,9 @@ The capacity test starts far more than the 5 virtual users that Gatling Communit
 The `capacity` levels go from 100 to about 3,100 records per second, which a production Kafka cluster typically handles without strain.
 Raise them until the response time or the error rate changes: that's your cluster's capacity.
 
-The assertion fails the run when more than 1% of the records fail.
-Without assertions, Gatling Enterprise Edition marks a run as successful even when every record fails, and so does your CI pipeline.
-See [assertions]({{< ref "/concepts/assertions" >}}) for other criteria, such as response time percentiles.
+The SLO fails the run when more than 1% of the records fail.
+Without SLOs, Gatling Enterprise Edition marks a run as successful even when every record fails, and so does your CI pipeline.
+See [SLOs]({{< ref "/concepts/slos" >}}) for other criteria, such as response time percentiles.
 
 {{< alert tip >}}
 With few virtual users, the producer's `linger.ms` drives the response time of `send`: [configure batching like the system under test]({{< ref "/reference/script/kafka/protocol#linger" >}}).
@@ -162,7 +162,7 @@ npx gatling run --simulation kafka
 To use another broker than `localhost:9092`, pass the system property on the command line, for example `-DBOOTSTRAP_SERVERS=broker1:9092`.
 With `npx gatling run`, add `BOOTSTRAP_SERVERS=broker1:9092` after the command's options instead.
 
-When the test passes, the `Place order` request shows 5 OK records, the assertion passes, and the records appear on the topic.
+When the test passes, the `Place order` request shows 5 OK records, the SLO is met, and the records appear on the topic.
 If they don't, see [troubleshoot common errors](#troubleshoot-common-errors).
 
 ### Run the test on Gatling Enterprise Edition
@@ -215,7 +215,7 @@ Follow these steps:
    npx gatling enterprise-start --wait-for-run-end
    ```
 
-   The command fails when an assertion fails. With sbt, see [the sbt plugin documentation]({{< ref "/integrations/build-tools/sbt-plugin" >}}).
+   The command fails when an SLO isn't met. With sbt, see [the sbt plugin documentation]({{< ref "/integrations/build-tools/sbt-plugin" >}}).
 
 Without `BOOTSTRAP_SERVERS`, the simulation falls back to `localhost:9092`, which the load generators can't reach, and every record fails.
 Without `PROFILE`, it runs the `local` profile with 5 virtual users.

@@ -28,9 +28,9 @@ Let's create a simple scenario that loads our [e-commerce demo website](https://
 
 {{< include-code "ecommerce#ecommerce-example" ts java scala kt>}}
 
-### Generate the user and assertions
+### Generate the user and SLOs
 
-We start with a single user to verify our simulation works correctly. Then we add assertions to validate our test results. In this example, we check that more than 90% of requests are successful.
+We start with a single user to verify our simulation works correctly. Then we add [SLOs]({{< ref "/concepts/slos" >}}) to validate our test results. In this example, we check that more than 90% of requests are successful.
 
 {{< include-code "ecommerce#set-up" ts java scala kt>}}
 

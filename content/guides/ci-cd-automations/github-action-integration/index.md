@@ -30,9 +30,9 @@ In this tutorial, we create a small scenario using our JS SDK. Our users will lo
 
 {{< include-code "ecommerce#ecommerce-example" ts java scala kt>}}
 
-### Generate the user and assertions
+### Generate the user and SLOs
 
-In our example, we generate 1 user coming at once to see if our simulation is working. After that, we define our assertions, which allows us to assert the maximum or minimum response time, the percentage of successful requests, and more. In our case, we only check if we have more than 90% successful requests.
+In our example, we generate 1 user coming at once to see if our simulation is working. After that, we define our [SLOs]({{< ref "/concepts/slos" >}}), which set objectives on the response time, the percentage of successful requests, and more. In our case, we only check if we have more than 90% successful requests.
 
 {{< include-code "ecommerce#set-up" ts java scala kt>}}
 
