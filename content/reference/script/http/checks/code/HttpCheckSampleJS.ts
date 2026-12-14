@@ -19,6 +19,7 @@ import {
   currentLocationRegex,
   header,
   headerRegex,
+  rawHeadersRegex,
   http,
   status
 } from "@gatling.io/http";
@@ -62,3 +63,12 @@ http("").get("")
     .saveAs("data")
 )
 //#headerRegex
+
+//#rawHeadersRegex
+.check(
+  // no header must reveal the version of the server
+  rawHeadersRegex("(?im)^(server|x-powered-by): .*\\d").notExists(),
+  // capture the status line
+  rawHeadersRegex("^HTTP/\\S+ \\d+.*").saveAs("statusLine")
+)
+//#rawHeadersRegex

@@ -60,3 +60,20 @@ It takes two parameters:
 * `pattern`  can be a plain `String`, a Gatling Expression Language `String` or a function.
 
 {{< include-code "headerRegex" >}}
+
+#### `rawHeadersRegex`
+
+Applies a Java Regular Expression to the raw response headers, like the generic [regex]({{< ref "/concepts/checks#regex" >}}), to match a pattern across all the headers at once, for example to check that none of them leaks a version number, or to match on header names or on the status line.
+
+It takes one single parameter:
+* `pattern`  can be a plain `String`, a Gatling Expression Language `String` or a function.
+
+The raw headers are the status line, for example `HTTP/1.1 200 OK` or `HTTP/2 200 OK`, followed by one `Name: value` line per header, each terminated by `\n`.
+Header names are the ones the server sent, in lower case with HTTP/2.
+Use the `(?i)` flag to match header names in any case, and the `(?m)` flag for `^` and `$` to match at the start and the end of each line.
+
+{{< include-code "rawHeadersRegex" >}}
+
+{{< alert tip >}}
+`rawHeadersRegex` doesn't log the text it matched in its error messages, as headers may contain secrets such as cookies.
+{{< /alert >}}
