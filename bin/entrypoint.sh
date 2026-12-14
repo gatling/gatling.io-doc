@@ -18,7 +18,7 @@ Available commands:
 Flags:
   -p, --port int               port on which the server will listen (default 1313)
   -D, --[no]buildDrafts        include (or exclude) content marked as draft (default is including for server and excluding for generation)
-      --[no]prepare            include (or exclude) the preparation phase ie. retrieve modules and sub repositories (default prepare)
+      --[no]prepare            include (or exclude) the preparation phase ie. install the npm packages (default prepare)
 EOF
 }
 
@@ -43,7 +43,6 @@ fi
 clean() {
   echo "=====> cleaning phase"
   rm -Rf \
-    ./go.sum \
     ./node_modules \
     ./public \
     ./resources 
@@ -55,9 +54,6 @@ prepare () {
 
     echo "=====> prepare phase"
 
-    hugo mod get -u
-    hugo mod npm pack
-  
     npm install
   else
     echo "=====> skip prepare"
@@ -81,15 +77,15 @@ self_hosted_legacy() {
   mv "$tmp_dir" "$destination"
 }
 
-# llms.txt and llms-full.txt come from layouts of the theme: with a theme that lacks them, the build still passes,
-# but llms.txt holds its page's source and llms-full.txt is not written
+# llms.txt and llms-full.txt come from the layouts/_default/llms*.markdown.md layouts: when Hugo does not pick them,
+# the build still passes, but llms.txt holds its page's source and llms-full.txt is not written
 check_llms() {
   if ! grep --quiet '/index\.md)' public/llms.txt; then
-    echo "public/llms.txt does not list the pages: is the theme up to date?" >&2
+    echo "public/llms.txt does not list the pages: are its layouts picked?" >&2
     exit 1
   fi
   if [[ ! -s public/llms-full.txt ]]; then
-    echo "public/llms-full.txt is missing or empty: is the theme up to date?" >&2
+    echo "public/llms-full.txt is missing or empty: are its layouts picked?" >&2
     exit 1
   fi
 }
