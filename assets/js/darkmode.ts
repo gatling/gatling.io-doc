@@ -6,7 +6,6 @@ if (mode !== null) {
     } else {
       document.documentElement.removeAttribute('data-dark-mode');
     }
-    document.body.classList.toggle("dark");
   })
   mode.addEventListener('click', () => {
     document.documentElement.toggleAttribute('data-dark-mode');
