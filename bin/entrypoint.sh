@@ -135,10 +135,9 @@ if [[ $# -gt 0 ]]; then
   shift
 fi
 
-# Served, the site keeps the production assets (the layouts only change them in "development"),
-# but not the production-only content: the shortcode showcase is only hidden from production builds
+# Serve the site as a plain `hugo server` does, with the shortcode showcase that production builds leave out
 if [[ "$COMMAND" = "server" ]]; then
-  ENVIRONMENT=local
+  ENVIRONMENT=development
 fi
 
 HUGO_OPTS=()
