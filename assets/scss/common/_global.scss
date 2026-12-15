@@ -253,3 +253,10 @@ h6 {
 td {
   vertical-align: top;
 }
+
+blockquote {
+  margin-bottom: 1rem;
+  font-size: 1.25rem;
+  border-left: 3px solid $gray-300;
+  padding-left: 1rem;
+}
