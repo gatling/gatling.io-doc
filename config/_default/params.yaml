@@ -35,10 +35,6 @@ quality: 85
 bgColor: "#fff"
 lqipWidth: "20x"
 
-# Alert
-alert: false
-alertText: ""
-
 # Edit Page
 editPage: true
 
