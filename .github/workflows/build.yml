@@ -101,7 +101,7 @@ jobs:
       - name: Generate documentation
         run: ./bin/entrypoint.sh --noprepare generate
 
-      # The production build leaves out the Shortcodes page (the cascade in hugo.yaml): render the site as
-      # hugo server does, so a page that no longer builds fails here rather than on a contributor's machine
+      # The production build leaves out the Shortcodes and Elements pages (the cascade in hugo.yaml): render the
+      # site as hugo server does, so a page that no longer builds fails here rather than on a contributor's machine
       - name: Render development site
         run: hugo --environment development --renderToMemory
