@@ -11,6 +11,7 @@ menus:
   main:
     identifier: shortcodes
     name: Shortcodes
+    weight: 10
 ---
 
 Every shortcode of the site, with its parameters, its source and how it renders: one section per shortcode, named after it.

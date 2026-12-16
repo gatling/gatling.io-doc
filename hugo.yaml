@@ -10,10 +10,17 @@ locale: en-US
 pygmentsCodeFences: true
 pygmentsUseClasses: true
 
-# The Shortcodes page is for contributors: served locally, never published
+# The Shortcodes and Elements pages are for contributors: served locally, never published
 cascade:
   - target:
       path: /shortcodes
+      environment: production
+    build:
+      list: never
+      render: never
+      publishResources: false
+  - target:
+      path: /elements
       environment: production
     build:
       list: never
