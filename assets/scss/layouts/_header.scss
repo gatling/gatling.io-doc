@@ -235,7 +235,7 @@
     outline-offset: 2px;
   }
 
-  [data-dark-mode] & {
+  [data-bs-theme="dark"] & {
     background: #fff;
     color: #0d0d0d;
     border-color: #fff;

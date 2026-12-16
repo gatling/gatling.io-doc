@@ -11,7 +11,7 @@ body {
   }
 }
 
-[data-dark-mode] body {
+[data-bs-theme="dark"] body {
   a:hover,
   .docs-link:hover,
   .docs-link.active,

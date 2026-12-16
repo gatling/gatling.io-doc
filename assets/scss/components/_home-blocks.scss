@@ -10,7 +10,7 @@
   --gh-soft-hover: color-mix(in srgb, currentColor 6%, transparent);
 }
 
-[data-dark-mode] .gh {
+[data-bs-theme="dark"] .gh {
   --gh-btn-bg: #fff;
   --gh-btn-fg: #0d0d0d;
 }

@@ -60,7 +60,7 @@ pre code {
   }
 }
 
-[data-dark-mode] body .tab-button {
+[data-bs-theme="dark"] body .tab-button {
   color: #dee2e6;
 
   &.active {
