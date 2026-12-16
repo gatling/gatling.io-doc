@@ -1,5 +1,9 @@
 ---
 title: Assertions (deprecated)
+menutitle: Assertions
+badge:
+  type: secondary
+  label: deprecated
 seotitle: Gatling assertions scripting reference, deprecated in favor of SLOs
 description: How to use the deprecated assertions to make your test pass or fail based on response time or request status statistics, and how to migrate them to SLOs.
 lead: Assertions are deprecated since Gatling 3.17 in favor of SLOs. Learn how they work and how to migrate them.
