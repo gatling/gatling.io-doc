@@ -5,7 +5,6 @@ seotitle: Understanding-oriented guides that help you learn Test-as-code concept
 description: Understanding-oriented guides that help you learn Test-as-code concepts.
 lead: Understanding-oriented guides that help you learn Test-as-code concepts.
 ordering:
- - slos
  - checks
  - injection
  - scenario
@@ -14,5 +13,6 @@ ordering:
  - timings
  - configuration
  - operations
+ - slos
  - assertions
 ---
