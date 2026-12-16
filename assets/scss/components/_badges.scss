@@ -25,6 +25,12 @@
   background-color: var(--bs-warning);
 }
 
+// same look as the "New" badge of Gatling Enterprise's navigation
+.badge-new {
+  background: linear-gradient(90deg, #ff763c, #f861ee, #4457dd);
+  text-transform: uppercase;
+}
+
 // brand badges
 
 .badge-oss {

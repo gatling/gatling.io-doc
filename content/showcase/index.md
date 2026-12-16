@@ -125,7 +125,7 @@ A small colored label, inline in text or in a heading. The Markdown version of t
 
 | Parameter     | Description                                                                                                               |
 |---------------|---------------------------------------------------------------------------------------------------------------------------|
-| 1st           | Type: `danger`, `info`, `light`, `secondary`, `success`, `warning`, or a product: `oss`, `self-hosted`, `cloud`, `enterprise` |
+| 1st           | Type: `danger`, `info`, `light`, `secondary`, `success`, `warning`, `new`, or a product: `oss`, `self-hosted`, `cloud`, `enterprise` |
 | 2nd           | Text, when the shortcode has no inner content                                                                             |
 | Inner content | Text                                                                                                                      |
 
@@ -148,6 +148,7 @@ Every type:
 {{< badge secondary >}}secondary{{< /badge >}}
 {{< badge success >}}success{{< /badge >}}
 {{< badge warning >}}warning{{< /badge >}}
+{{< badge new >}}new{{< /badge >}}
 {{< badge oss >}}oss{{< /badge >}}
 {{< badge self-hosted >}}self-hosted{{< /badge >}}
 {{< badge cloud >}}cloud{{< /badge >}}
