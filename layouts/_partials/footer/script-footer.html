@@ -3,13 +3,13 @@
 {{ $jq := $jq | babel | js.Build -}}
 
 {{ $templates := slice -}}
+{{ $templates = $templates | append "basiclightbox" -}}
 {{ $templates = $templates | append "clipboard" -}}
 {{ $templates = $templates | append "cookies" -}}
 {{ $templates = $templates | append "darkmode" -}}
 {{ $templates = $templates | append "docsearch" -}}
 {{ $templates = $templates | append "instant.page" -}}
 {{ $templates = $templates | append "lazysizes" -}}
-{{ $templates = $templates | append "lightbox" -}}
 {{ $templates = $templates | append "menu" -}}
 {{ $templates = $templates | append "tabs" -}}
 

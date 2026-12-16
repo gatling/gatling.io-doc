@@ -19,6 +19,7 @@
     "@gatling.io/mqtt": "3.17.0",
     "@gatling.io/postman": "3.17.0",
     "autoprefixer": "10.7.1",
+    "basiclightbox": "5.0.4",
     "bootstrap": "5.3.9",
     "clipboard": "2.0.11",
     "instant.page": "5.2.0",

@@ -26,6 +26,7 @@ $fa-font-path: $baseUrl + "/webfonts";
 
 @import "components/alerts";
 @import "components/badges";
+@import "components/basic-lightbox";
 @import "components/buttons";
 @import "components/cards";
 @import "components/code";
@@ -35,7 +36,6 @@ $fa-font-path: $baseUrl + "/webfonts";
 @import "components/forms";
 @import "components/highlight";
 @import "components/images";
-@import "components/lightbox";
 @import "components/menu";
 @import "components/mermaid";
 @import "components/syntax";
