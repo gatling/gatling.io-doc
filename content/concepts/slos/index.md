@@ -1,5 +1,8 @@
 ---
 title: SLOs
+badge:
+  type: new
+  label: new
 seotitle: Gatling Service Level Objectives (SLOs) scripting reference
 description: Define Service Level Objectives (SLOs) in your simulation to make a run pass or fail based on response times, errors, counts, or throughput.
 lead: Set objectives on the response times, errors, and throughput of your requests and groups, and fail the run when they're not met.
