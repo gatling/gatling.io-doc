@@ -1,7 +1,7 @@
 ---
 title: Shortcodes
 # At the content root, its type would be `page`, whose padding (`.page .content`) pushes the left menu down
-type: showcase
+type: shortcodes
 description: Every shortcode of the site, with its parameters, its source and how it renders.
 # The swagger-ui shortcode needs it, which drops the table of contents unless asked for
 swagger-ui: true
@@ -9,7 +9,7 @@ toc: true
 # The header's menu holds the local tools: production builds leave this page, so its entry, out
 menus:
   main:
-    identifier: showcase
+    identifier: shortcodes
     name: Shortcodes
 ---
 
@@ -494,20 +494,20 @@ The build fails when the page or the heading does not exist, so links do not bre
 **Source**
 
 ```markdown
-See the [alert shortcode]({{</* relref "/showcase#alert" */>}}).
+See the [alert shortcode]({{</* relref "/shortcodes#alert" */>}}).
 ```
 
 **Examples**
 
-By the path of the page: the [alert shortcode]({{< relref "/showcase#alert" >}}).
+By the path of the page: the [alert shortcode]({{< relref "/shortcodes#alert" >}}).
 
 On the same page, by the heading alone: the [alert shortcode]({{< relref "#alert" >}}).
 
 The URLs themselves:
 
 ```text
-ref:    {{< ref "/showcase#alert" >}}
-relref: {{< relref "/showcase#alert" >}}
+ref:    {{< ref "/shortcodes#alert" >}}
+relref: {{< relref "/shortcodes#alert" >}}
 ```
 
 ## swagger-ui

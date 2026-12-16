@@ -135,7 +135,7 @@ if [[ $# -gt 0 ]]; then
   shift
 fi
 
-# Serve the site as a plain `hugo server` does, with the shortcode showcase that production builds leave out
+# Serve the site as a plain `hugo server` does, with the Shortcodes page that production builds leave out
 if [[ "$COMMAND" = "server" ]]; then
   ENVIRONMENT=development
 fi

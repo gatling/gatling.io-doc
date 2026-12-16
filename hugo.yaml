@@ -10,10 +10,10 @@ locale: en-US
 pygmentsCodeFences: true
 pygmentsUseClasses: true
 
-# The shortcode showcase is for contributors: served locally, never published
+# The Shortcodes page is for contributors: served locally, never published
 cascade:
   - target:
-      path: /showcase
+      path: /shortcodes
       environment: production
     build:
       list: never
