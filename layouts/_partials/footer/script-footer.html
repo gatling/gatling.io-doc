@@ -1,7 +1,4 @@
 
-{{ $jq := resources.Get "js/jquery.ts" -}}
-{{ $jq := $jq | babel | js.Build -}}
-
 {{ $templates := slice -}}
 {{ $templates = $templates | append "basiclightbox" -}}
 {{ $templates = $templates | append "clipboard" -}}
@@ -23,11 +20,8 @@
 {{ $main := $resources | resources.Concat "main.js" | js.Build -}}
 
 {{ if eq (hugo.Environment) "development" -}}
-  <script src="{{ $jq.Permalink }}" defer></script>
   <script src="{{ $main.Permalink }}" defer></script>
 {{ else -}}
-  {{ $jq := $jq | minify | fingerprint "sha512" -}}
-  <script src="{{ $jq.Permalink }}" integrity="{{ $jq.Data.Integrity }}" crossorigin="anonymous" defer></script>
   {{ $main := $main | minify | fingerprint "sha512" -}}
   <script src="{{ $main.Permalink }}" integrity="{{ $main.Data.Integrity }}" crossorigin="anonymous" defer></script>
 {{ end -}}
