@@ -18,6 +18,10 @@ $enable-negative-margins: true;
 $enable-deprecation-messages: true;
 $enable-important-utilities: true;
 
+// Bootstrap's own dark rules answer to the same `data-bs-theme="dark"` as ours: they stay out until the theme is built on
+// them, so that our styles alone decide what dark mode looks like.
+$enable-dark-mode: false;
+
 /** Bootstrap navbar fix (https://git.io/fADqW) */
 $navbar-dark-toggler-icon-bg: none;
 $navbar-light-toggler-icon-bg: none;
