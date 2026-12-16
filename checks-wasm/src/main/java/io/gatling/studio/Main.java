@@ -19,27 +19,29 @@ package io.gatling.studio;
 import org.graalvm.webimage.api.JS;
 
 public class Main {
-    /**
-     * Called by {@code GraalVM.run(...)} when the VM starts.
-     *
-     * <p>{@code @JS.Export} isn't implemented with {@code --tool:svm-wasm} yet (GR-62854, vm.exports stays
-     * empty), so classes are exported manually, at the same place: {@code vm.exports.<package>.<class>}.
-     */
-    public static void main(String[] args) {
-        exportClass(Checks.class.getName(), Checks.class);
-    }
+  /**
+   * Called by {@code GraalVM.run(...)} when the VM starts.
+   *
+   * <p>{@code @JS.Export} isn't implemented with {@code --tool:svm-wasm} yet (GR-62854, vm.exports
+   * stays empty), so classes are exported manually, at the same place: {@code
+   * vm.exports.<package>.<class>}.
+   */
+  public static void main(String[] args) {
+    exportClass(Checks.class.getName(), Checks.class);
+  }
 
-    /**
-     * {@code vm} is the object the {@code GraalVM.run(...)} promise resolves to. It is in the scope of
-     * {@code @JS} code, but this is an implementation detail of the generated JavaScript.
-     *
-     * <p>Only the methods registered in {@code reachability-metadata.json} can be called from
-     * JavaScript on the exported class and its instances.
-     */
-    @JS.Coerce
-    @JS("const segments = name.split('.');"
-            + "let pkg = vm.exports;"
-            + "for (const segment of segments.slice(0, -1)) { pkg = pkg[segment] ??= {}; }"
-            + "pkg[segments[segments.length - 1]] = clazz;")
-    private static native void exportClass(String name, Class<?> clazz);
+  /**
+   * {@code vm} is the object the {@code GraalVM.run(...)} promise resolves to. It is in the scope
+   * of {@code @JS} code, but this is an implementation detail of the generated JavaScript.
+   *
+   * <p>Only the methods registered in {@code reachability-metadata.json} can be called from
+   * JavaScript on the exported class and its instances.
+   */
+  @JS.Coerce
+  @JS(
+      "const segments = name.split('.');"
+          + "let pkg = vm.exports;"
+          + "for (const segment of segments.slice(0, -1)) { pkg = pkg[segment] ??= {}; }"
+          + "pkg[segments[segments.length - 1]] = clazz;")
+  private static native void exportClass(String name, Class<?> clazz);
 }

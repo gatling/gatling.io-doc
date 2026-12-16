@@ -65,7 +65,7 @@ jobs:
           # The checks WebAssembly module is only built when publishing (it needs Oracle GraalVM),
           # but its code compiles on any JDK 21+
           if [[ "$CHECKS_WASM_CHANGED" == "true" ]]; then
-            commands+=("checksWasm/compile")
+            commands+=("checksWasm/javafmtCheckAll" "checksWasm/compile")
           fi
           # --server runs sbt in the foreground: the thin client leaves a background server behind,
           # which can still write into target while it is removed
