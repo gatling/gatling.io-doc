@@ -4,7 +4,7 @@
 
 // THEME UPDATE
 
-[data-dark-mode] body pre {
+[data-bs-theme="dark"] body pre {
   background: #1b1f22;
   color: #dee2e6;
 }
@@ -345,19 +345,19 @@
 .chroma .w {
 }
 
-[data-dark-mode] .chroma .n,
-[data-dark-mode] .chroma .nb,
-[data-dark-mode] .chroma .bp,
-[data-dark-mode] .chroma .fm,
-[data-dark-mode] .chroma .ni,
-[data-dark-mode] .chroma .nl,
-[data-dark-mode] .chroma .nn,
-[data-dark-mode] .chroma .py,
-[data-dark-mode] .chroma .nv,
-[data-dark-mode] .chroma .p,
-[data-dark-mode] .chroma .vc,
-[data-dark-mode] .chroma .vg,
-[data-dark-mode] .chroma .vi,
-[data-dark-mode] .chroma .vm {
+[data-bs-theme="dark"] .chroma .n,
+[data-bs-theme="dark"] .chroma .nb,
+[data-bs-theme="dark"] .chroma .bp,
+[data-bs-theme="dark"] .chroma .fm,
+[data-bs-theme="dark"] .chroma .ni,
+[data-bs-theme="dark"] .chroma .nl,
+[data-bs-theme="dark"] .chroma .nn,
+[data-bs-theme="dark"] .chroma .py,
+[data-bs-theme="dark"] .chroma .nv,
+[data-bs-theme="dark"] .chroma .p,
+[data-bs-theme="dark"] .chroma .vc,
+[data-bs-theme="dark"] .chroma .vg,
+[data-bs-theme="dark"] .chroma .vi,
+[data-bs-theme="dark"] .chroma .vm {
   color: #dee2e6;
 }

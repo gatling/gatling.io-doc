@@ -2,7 +2,7 @@ import mermaid from "{{ .Site.Params.mermaid.moduleurl }}";
 mermaid.initialize({ startOnLoad: false });
 
 const initialize = () => {
-  const theme = document.documentElement.hasAttribute("data-dark-mode") ? "dark" : "default";
+  const theme = document.documentElement.getAttribute("data-bs-theme") === "dark" ? "dark" : "default";
   mermaid.initialize({ startOnLoad: false, theme: theme });
 
   const items = document.querySelectorAll(".mermaid");

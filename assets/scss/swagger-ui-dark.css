@@ -1,4 +1,4 @@
-[data-dark-mode] .swagger-ui {
+[data-bs-theme="dark"] .swagger-ui {
   color: #b5bac9;
 
   input, select, textarea {

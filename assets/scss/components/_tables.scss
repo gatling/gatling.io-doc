@@ -12,6 +12,6 @@
   }
 }
 
-[data-dark-mode] .docs-content table:not(.lntable, .swagger-ui table) > thead > tr > * {
+[data-bs-theme="dark"] .docs-content table:not(.lntable, .swagger-ui table) > thead > tr > * {
   color: #fff;
 }

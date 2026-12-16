@@ -40,11 +40,11 @@
   --bs-card-color: $gray-700;
 }
 
-[data-dark-mode] .card {
+[data-bs-theme="dark"] .card {
   --bs-card-color: #aaa;
 }
 
 .docs-navigation .card,
-[data-dark-mode] .docs-navigation .card {
+[data-bs-theme="dark"] .docs-navigation .card {
   --bs-card-color: #f78557;
 }

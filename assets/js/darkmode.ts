@@ -1,19 +1,13 @@
 const mode = document.getElementById('mode');
 if (mode !== null) {
+  const root = document.documentElement;
   window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', event => {
-    if (event.matches) {
-      document.documentElement.setAttribute('data-dark-mode', '');
-    } else {
-      document.documentElement.removeAttribute('data-dark-mode');
-    }
+    root.setAttribute('data-bs-theme', event.matches ? 'dark' : 'light');
   })
   mode.addEventListener('click', () => {
-    document.documentElement.toggleAttribute('data-dark-mode');
-    localStorage.setItem('theme', document.documentElement.hasAttribute('data-dark-mode') ? 'dark' : 'light');
+    const theme = root.getAttribute('data-bs-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-bs-theme', theme);
+    localStorage.setItem('theme', theme);
   });
-  if (localStorage.getItem('theme') === 'dark') {
-    document.documentElement.setAttribute('data-dark-mode', '');
-  } else {
-    document.documentElement.removeAttribute('data-dark-mode');
-  }
+  root.setAttribute('data-bs-theme', localStorage.getItem('theme') === 'dark' ? 'dark' : 'light');
 }

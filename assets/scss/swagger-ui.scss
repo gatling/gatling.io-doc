@@ -57,7 +57,7 @@
   }
 }
 
-[data-dark-mode] .docs-content .swagger-ui {
+[data-bs-theme="dark"] .docs-content .swagger-ui {
 
   a, h4 {
     color: $gray-300;

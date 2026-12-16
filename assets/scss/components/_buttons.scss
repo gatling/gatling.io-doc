@@ -65,11 +65,11 @@ body .toggle-light {
   display: none;
 }
 
-[data-dark-mode] body .toggle-light {
+[data-bs-theme="dark"] body .toggle-light {
   display: block;
 }
 
-[data-dark-mode] body .toggle-dark {
+[data-bs-theme="dark"] body .toggle-dark {
   display: none;
 }
 
@@ -103,14 +103,14 @@ body .toggle-light {
 // THEME UDPATE
 
 .btn-primary,
-[data-dark-mode] body .btn-primary {
+[data-bs-theme="dark"] body .btn-primary {
   background-color: #24275e;
   border-color: #24275e;
   color: #fff !important;
 }
 
-.btn-check:focus + [data-dark-mode] body .btn-primary,
-[data-dark-mode] body .btn-primary:focus {
+.btn-check:focus + [data-bs-theme="dark"] body .btn-primary,
+[data-bs-theme="dark"] body .btn-primary:focus {
   color: #fff;
   background-color: #5050b9;
   border-color: #5050b9;
@@ -118,7 +118,7 @@ body .toggle-light {
 }
 
 .btn-primary:hover,
-[data-dark-mode] body .btn-primary:hover {
+[data-bs-theme="dark"] body .btn-primary:hover {
   color: #fff;
   background-color: #1c1e4a;
   border-color: #1c1e4a;
@@ -137,8 +137,8 @@ body.highlight .btn-link {
   background: #f78557;
 }
 
-[data-dark-mode] body .content .btn-link,
-[data-dark-mode] body .content .btn-link:hover {
+[data-bs-theme="dark"] body .content .btn-link,
+[data-bs-theme="dark"] body .content .btn-link:hover {
   color: #fff;
 }
 
