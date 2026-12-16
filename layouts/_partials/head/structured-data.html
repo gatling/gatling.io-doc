@@ -33,7 +33,7 @@
 {{- $scratch := newScratch -}}
 {{- $scratch.Set "count" 1 -}}
 
-{{- define "partials/inline/breadcrumbData" -}}
+{{- define "_partials/inline/breadcrumbData" -}}
   {{- $scratchCtx := .scratch -}}
   {{- with .parent }}
     {{ partial "inline/breadcrumbData" (dict "scratch" $scratchCtx "parent" .Parent) }}
