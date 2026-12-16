@@ -8,7 +8,7 @@ menus:
   main:
     identifier: elements
     name: Elements
-    weight: 20
+    weight: 10
 ---
 
 The plain Markdown and HTML elements of the site, with their source and how they render: one section per element.
