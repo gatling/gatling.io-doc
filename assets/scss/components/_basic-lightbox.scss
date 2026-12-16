@@ -1,0 +1,90 @@
+// Vars ---------------------------------------------------------------- //
+$basicLightbox__background: var(--sl-color-black); // rgba(0, 0, 0, .8) (default)
+// gatling: above our header, which is fixed-top (1030), upstream's is sticky-top
+$basicLightbox__zIndex: 1031; // 1000 (default)
+$basicLightbox__duration: 0.1s; // .4s (default)
+$basicLightbox__timing: ease; // ease (default)
+
+@import "basiclightbox/src/styles/main";
+
+// gatling: the colors upstream's common/_colors.scss defines, until we import it
+.basicLightbox {
+  --sl-color-black: hsl(0, 0%, 100%);
+  --sl-color-gray-6: hsl(224, 20%, 94%);
+}
+
+@include color-mode(dark) {
+  .basicLightbox {
+    --sl-color-black: hsl(224, 10%, 10%);
+    --sl-color-white: hsl(0, 0%, 100%);
+  }
+}
+
+// gatling: our own cues on the image in the page, instead of upstream's zoom
+.lightbox img {
+  cursor: pointer;
+
+  &:hover {
+    opacity: 0.8;
+  }
+}
+
+// Hide body scrollbar when lightbox is visible
+body:has(.basicLightbox--visible) {
+  overflow: hidden;
+}
+
+// gatling: only once closed, until the library removes it 410ms later. Upstream lets clicks through all the time, so a
+// click outside the image reaches the page below instead of closing the lightbox
+.basicLightbox:not(.basicLightbox--visible) {
+  pointer-events: none;
+}
+
+// gatling: transparent images stay readable in dark mode, and a click on the image leaves it open
+.basicLightbox--visible .basicLightbox__placeholder > img {
+  background-color: #fff;
+  pointer-events: auto;
+}
+
+// Close button styling for lightbox
+.basicLightbox::after {
+  // gatling: Font Awesome's xmark, upstream inlines a Tabler SVG
+  content: "\f00d";
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Font Awesome 6 Free";
+  font-weight: 900;
+  color: #1f2024;
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 2em;
+  height: 2em;
+  padding: 0.5em;
+  background-color: var(--sl-color-gray-6);
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: 1025;
+  transition: transform 0.2s ease;
+}
+
+.basicLightbox:hover::after {
+  transform: scale(1.1);
+}
+
+// gatling: upstream repeats the whole rule here, only the color differs
+@include color-mode(dark) {
+  .basicLightbox::after {
+    background-color: var(--sl-color-white);
+  }
+}
+
+// gatling: nothing grows for readers who ask for less motion
+@media (prefers-reduced-motion: reduce) {
+  .basicLightbox .basicLightbox__placeholder,
+  .basicLightbox:hover::after {
+    transform: none;
+    transition: none;
+  }
+}
