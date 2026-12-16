@@ -1,5 +1,6 @@
 // Vars ---------------------------------------------------------------- //
-$basicLightbox__background: var(--sl-color-black); // rgba(0, 0, 0, .8) (default)
+// gatling: the page stays faintly visible behind the image, upstream hides it
+$basicLightbox__background: color-mix(in srgb, var(--sl-color-black) 90%, transparent); // rgba(0, 0, 0, .8) (default)
 // gatling: above our header, which is fixed-top (1030), upstream's is sticky-top
 $basicLightbox__zIndex: 1031; // 1000 (default)
 $basicLightbox__duration: 0.1s; // .4s (default)
