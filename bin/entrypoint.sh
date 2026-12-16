@@ -77,7 +77,7 @@ self_hosted_legacy() {
   mv "$tmp_dir" "$destination"
 }
 
-# llms.txt and llms-full.txt come from the layouts/_default/llms*.markdown.md layouts: when Hugo does not pick them,
+# llms.txt and llms-full.txt come from the layouts/llms*.markdown.md layouts: when Hugo does not pick them,
 # the build still passes, but llms.txt holds its page's source and llms-full.txt is not written
 check_llms() {
   if ! grep --quiet '/index\.md)' public/llms.txt; then
