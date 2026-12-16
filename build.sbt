@@ -84,11 +84,13 @@ lazy val checksWasm = (project in file("checks-wasm"))
   .enablePlugins(
     GatlingCompilerSettingsPlugin,
     GatlingAutomatedScalafmtPlugin,
+    GatlingAutomatedJavafmtPlugin,
     AutomateHeaderPlugin
   )
   .settings(commonSettings)
   .settings(
     gatlingCompilerRelease := 21,
+    javafmtOnCompile := !sys.env.getOrElse("CI", "false").toBoolean,
     // parameter names are used in @JS code
     javacOptions += "-parameters",
     checksWasmJavaHome := javaHome.value.getOrElse(file(sys.props("java.home"))),
