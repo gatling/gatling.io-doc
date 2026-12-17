@@ -1,11 +1,11 @@
-// normal badges
+// normal badges: the colors they had before, as Doks gives other ones to the same names
 
 .badge-danger {
-  background-color: var(--bs-danger);
+  background-color: #dc3545;
 }
 
 .badge-info {
-  background-color: var(--bs-info);
+  background-color: #0dcaf0;
 }
 
 .badge-light {
@@ -18,11 +18,11 @@
 }
 
 .badge-success {
-  background-color: var(--bs-success);
+  background-color: #198754;
 }
 
 .badge-warning {
-  background-color: var(--bs-warning);
+  background-color: #ffe000;
 }
 
 // same look as the "New" badge of Gatling Enterprise's navigation

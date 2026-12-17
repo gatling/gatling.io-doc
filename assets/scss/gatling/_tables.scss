@@ -1,17 +1,11 @@
-// Markdown tables: code highlighting line numbers and Swagger UI keep their own styles
+// The colors of the tables. Their layout is in components/_tables.scss, under the same selector
 .docs-content table:not(.lntable, .swagger-ui table) {
-  @extend .table;
-
   --bs-table-bg: transparent;
   --bs-table-color: currentcolor;
   --bs-table-border-color: color-mix(in srgb, currentcolor 30%, transparent);
 
   > thead > tr > * {
-    color: #1f2024;
+    color: var(--bs-heading-color);
     border-bottom-color: color-mix(in srgb, currentcolor 60%, transparent);
   }
-}
-
-[data-bs-theme="dark"] .docs-content table:not(.lntable, .swagger-ui table) > thead > tr > * {
-  color: #fff;
 }

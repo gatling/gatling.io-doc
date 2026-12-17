@@ -18,7 +18,6 @@
 }
 
 *:hover {
-  scrollbar-width: thin;
   scrollbar-color: $gray-200 $white;
 }
 
@@ -28,4 +27,30 @@
 
 *::-webkit-scrollbar-thumb:hover {
   background: $gray-200;
+}
+
+@include color-mode(dark) {
+  body * {
+    scrollbar-color: $body-bg-dark $body-bg-dark;
+  }
+
+  body *::-webkit-scrollbar-track {
+    background: $body-bg-dark;
+  }
+
+  body *::-webkit-scrollbar-thumb {
+    background: $body-bg-dark;
+  }
+
+  body *:hover {
+    scrollbar-color: $border-dark $body-bg-dark;
+  }
+
+  body *:hover::-webkit-scrollbar-thumb {
+    background: $border-dark;
+  }
+
+  body *::-webkit-scrollbar-thumb:hover {
+    background: $border-dark;
+  }
 }

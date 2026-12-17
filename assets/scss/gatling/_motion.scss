@@ -1,0 +1,8 @@
+// Nothing slides or fades for readers who ask for less motion, in the styles of Doks either
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    transition: none !important;
+  }
+}

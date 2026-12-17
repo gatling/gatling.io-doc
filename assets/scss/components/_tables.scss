@@ -1,4 +1,5 @@
-table {
+// gatling: Markdown tables only, so that code highlighting line numbers and Swagger UI keep their own styles
+.docs-content table:not(.lntable, .swagger-ui table) {
   @extend .table;
 
   margin: 3rem 0;

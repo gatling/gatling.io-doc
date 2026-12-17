@@ -1,0 +1,6 @@
+// Doks styles quotes with the comments of its blog, which we do not import
+blockquote {
+  font-size: $font-size-lg;
+  border-left: 3px solid $gray-300;
+  padding-left: 1rem;
+}

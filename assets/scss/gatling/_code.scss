@@ -1,84 +1,28 @@
-pre,
-code,
-kbd,
-samp {
-  font-family: $font-family-monospace;
-  font-size: $font-size-sm;
-  border-radius: $border-radius;
-}
-
 pre {
-  background: #fafafa;
-  color: $black;
-  line-height: $line-height-base;
-  margin: 2rem 0;
-  overflow: auto;
-  padding: 1.25rem 1.5rem;
   tab-size: 4;
 }
 
-code {
-  background: #fafafa;
-  color: $black;
-  padding: 0.25rem 0.5rem;
-}
-
-pre code {
-  background: none;
-  font-size: inherit;
+// Doks gives every `code` the box of inline code: the ones of code blocks have the box of their `pre`
+pre code,
+.alert pre code,
+[data-bs-theme="dark"] pre code,
+[data-bs-theme="dark"] .alert pre code {
+  margin: 0;
   padding: 0;
+  background: none;
 }
 
-@include media-breakpoint-down(sm) {
-  pre {
-    margin: 2rem -1.5rem;
-  }
-
-  pre,
-  code,
-  kbd,
-  samp {
-    border-radius: 0;
-  }
+// In a list item, the text right above a code block has no margin of its own
+.docs-content li > .highlight {
+  margin-top: 1rem;
 }
 
-/* Code toggle */
-
-.tab-button {
-  background: transparent;
-  border: none;
-  border-radius: 0.25rem;
-  border-bottom-left-radius: 0;
-  border-bottom-right-radius: 0;
-  outline: none;
-  padding: 0.625rem 0.75rem;
-  position: relative;
-  z-index: 1;
-
-  &.active {
-    background-color: #fafafa;
-  }
+// Our commands have no prompt, so they get the color of program output, which is too pale to read
+.chroma .language-console .go {
+  color: inherit;
 }
 
-[data-bs-theme="dark"] body .tab-button {
-  color: #dee2e6;
-
-  &.active {
-    background: #1b1f22;
-  }
-}
-
-.tab-content {
-  .tab-pane {
-    display: none;
-
-    &.active {
-      display: block;
-    }
-
-    pre {
-      border-top-left-radius: 0;
-      margin-top: 0;
-    }
-  }
+// Doks leaves the light mode color of built-in names in dark mode, where it is too dark to read
+[data-bs-theme="dark"] .chroma .nb {
+  color: inherit;
 }

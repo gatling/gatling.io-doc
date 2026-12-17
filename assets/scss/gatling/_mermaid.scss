@@ -1,10 +1,9 @@
+// On the background of the code blocks
 .mermaid {
-  background: #fafafa;
-  margin: 2rem 0;
+  background: var(--sl-color-gray-7);
   overflow: auto;
-  padding: 1.25rem 1.5rem;
-}
 
-[data-bs-theme="dark"] .mermaid {
-  background: $body-overlay-dark;
+  [data-bs-theme="dark"] & {
+    background: var(--sl-color-gray-6);
+  }
 }

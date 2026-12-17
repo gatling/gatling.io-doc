@@ -1,0 +1,21 @@
+.tab-button {
+  background: transparent;
+  border: none;
+  border-radius: 0.25rem;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+  color: inherit;
+  outline: none;
+  padding: 0.625rem 0.75rem;
+  position: relative;
+  z-index: 1;
+
+  // The background of the code block below
+  &.active {
+    background-color: var(--sl-color-gray-7);
+
+    [data-bs-theme="dark"] & {
+      background-color: var(--sl-color-gray-6);
+    }
+  }
+}

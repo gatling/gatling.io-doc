@@ -63,10 +63,8 @@ figure.wide .figure-caption {
 }
 */
 
-img[data-sizes="auto"] {
-  display: block;
-  width: 100%;
-}
+// gatling: no rule on `img[data-sizes="auto"]`, as its full width stretches the images smaller than the column. They also
+// stay inline, as before
 
 .figure {
   display: block;

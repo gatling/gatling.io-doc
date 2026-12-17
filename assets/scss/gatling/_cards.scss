@@ -7,11 +7,6 @@
     min-height: 80px;
     padding: 1rem 1rem;
 
-    &:before:after {
-      color: #6161d6;
-      opacity: 1;
-    }
-
     &:before {
       font-family: "Font Awesome 6 Free";
       content: "\f105";
@@ -20,6 +15,7 @@
       right: 30px;
       font-weight: 900;
       font-size: 40px;
+      line-height: 1.5rem;
       opacity: 0.6;
     }
 
@@ -36,15 +32,20 @@
   }
 }
 
-.card {
-  --bs-card-color: $gray-700;
+[data-bs-theme="dark"] .card-list .card {
+  border: 1px solid $border-dark;
 }
 
-[data-bs-theme="dark"] .card {
-  --bs-card-color: #aaa;
+.tutorials.list .card:hover {
+  transform: scale(1.025);
 }
 
-.docs-navigation .card,
-[data-bs-theme="dark"] .docs-navigation .card {
-  --bs-card-color: #f78557;
+.docs-navigation .card {
+  --bs-card-color: #{$primary};
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .docs-navigation .card:hover {
+    transform: none;
+  }
 }

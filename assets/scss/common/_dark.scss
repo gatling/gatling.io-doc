@@ -421,9 +421,7 @@ pre code::-webkit-scrollbar-thumb:hover {
     color: $body-color-dark;
   }
 
-  table {
-    @extend .table-dark;
-  }
+  // gatling: no `@extend .table-dark` on every table, as our tables take their colors from the text (gatling/_tables.scss)
 
   .copy-status::after {
     content: "Copy";

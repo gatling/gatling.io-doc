@@ -1,3 +1,8 @@
+// The pages we embed are light only: in dark mode, the browser would paint white behind them
+iframe {
+  color-scheme: light;
+}
+
 .embed {
   height: 0;
   margin-bottom: 1rem;
@@ -14,6 +19,3 @@
     width: 100%;
   }
 }
-
-
-

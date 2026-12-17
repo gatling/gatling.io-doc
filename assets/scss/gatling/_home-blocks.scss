@@ -287,6 +287,10 @@
 
 .gh a.gh-card:hover .gh-arrow {
   transform: translateX(3px);
+
+  @media (prefers-reduced-motion: reduce) {
+    transform: none;
+  }
 }
 
 /* CTA band: text and two buttons on the left, product screenshot cropped on the right */
@@ -332,7 +336,7 @@
   margin: 0 0 1.25rem;
 }
 
-.gh-pills {
+.gh .gh-pills {
   list-style: none;
   padding: 0;
   margin: 0 0 1.75rem;
