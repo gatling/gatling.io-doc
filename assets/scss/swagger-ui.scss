@@ -5,8 +5,8 @@
 }
 
 @import "swagger-ui-dist/swagger-ui";
-@import "swagger-ui-dark";
-@import "common/colors";
+@import "gatling/swagger-ui-dark";
+@import "gatling/palette";
 
 .docs-content .swagger-ui {
   small > pre {

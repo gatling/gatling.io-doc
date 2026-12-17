@@ -4,8 +4,8 @@ $baseUrl: "{{ strings.TrimRight "/" .Site.BaseURL }}";
 @import "bootstrap/scss/functions";
 
 /** Import theme variables */
-@import "common/variables";
-@import "themes/root";
+@import "gatling/variables";
+@import "gatling/brand";
 
 /** Import Bootstrap */
 @import "bootstrap/scss/bootstrap";
@@ -20,38 +20,34 @@ $fa-font-path: $baseUrl + "/webfonts";
 
 /** Import theme styles */
 
-@import "common/global";
-@import "common/dark";
-@import "common/scrollbar";
+@import "gatling/global";
+@import "gatling/dark";
+@import "gatling/scrollbar";
 
-@import "components/alerts";
-@import "components/badges";
+@import "gatling/alerts";
+@import "gatling/badges";
 @import "components/basic-lightbox";
-@import "components/buttons";
-@import "components/cards";
-@import "components/code";
-@import "components/colors";
-@import "components/cookies";
-@import "components/embed";
-@import "components/forms";
-@import "components/highlight";
-@import "components/images";
-@import "components/menu";
-@import "components/mermaid";
-@import "components/syntax";
-@import "components/tables";
+@import "gatling/buttons";
+@import "gatling/cards";
+@import "gatling/code";
+@import "gatling/colors";
+@import "gatling/cookies";
+@import "gatling/embed";
+@import "gatling/forms";
+@import "gatling/highlight";
+@import "gatling/images";
+@import "gatling/menu";
+@import "gatling/mermaid";
+@import "gatling/syntax";
+@import "gatling/tables";
 
-@import "@docsearch/css/dist/_variables";
-@import "docsearch/variables";
-@import "@docsearch/css/dist/modal";
-@import "@docsearch/css/dist/_askai";
-@import "docsearch/overrides";
+@import "gatling/docsearch";
 
-@import "layouts/footer";
-@import "layouts/header";
-@import "layouts/home";
-@import "layouts/pages";
-@import "layouts/posts";
-@import "layouts/sidebar";
+@import "gatling/footer";
+@import "gatling/header";
+@import "gatling/home";
+@import "gatling/pages";
+@import "gatling/posts";
+@import "gatling/sidebar";
 
-@import "components/home-blocks";
+@import "gatling/home-blocks";
