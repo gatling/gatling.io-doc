@@ -1,0 +1,12 @@
+// Same text style as the code blocks
+.check-validator .form-control {
+  font-size: $font-size-sm;
+  line-height: 1.5;
+  tab-size: 4;
+
+  // Doks removes the focus ring of the fields
+  &:focus-visible {
+    outline: 2px solid $purple;
+    outline-offset: 1px;
+  }
+}

@@ -69,14 +69,6 @@
     </div>
   </div>
 </div>
-{{- /*
-  Same text style as the code blocks (pre in the theme's _code.scss and _highlight.scss).
-  Bootstrap form controls aren't themed in the theme's dark mode; colors from the theme's _dark.scss.
-*/}}
-<style>
-  .check-validator .form-control { font-size: 0.875rem; line-height: 1.5; tab-size: 4; color: #272822; }
-  [data-bs-theme="dark"] .check-validator .form-control { background-color: #1a1d20; color: #dee2e6; border-color: #495057; }
-</style>
 {{- /* Module scripts only run once per URL, so including the script for each validator is fine */}}
 <script type="module" src="{{ $js.RelPermalink }}"></script>
 {{- end }}
