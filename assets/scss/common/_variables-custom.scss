@@ -44,10 +44,6 @@ $container-max-widths: (
 
 @include _assert-ascending($container-max-widths, "$container-max-widths");
 
-// Typography
-
-$font-family-sans-serif: "DM Sans", sans-serif;
-
 // Header
 
 $navbar-nav-link-padding-x: 0;
