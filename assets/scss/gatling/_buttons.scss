@@ -21,6 +21,7 @@
 }
 
 .btn-link:focus-visible {
+  outline: 2px solid currentcolor;
   outline: -webkit-focus-ring-color auto 1px;
 }
 

@@ -45,6 +45,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .tutorials.list .card:hover,
   .docs-navigation .card:hover {
     transform: none;
   }
