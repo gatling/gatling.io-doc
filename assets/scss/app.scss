@@ -11,6 +11,7 @@ $baseUrl: "{{ strings.TrimRight "/" .Site.BaseURL }}";
 @import "common/colors";
 @import "common/variables-overrides";
 @import "common/variables-custom";
+{{ with site.Params.skin }}@import "skins/{{ . }}/variables";{{ end }}
 
 // 3. Include remainder of required Bootstrap stylesheets (including any separate color mode stylesheets)
 @import "bootstrap/scss/variables";
@@ -119,3 +120,6 @@ $fa-font-path: $baseUrl + "/webfonts";
 @import "gatling/scrollbar";
 @import "gatling/sidebar";
 @import "gatling/tables";
+
+// 10. Skin: `params.skin` names a folder of assets/scss/skins/
+{{ with site.Params.skin }}@import "skins/{{ . }}/skin";{{ end }}
