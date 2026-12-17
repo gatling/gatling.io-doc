@@ -1,5 +1,6 @@
 {{- /* Before main.css, so the home-* styles override the icon font defaults */ -}}
 {{ if or (.HasShortcode "home-hero") (.HasShortcode "home-card") -}}
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined">
 {{ end -}}
 {{ if eq (hugo.Environment) "development" -}}
