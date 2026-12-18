@@ -2,8 +2,8 @@
   "name": "gatling.io-doc",
   "version": "0.0.0",
   "devDependencies": {
-    "@babel/cli": "8.1.5",
-    "@babel/core": "8.1.5",
+    "@babel/cli": "8.1.7",
+    "@babel/core": "8.1.7",
     "@babel/preset-env": "8.1.5",
     "@babel/preset-typescript": "8.1.5",
     "@docsearch/css": "5.2.0",
