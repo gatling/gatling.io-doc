@@ -41,8 +41,10 @@ $fa-font-path: $baseUrl + "/webfonts";
 @import "components/syntax";
 @import "components/tables";
 
+@import "@docsearch/css/dist/_variables";
 @import "docsearch/variables";
 @import "@docsearch/css/dist/modal";
+@import "@docsearch/css/dist/_askai";
 @import "docsearch/overrides";
 
 @import "layouts/footer";
