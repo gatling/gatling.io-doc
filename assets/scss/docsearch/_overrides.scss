@@ -11,8 +11,24 @@
   padding: 0;
 }
 
+/* scrolling past the end of the results or of an answer doesn't scroll the page */
+.DocSearch-Dropdown {
+  overscroll-behavior: contain;
+}
+
+/* links in Ask AI answers: underlined, and darker than the orange accent, which is under 3:1 on the light background */
+.DocSearch-Markdown-Content a {
+  color: var(--docsearch-primary-dark-color);
+  text-decoration: underline;
+}
+
 @media (max-width:768px) {
   .DocSearch-Modal {
     position: fixed !important;
+  }
+
+  /* as in DocSearch v4: on narrow screens, the button covers the end of the first line of code */
+  .DocSearch-CodeSnippet-CopyButton {
+    display: none;
   }
 }

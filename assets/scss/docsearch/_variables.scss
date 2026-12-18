@@ -8,8 +8,19 @@
   --docsearch-container-background: rgba(101, 108, 133, 0.8);
   --docsearch-logo-color: rgba(84, 104, 255);
 
-  /* modal */
-  --docsearch-modal-width: 560px;
+  /* colors added in DocSearch v5, in our palette rather than Algolia's blue */
+  --docsearch-secondary-text-color: rgb(84, 90, 100);
+  --docsearch-icon-color: rgb(84, 90, 100);
+  --docsearch-subtle-color: rgb(224, 227, 232);
+  --docsearch-background-color: rgb(235, 237, 240);
+  --docsearch-soft-primary-color: rgba(247, 133, 87, 0.12);
+  --docsearch-primary-dark-color: #b54a1c;
+  --docsearch-hit-highlight-color: var(--docsearch-soft-primary-color);
+  --docsearch-chip-background: var(--docsearch-soft-primary-color);
+  --docsearch-code-block-background: rgb(235, 237, 240);
+  --docsearch-popover-arrow-color: rgb(224, 227, 232);
+
+  /* modal: the default width (800px), so that the Ask AI footer fits on one line */
   --docsearch-modal-height: 600px;
   --docsearch-modal-background: rgb(245, 246, 247);
   --docsearch-modal-shadow: inset 1px 1px 0 0 rgba(255, 255, 255, 0.5),
@@ -74,5 +85,19 @@
     0 -4px 8px 0 rgba(0, 0, 0, 0.2);
   --docsearch-logo-color: rgb(255, 255, 255);
   --docsearch-muted-color: rgb(127, 132, 151);
+
+  /* colors added in DocSearch v5: its own dark values key on [data-theme="dark"], which this site doesn't set */
+  --docsearch-secondary-text-color: rgb(173, 181, 189);
+  --docsearch-icon-color: rgb(173, 181, 189);
+  --docsearch-subtle-color: rgb(73, 80, 87);
+  --docsearch-background-color: rgb(58, 63, 69);
+  --docsearch-primary-dark-color: #ffb08f;
+  --docsearch-code-block-background: rgb(26, 29, 32);
+  --docsearch-popover-background: #2f3337;
+  --docsearch-popover-arrow-color: rgb(73, 80, 87);
+  --docsearch-popover-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 4px 8px -2px rgba(0, 0, 0, 0.55);
+  --docsearch-error-color: #ef5350;
+  --docsearch-success-color: rgba(67, 160, 71, 0.2);
+  --docsearch-focus-color: #9ac8ff;
 }
 

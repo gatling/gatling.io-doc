@@ -18,29 +18,25 @@ function debounce(func, wait) {
   };
 }
 
-docsearch({
+const docSearchToggle = document.getElementById("docSearchToggle");
+
+const search = docsearch({
   appId: "{{ .appId }}",
   apiKey: "{{ .apiKey }}",
   container: "#docSearch",
-  debug: false, // Set debug to true if you want to inspect the modal
-  indexName: "{{ .indexName }}",
+  indices: ["{{ .indexName }}"],
   insights: true, // Optional, automatically send insights when user interacts with search results
   transformSearchClient: (searchClient: any) => ({
     ...searchClient,
     search: debounce(searchClient.search, 200)
   }),
+  // Agent Studio agent; its prompt, model and index are set in the Algolia dashboard.
   askAi: {
-    indexName: "{{ .askAi.indexName }}",
-    apiKey: "{{ .askAi.apiKey }}",
-    appId: "{{ .askAi.appId }}",
-    assistantId: "{{ .askAi.assistantId }}",
-  }
+    agentId: "{{ .askAi.agentId }}",
+  },
+  // The modal opens from our button, not DocSearch's hidden one: give the focus back to it.
+  onClose: () => docSearchToggle.focus(),
 });
 
-const onClick = function () {
-  document.getElementsByClassName("DocSearch-Button")[0].click();
-}
-
-const docSearchToggle = document.getElementById("docSearchToggle");
-docSearchToggle.addEventListener("click", () => onClick(), true);
+docSearchToggle.addEventListener("click", () => search.open(), true);
 {{ end }}

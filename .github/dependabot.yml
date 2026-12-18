@@ -17,15 +17,16 @@ updates:
       babel:
         patterns:
           - "@babel/*"
+      # The JS and CSS packages share a version number.
+      docsearch:
+        patterns:
+          - "@docsearch/*"
     ignore:
       # Bumped by hand with each Gatling release, along with the code samples.
       - dependency-name: "@gatling.io/*"
       # Upgrade to v7 is non-trivial, including changing the Sass compiler required (see https://docs.fontawesome.com/upgrade/scss).
       # It's probably better to wait to handle this with the future upgrade of the base theme.
       - dependency-name: "@fortawesome/fontawesome-free"
-        update-types: ["version-update:semver-major"]
-      # Upgrade to v5 requires changes in the Algolia dashboard before the site can use it.
-      - dependency-name: "@docsearch/*"
         update-types: ["version-update:semver-major"]
     schedule:
       interval: "weekly"
