@@ -1,0 +1,55 @@
+// Gatling's values for the variables of Doks and Bootstrap, imported between the two: Bootstrap's own are defaults, and
+// only apply to what is not set here or in variables-overrides.
+
+// Colors
+
+$orange: #f78557;
+$purple: #6161d6;
+$primary: $orange;
+
+$link-hover-color: $primary;
+
+$headings-color: #1f2024;
+
+$db-purple-300: $purple;
+
+// variables-overrides sets these three from $link-color-dark before we change it: they have to follow here
+$link-color-dark: $primary;
+$button-color-dark: $link-color-dark;
+$navbar-dark-hover-color: $link-color-dark;
+$navbar-dark-active-color: $link-color-dark;
+
+// Grid
+
+// Bootstrap's and Doks' `md` is 768px: below 860px, the header does not fit on one line
+$grid-breakpoints: (
+  xs: 0,
+  sm: 576px,
+  md: 860px,
+  lg: 992px,
+  xl: 1200px,
+  xxl: 1400px
+);
+
+@include _assert-ascending($grid-breakpoints, "$grid-breakpoints");
+@include _assert-starts-at-zero($grid-breakpoints, "$grid-breakpoints");
+
+$container-max-widths: (
+  sm: 540px,
+  md: 860px,
+  lg: 960px,
+  xl: 1240px,
+  xxl: 1320px,
+);
+
+@include _assert-ascending($container-max-widths, "$container-max-widths");
+
+// Header
+
+$navbar-nav-link-padding-x: 0;
+$nav-link-padding-x: 0;
+$nav-link-padding-y: 0;
+
+// Badges
+
+$badge-padding-x: 0.35em;

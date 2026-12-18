@@ -1,0 +1,31 @@
+// Black color
+$color-black: #1f2024;
+
+// White color
+$color-white: #fff;
+
+// Gradient
+$color-brand-accent-1: #fd6f7a;
+$color-brand-accent-2: #f861ee;
+$color-brand-accent-3: #4457dd;
+$color-brand-horizontal-gradient: linear-gradient(90deg, $color-brand-accent-1 0%, $color-brand-accent-2 30%, $color-brand-accent-3 80%, $color-brand-accent-3 100%);
+$light-color-brand-horizontal-gradient-10: linear-gradient(90deg, #fff6f4, #fef5fd, #f4f5fc);
+$dark-color-brand-horizontal-gradient-60: linear-gradient(90deg, darken($color-brand-accent-1, 60%), darken($color-brand-accent-2, 60%), darken($color-brand-accent-3, 60%));
+
+:root {
+  // Doks hard-codes its own accent next to the other colors of common/_colors.scss
+  --sl-color-accent: #{$primary};
+  --sl-color-accent-high: #{$link-color-dark};
+
+  --gatling-color-button-primary-background: #{$color-white};
+  --gatling-color-button-primary-background-hover: #{$light-color-brand-horizontal-gradient-10};
+  --gatling-color-button-primary-border: #{$color-brand-horizontal-gradient};
+  --gatling-color-button-primary-prefix-icon: #{$color-brand-accent-1};
+  --gatling-color-button-primary-text: #{$color-black};
+}
+
+:root[data-bs-theme="dark"] {
+  --gatling-color-button-primary-background: #1b1f22;
+  --gatling-color-button-primary-background-hover: #{$dark-color-brand-horizontal-gradient-60};
+  --gatling-color-button-primary-text: #{$color-white};
+}

@@ -1,0 +1,97 @@
+#docSearchToggle {
+  background: linear-gradient(0deg, var(--gatling-color-button-primary-background), var(--gatling-color-button-primary-background)) padding-box, var(--gatling-color-button-primary-border) border-box;
+  border: 1px solid transparent;
+  color: var(--gatling-color-button-primary-text);
+  position: relative;
+  text-decoration: none;
+
+  &:hover {
+    background: var(--gatling-color-button-primary-background-hover) padding-box, var(--gatling-color-button-primary-border) border-box;
+  }
+
+  svg {
+    color: var(--gatling-color-button-primary-prefix-icon);
+  }
+
+  .docsearch-ask-ai {
+    svg {
+      fill: var(--gatling-color-button-primary-prefix-icon);
+    }
+  }
+}
+
+.btn-link:focus-visible {
+  outline: 2px solid currentcolor;
+  outline: -webkit-focus-ring-color auto 1px;
+}
+
+// Doks only shows the copy button on hover, and leaves it on small screens, where it can be pressed but not seen
+.btn-clipboard {
+  &:focus-visible {
+    opacity: 1;
+  }
+
+  @include media-breakpoint-down(md) {
+    display: none;
+  }
+}
+
+// On the background of the code block, as the icon is drawn over the end of a long first line
+.highlight .btn-clipboard {
+  --bs-btn-hover-bg: var(--sl-color-gray-7);
+  --bs-btn-active-bg: var(--sl-color-gray-7);
+
+  background-color: var(--sl-color-gray-7);
+
+  [data-bs-theme="dark"] & {
+    --bs-btn-hover-bg: var(--sl-color-gray-6);
+    --bs-btn-active-bg: var(--sl-color-gray-6);
+
+    background-color: var(--sl-color-gray-6);
+  }
+}
+
+// Doks' copy button is an icon: its label is for screen readers
+.copy-status {
+  @extend .visually-hidden;
+
+  &::after {
+    content: "Copy";
+  }
+}
+
+.btn-orange,
+[data-bs-theme="dark"] body .btn-orange {
+  background-color: #f78557;
+  border-color: #f78557;
+  color: #fff !important;
+}
+
+.btn-orange:hover,
+[data-bs-theme="dark"] body .btn-orange:hover,
+[data-bs-theme="dark"] body .btn-orange:focus {
+  background-color: #cf724c;
+  border-color: #cf724c;
+}
+
+[data-bs-theme="dark"] body .btn-orange:focus {
+  box-shadow: none;
+}
+
+.btn-purple,
+[data-bs-theme="dark"] body .btn-purple {
+  background-color: #6161d6;
+  border-color: #6161d6;
+  color: #fff !important;
+}
+
+.btn-purple:hover,
+[data-bs-theme="dark"] body .btn-purple:hover,
+[data-bs-theme="dark"] body .btn-purple:focus {
+  background-color: #4c4ba9;
+  border-color: #4c4ba9;
+}
+
+[data-bs-theme="dark"] body .btn-purple:focus {
+  box-shadow: none;
+}

@@ -1,10 +1,8 @@
 .mermaid {
-  background: #fafafa;
-  margin: 2rem 0;
-  overflow: auto;
-  padding: 1.25rem 1.5rem;
+  margin: 1.5rem 0;
+  padding: 1.5rem;
 }
 
-[data-bs-theme="dark"] .mermaid {
-  background: $body-overlay-dark;
+.mermaid svg {
+  height: auto;
 }

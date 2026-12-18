@@ -1,0 +1,23 @@
+// Doks only shifts the headings right below `.docs-content`, down to the fourth level: ours can be deeper, in an article
+.docs-content .anchor[id]::before,
+.docs-content h2[id]::before,
+.docs-content h3[id]::before,
+.docs-content h4[id]::before,
+.docs-content h5[id]::before,
+.docs-content h6[id]::before {
+  display: block;
+  height: 6rem;
+  margin-top: -6rem;
+  content: "";
+}
+
+h5:hover a,
+h6:hover a {
+  visibility: visible;
+  text-decoration: none;
+}
+
+.tutorials .content {
+  padding-top: 1rem;
+  padding-bottom: 3rem;
+}

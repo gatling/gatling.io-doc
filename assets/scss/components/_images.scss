@@ -1,15 +1,24 @@
+/*
 figure {
-  margin: 2rem 0;
+  margin: 0 0 1rem;
+  display: inline-block;
+}
 
-  a:hover {
-    text-decoration: none;
-  }
+figure img {
+  margin-bottom: 0.5rem;
+  line-height: 1;
+  max-width: 100%;
+  height: auto;
+}
+
+figure figcaption {
+  margin: 0.25rem 0 0.75rem;
+  font-size:  $font-size-sm;
+  color: #6c757d;
 }
 
 .figure-caption {
-  font-weight: bold;
   margin: 0.25rem 0 0.75rem;
-  text-align: center;
 }
 
 figure.wide {
@@ -51,4 +60,32 @@ figure.wide .figure-caption {
 .img-simple {
   margin-top: 0.375rem;
   margin-bottom: 1.25rem;
+}
+*/
+
+// gatling: no rule on `img[data-sizes="auto"]`, as its full width stretches the images smaller than the column. They also
+// stay inline, as before
+
+.figure {
+  display: block;
+}
+
+.blur-up {
+  filter: blur(5px);
+  transition: filter 400ms;
+}
+
+.blur-up.lazyloaded {
+  filter: unset;
+}
+
+.content .gitpod-mark-monochrome.icon {
+  margin-bottom: 0.125rem;
+  margin-right: 0.5rem;
+}
+
+figcaption {
+  font-size: 1rem;
+  margin-top: 0.5rem;
+  font-style: italic;
 }

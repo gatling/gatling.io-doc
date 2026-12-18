@@ -1,0 +1,37 @@
+.navbar-brand .logo {
+  max-width: 200px;
+  max-height: 25px;
+}
+.navbar-brand .logo.dark-logo {
+  display: block;
+}
+.navbar-brand .logo.light-logo {
+  display: none;
+}
+[data-bs-theme="dark"] .navbar-brand .logo.dark-logo {
+  display: none;
+}
+
+[data-bs-theme="dark"] .navbar-brand .logo.light-logo {
+  display: block;
+}
+
+.navbar .btn-link:hover,
+[data-bs-theme="dark"] body .navbar .btn-link:hover,
+.navbar-light .navbar-nav .nav-link:hover,
+.navbar-light .navbar-nav .nav-link:focus,
+[data-bs-theme="dark"] body .navbar-light .navbar-nav .nav-link:hover,
+[data-bs-theme="dark"] body .navbar-light .navbar-nav .nav-link:focus {
+  color: #aaa;
+}
+
+// The header link to the page being read: bold, in the Gatling Enterprise purple
+.navbar-light .navbar-nav .nav-link[aria-current="page"] {
+  color: #6161d6;
+  font-weight: 700;
+}
+
+// Lightened in dark mode, where the plain purple falls short of a 4.5:1 contrast on the header
+[data-bs-theme="dark"] body .navbar-light .navbar-nav .nav-link[aria-current="page"] {
+  color: color-mix(in srgb, #6161d6, #fff 30%);
+}

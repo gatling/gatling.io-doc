@@ -1,11 +1,11 @@
-// normal badges
+// normal badges: the colors they had before, as Doks gives other ones to the same names
 
 .badge-danger {
-  background-color: var(--bs-danger);
+  background-color: #dc3545;
 }
 
 .badge-info {
-  background-color: var(--bs-info);
+  background-color: #0dcaf0;
 }
 
 .badge-light {
@@ -18,11 +18,11 @@
 }
 
 .badge-success {
-  background-color: var(--bs-success);
+  background-color: #198754;
 }
 
 .badge-warning {
-  background-color: var(--bs-warning);
+  background-color: #ffe000;
 }
 
 // same look as the "New" badge of Gatling Enterprise's navigation
@@ -51,8 +51,10 @@
 
 // overrides
 
+// Centers the badge on the capital letters of the text around it: 0.35 is half their height in Jost, and the badge is
+// 0.75 times the size of that text (0.5 in headings)
 .badge {
-  vertical-align: text-bottom;
+  vertical-align: 0.117em;
 }
 
 h1,
@@ -63,6 +65,6 @@ h5,
 h6 {
   .badge {
     font-size: 0.5em;
-    vertical-align: middle;
+    vertical-align: 0.35em;
   }
 }

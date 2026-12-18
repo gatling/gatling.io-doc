@@ -1,0 +1,52 @@
+.card-list {
+  .card {
+    border-radius: 8px;
+    border: none;
+    box-shadow: 0px 10px 20px #0000001a;
+    flex: 1 1 auto;
+    min-height: 80px;
+    padding: 1rem 1rem;
+
+    &:before {
+      font-family: "Font Awesome 6 Free";
+      content: "\f105";
+      position: absolute;
+      top: 32px;
+      right: 30px;
+      font-weight: 900;
+      font-size: 40px;
+      line-height: 1.5rem;
+      opacity: 0.6;
+    }
+
+    &:hover {
+      box-shadow: 0px 5px 5px #0000001a;
+    }
+
+    .card-body {
+      display: flex;
+      flex-direction: column;
+      padding: 0 1rem;
+      justify-content: space-evenly;
+    }
+  }
+}
+
+[data-bs-theme="dark"] .card-list .card {
+  border: 1px solid $border-dark;
+}
+
+.tutorials.list .card:hover {
+  transform: scale(1.025);
+}
+
+.docs-navigation .card {
+  --bs-card-color: #{$primary};
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tutorials.list .card:hover,
+  .docs-navigation .card:hover {
+    transform: none;
+  }
+}

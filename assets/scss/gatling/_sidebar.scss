@@ -1,0 +1,26 @@
+// Section with its own page: collapse toggle followed by a link to the page
+.docs-link-section {
+  display: flex;
+  align-items: baseline;
+}
+
+.docs-link-toggle {
+  flex-shrink: 0;
+  padding: 0 0.25rem 0 0;
+  border: none;
+  background: none;
+  color: inherit;
+  font-size: $font-size-base;
+  line-height: inherit;
+  cursor: pointer;
+}
+
+.docs-link-chevron.active {
+  color: $primary;
+}
+
+.docs-links li ul li {
+  padding-left: 1rem;
+  margin-top: 0.125rem;
+  padding-top: 0.125rem;
+}

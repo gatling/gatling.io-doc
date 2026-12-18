@@ -7,8 +7,6 @@ enableEmoji: true
 enableGitInfo: true
 enableRobotsTXT: true
 locale: en-US
-pygmentsCodeFences: true
-pygmentsUseClasses: true
 
 # The Shortcodes and Elements pages are for contributors: served locally, never published
 cascade:
@@ -48,8 +46,8 @@ markup:
     lineNoStart: 1
     lineNumbersInTable: false
     lineNos: false
-    noClasses: true
-    style: monokailight
+    # The colors are in assets/scss/common/_syntax.scss
+    noClasses: false
     tabWidth: 2
 
 menus:

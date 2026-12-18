@@ -1,0 +1,13 @@
+// The captions of the Private Locations diagrams are pulled up by 2.5em
+figure {
+  margin: 2rem 0 2.5rem;
+}
+
+figure a:hover {
+  text-decoration: none;
+}
+
+.figure-caption {
+  font-weight: bold;
+  text-align: center;
+}

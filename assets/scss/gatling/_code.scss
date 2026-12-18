@@ -1,0 +1,28 @@
+pre {
+  tab-size: 4;
+}
+
+// Doks gives every `code` the box of inline code: the ones of code blocks have the box of their `pre`
+pre code,
+.alert pre code,
+[data-bs-theme="dark"] pre code,
+[data-bs-theme="dark"] .alert pre code {
+  margin: 0;
+  padding: 0;
+  background: none;
+}
+
+// In a list item, the text right above a code block has no margin of its own
+.docs-content li > .highlight {
+  margin-top: 1rem;
+}
+
+// Our commands have no prompt, so they get the color of program output, which is too pale to read
+.chroma .language-console .go {
+  color: inherit;
+}
+
+// Doks leaves the light mode color of built-in names in dark mode, where it is too dark to read
+[data-bs-theme="dark"] .chroma .nb {
+  color: inherit;
+}

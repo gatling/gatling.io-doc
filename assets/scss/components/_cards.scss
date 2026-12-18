@@ -1,50 +1,91 @@
-.card-list {
-  .card {
-    border-radius: 8px;
-    border: none;
-    box-shadow: 0px 10px 20px #0000001a;
-    flex: 1 1 auto;
-    min-height: 80px;
-    padding: 1rem 1rem;
+// Card shortcode
+.card-icon {
+  padding: 0.2em;
+  border-radius: 0.25rem;
+}
 
-    &:before:after {
-      color: #6161d6;
-      opacity: 1;
-    }
+.icon-yellow {
+  border: 1px solid var(--sl-color-orange);
+  background-color: var(--sl-color-orange-high);
+}
 
-    &:before {
-      font-family: "Font Awesome 6 Free";
-      content: "\f105";
-      position: absolute;
-      top: 32px;
-      right: 30px;
-      font-weight: 900;
-      font-size: 40px;
-      opacity: 0.6;
-    }
+.icon-purple {
+  border: 1px solid var(--sl-color-purple);
+  background-color: var(--sl-color-purple-high);
+}
 
-    &:hover {
-      box-shadow: 0px 5px 5px #0000001a;
-    }
+.icon-green {
+  border: 1px solid var(--sl-color-green);
+  background-color: var(--sl-color-green-high);
+}
 
-    .card-body {
-      display: flex;
-      flex-direction: column;
-      padding: 0 1rem;
-      justify-content: space-evenly;
-    }
+.icon-red {
+  border: 1px solid var(--sl-color-red);
+  background-color: var(--sl-color-red-high);
+}
+
+.icon-blue {
+  border: 1px solid var(--sl-color-blue);
+  background-color: var(--sl-color-blue-high);
+}
+
+.card-nav .card-box svg {
+  stroke: $db-bluishCyan-100;
+}
+
+@include color-mode(dark) {
+  .icon-yellow {
+    border: 1px solid var(--sl-color-orange);
+    background-color: var(--sl-color-orange-low);
+  }
+
+  .icon-purple {
+    border: 1px solid var(--sl-color-purple);
+    background-color: var(--sl-color-purple-low);
+  }
+
+  .icon-green {
+    border: 1px solid var(--sl-color-green);
+    background-color: var(--sl-color-green-low);
+  }
+
+  .icon-red {
+    border: 1px solid var(--sl-color-red);
+    background-color: var(--sl-color-red-low);
+  }
+
+  .icon-blue {
+    border: 1px solid var(--sl-color-blue);
+    background-color: var(--sl-color-blue-low);
+  }
+
+  .card-nav .card-box svg {
+    stroke: $white;
   }
 }
 
-.card {
-  --bs-card-color: $gray-700;
+.card-nav .card-box {
+  border-radius: 0;
+  padding: 0.75rem;
 }
 
-[data-bs-theme="dark"] .card {
-  --bs-card-color: #aaa;
+.docs-content .card-text ul,
+.docs-content .card-text ol {
+  margin-bottom: 0;
 }
 
-.docs-navigation .card,
-[data-bs-theme="dark"] .docs-navigation .card {
-  --bs-card-color: #f78557;
+.card-nav .card-box:hover {
+  border: 1px solid $card-border-color;
+  background-color: transparent;
+}
+
+@include color-mode(dark) {
+  .card-nav .card-box {
+    border: 1px solid hsl(224deg, 10%, 23%);
+  }
+
+  .card-nav .card-box:hover {
+    border: 1px solid hsl(224deg, 10%, 23%);
+    background-color: transparent;
+  }
 }

@@ -1,0 +1,111 @@
+.alert {
+  margin: 25px 0;
+  padding: 1.5rem 1rem 1.5rem 1.5rem;
+
+  a {
+    color: inherit;
+    font-weight: 700;
+
+    &:hover {
+      color: $primary;
+    }
+  }
+
+  // Same as outside alerts: Doks gives them a beige box
+  code {
+    background-color: var(--sl-color-gray-6);
+    color: inherit;
+    padding: 0.125rem 0.375rem;
+
+    [data-bs-theme="dark"] & {
+      background-color: var(--sl-color-gray-5);
+    }
+  }
+}
+
+.alert-danger,
+.alert-info,
+.alert-tip,
+.alert-warning,
+.alert-enterprise {
+  color: inherit;
+}
+
+.alert-danger::before,
+.alert-enterprise::before,
+.alert-info::before,
+.alert-tip::before,
+.alert-warning::before {
+  background-size: 15%;
+  background-position: 50% 50%;
+  background-repeat: no-repeat;
+  border-radius: 50%;
+  color: inherit;
+  content: "";
+  left: -0.85rem;
+  position: absolute;
+  padding: 0.75rem;
+  top: 1.5rem;
+  z-index: 3;
+}
+
+.alert-danger {
+  background-color: #f15b4f1a;
+  border-left: 0.3em solid #f15b4f;
+}
+
+.alert-danger::before {
+  background-color: #f15b4f;
+  background-image: url($baseUrl + "/images/alerts/fire-solid.svg");
+  background-size: 45%;
+}
+
+.alert-info {
+  background-color: #4a9fe51a;
+  border-left: 0.3em solid #4a9fe5;
+}
+
+.code-toggle-nav .tab-button.info.active {
+  background-color: #4a9fe51a;
+}
+
+.alert-info::before {
+  background-color: #4a9fe5;
+  background-image: url($baseUrl + "/images/alerts/info-solid.svg");
+}
+
+.alert-tip {
+  background-color: #34d0861a;
+  border-left: 0.3em solid #34d086;
+}
+
+.alert-tip::before {
+  background-color: #34d086;
+  background-image: url($baseUrl + "/images/alerts/lightbulb-regular.svg");
+  background-size: 45%;
+}
+
+.alert-warning {
+  background-color: #ffc9191a;
+  border-left: 0.3em solid #ffc919;
+}
+
+.code-toggle-nav .tab-button.warning.active {
+  background-color: #ffc9191a;
+}
+
+.alert-warning::before {
+  background-color: #ffc919;
+  background-image: url($baseUrl + "/images/alerts/exclamation-solid.svg");
+}
+
+.alert-enterprise {
+  background-color: #6161d61a;
+  border-left: 0.3em solid #6161d6;
+}
+
+.alert-enterprise::before {
+  background-color: #6161d6;
+  background-image:url($baseUrl + "/images/alerts/gatling-ent-logo.svg");
+  background-size: 85%;
+}

@@ -1,102 +1,175 @@
 .alert {
   font-family: $font-family-monospace;
-  font-size: 0.875rem;
-  margin: 25px 0;
-  padding: 1.5rem 1rem 1.5rem 1.5rem;
-
-  a {
-    color: inherit;
-    font-weight: 700;
-  }
-
-  .alert-link {
-    text-decoration: underline;
-  }
+  font-size: $font-size-sm;
 }
 
-.alert-danger,
-.alert-info,
-.alert-tip,
-.alert-warning,
-.alert-enterprise {
-  color: inherit;
+.alert-icon {
+  margin-right: 0.75rem;
 }
 
-.alert-danger::before,
-.alert-enterprise::before,
-.alert-info::before,
-.alert-tip::before,
-.alert-warning::before {
-  background-size: 15%;
-  background-position: 50% 50%;
-  background-repeat: no-repeat;
-  border-radius: 50%;
-  color: inherit;
-  content: "";
-  left: -0.85rem;
-  position: absolute;
-  padding: 0.75rem;
-  top: 1.5rem;
-  z-index: 3;
+.docs main .alert {
+  margin: 2rem -1.5rem;
 }
 
-.alert-danger {
-  background-color: #f15b4f1a;
-  border-left: 0.3em solid #f15b4f;
+.alert .alert-link {
+  text-decoration: underline;
 }
 
-.alert-danger::before {
-  background-color: #f15b4f;
-  background-image: url($baseUrl + "/images/alerts/fire-solid.svg");
-  background-size: 45%;
+.alert-doks {
+  background: $db-khaki-100;
+  color: $db-bluishCyan-100;
+}
+
+/*
+.alert-light {
+  color: #215888;
+  background: linear-gradient(-45deg, rgb(212, 245, 255), rgb(234, 250, 255), rgb(234, 250, 255), #d3f6ef);
+}
+
+.alert-light .alert-link {
+  color: #215888;
+}
+*/
+
+.alert-white {
+  background-color: rgba(255, 255, 255, 0.95);
+}
+
+.alert-primary {
+  color: $white;
+  background-color: $primary;
+}
+
+.alert a {
+  text-decoration: underline;
+}
+
+.alert-primary .alert-link {
+  color: $white;
+}
+
+/*
+.alert-primary {
+  color: #084298;
+  background-color: #cfe2ff;
+  border-color: #b6d4fe;
+}
+
+.alert-primary .alert-link {
+  color: #06357a;
+}
+*/
+
+.alert-secondary {
+  color: #41464b;
+  background-color: #e2e3e5;
+  border-color: #d3d6d8;
+}
+
+.alert-secondary .alert-link {
+  color: #34383c;
+}
+
+.alert-success {
+  color: #0f5132;
+  background-color: #d1e7dd;
+  border-color: #badbcc;
+}
+
+.alert-success .alert-link {
+  color: #0c4128;
 }
 
 .alert-info {
-  background-color: #4a9fe51a;
-  border-left: 0.3em solid #4a9fe5;
+  color: #055160;
+  background-color: #cff4fc;
+  border-color: #b6effb;
 }
 
-.code-toggle-nav .tab-button.info.active {
-  background-color: #4a9fe51a;
-}
-
-.alert-info::before {
-  background-color: #4a9fe5;
-  background-image: url($baseUrl + "/images/alerts/info-solid.svg");
-}
-
-.alert-tip {
-  background-color: #34d0861a;
-  border-left: 0.3em solid #34d086;
-}
-
-.alert-tip::before {
-  background-color: #34d086;
-  background-image: url($baseUrl + "/images/alerts/lightbulb-regular.svg");
-  background-size: 45%;
+.alert-info .alert-link {
+  color: #04414d;
 }
 
 .alert-warning {
-  background-color: #ffc9191a;
-  border-left: 0.3em solid #ffc919;
+  color: #664d03;
+  background-color: #fff3cd;
+  border-color: #ffecb5;
 }
 
-.code-toggle-nav .tab-button.warning.active {
-  background-color: #ffc9191a;
+.alert-warning .alert-link {
+  color: #523e02;
 }
 
-.alert-warning::before {
-  background-color: #ffc919;
-  background-image: url($baseUrl + "/images/alerts/exclamation-solid.svg");
+.alert-danger {
+  color: #842029;
+  background-color: #f8d7da;
+  border-color: #f5c2c7;
 }
 
-.alert-enterprise {
-  background-color: #6161d61a;
-  border-left: 0.3em solid #6161d6;
+.alert-danger .alert-link {
+  color: #6a1a21;
 }
 
-.alert-enterprise::before {
-  background-color: #6161d6;
-  background-image:url($baseUrl + "/images/alerts/gatling-ent-logo.svg");
-  background-size: 85%;
+.alert-light {
+  color: #636464;
+  background-color: #fefefe;
+  border-color: #fdfdfe;
+}
+
+.alert-light .alert-link {
+  color: #4f5050;
+}
+
+.alert-dark {
+  color: #141619;
+  background-color: #d3d3d4;
+  border-color: #bcbebf;
+}
+
+.alert-dark .alert-link {
+  color: #101214;
+}
+
+.alert .alert-link:hover,
+.alert .alert-link:focus {
+  text-decoration: none;
+}
+
+.alert-text {
+  margin-right: -3rem;
+  font-size: $font-size-base;
+}
+
+.alert-dismissible .btn-close {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  right: 1rem;
+  z-index: 2;
+  padding: 0.5rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' class='feather feather-x'%3E%3Cline x1='18' y1='6' x2='6' y2='18'%3E%3C/line%3E%3Cline x1='6' y1='6' x2='18' y2='18'%3E%3C/line%3E%3C/svg%3E");
+  background-size: 1.5rem;
+  filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+.btn-close:focus,
+.btn-close:active {
+  outline: none;
+  box-shadow: none;
+}
+
+@include media-breakpoint-up(md) {
+  .alert-dismissible .btn-close {
+    background-size: 1.5rem;
+  }
+}
+
+[data-global-alert="closed"] #announcement {
+  display: none;
+}
+
+.alert code {
+  background: darken($db-khaki-100, 5%);
+  color: $db-bluishCyan-100;
+  padding: 0.25rem 0.5rem;
 }
