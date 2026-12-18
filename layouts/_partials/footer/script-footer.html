@@ -17,12 +17,13 @@
   {{ $resource := $template | resources.ExecuteAsTemplate "main.js" $context | babel -}}
   {{ $resources = $resources | append $resource -}}
 {{ end -}}
-{{ $main := $resources | resources.Concat "main.js" | js.Build -}}
+{{- /* Minified by esbuild, not by Hugo's minify: on DocSearch v5, the latter breaks the search modal, which opens a second time on typing when an Ask AI conversation is saved */ -}}
+{{ $main := $resources | resources.Concat "main.js" | js.Build (dict "minify" (not hugo.IsDevelopment)) -}}
 
 {{ if eq (hugo.Environment) "development" -}}
   <script src="{{ $main.Permalink }}" defer></script>
 {{ else -}}
-  {{ $main := $main | minify | fingerprint "sha512" -}}
+  {{ $main := $main | fingerprint "sha512" -}}
   <script src="{{ $main.Permalink }}" integrity="{{ $main.Data.Integrity }}" crossorigin="anonymous" defer></script>
 {{ end -}}
 
