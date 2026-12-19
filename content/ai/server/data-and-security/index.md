@@ -30,10 +30,10 @@ The server never forwards a user's token to another service.
 
 Under endpoint completion, the default, the server sends your model endpoint one request per code snippet to port,
 one per repair of a snippet that doesn't compile, and one for a ported body that the [guardian](#understand-the-guardian)
-refuses for a model's slip, such as an API outside the porting rules. It asks once more for a snippet whose answer it can't use: an
-answer it can't read, with no body, or with a body it refuses. A request that times out, can't connect, or gets an HTTP
-408, 429, or 5xx status is sent again, up to `GATLING_MODEL_ENDPOINT_MAX_RETRIES` times, 2 by default. A request
-holds:
+refuses for a model's slip, such as an API outside the porting rules. It asks once more for a snippet whose answer it
+can't use: an answer it can't read, with no body, or with a body that wouldn't stay inside its method. A request that
+times out, can't connect, or gets an HTTP 408, 429, or 5xx status is sent again, up to
+`GATLING_MODEL_ENDPOINT_MAX_RETRIES` times, 2 by default. A request holds:
 
 - the snippet's code, its language, the element it comes from, and the element's path in the plan;
 - the session and global variables the snippet can read, and the signature of the Java method to write;
@@ -110,7 +110,11 @@ A test plan is untrusted input: its text could address an AI model, or hide char
 something else than a port. The guardian screens the plan text of every code snippet before any model reads it, and
 every ported body before the server puts it in the project:
 
-- A ported body the guardian refuses keeps its stub, at every level.
+- A ported body the guardian refuses for a model's slip, such as an API outside the porting rules or a host the plan
+  doesn't name, goes back to the model once with what the guardian found, unless you set
+  `GATLING_CONVERSION_GUARDIAN_REPAIR=false`.
+- A body the guardian refuses again, or one that reaches a capability such as a process, files, the network, or
+  reflection, keeps its stub, at every level.
 - At the `standard` level, the default, a flagged snippet is still ported, and the conversion's result and
   `README.md` name it.
 - At the `strict` level, a flagged snippet keeps its stub, and no model is asked to port it.
