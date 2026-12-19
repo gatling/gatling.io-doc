@@ -11,7 +11,7 @@ Gatling AI Server is one container that listens on port 8080, over plain HTTP by
 reach it through an ingress controller or a load balancer that terminates TLS, or over HTTPS from the server itself
 when you
 [give it a certificate]({{< ref "/ai/server/configuration/conversions-and-limits#serve-https-from-the-server" >}}).
-It calls two services over HTTPS.
+It calls two services over HTTPS, and a third, Amplitude, for its usage analytics, unless you turn them off.
 
 ## Meet the requirements
 
@@ -25,6 +25,7 @@ Make sure your infrastructure meets the following requirements:
 | Allow outbound HTTPS to `auth.gatling.io`. | The server reads the discovery document and the public keys (JWKS) of Gatling's sign-in service to validate each request's token. |
 | Allow outbound HTTPS to `api.gatling.io`. | It's the Gatling Enterprise API, which upcoming releases of the server call. The current release doesn't call it yet: allowing it now saves a firewall change when you upgrade. |
 | Allow outbound HTTPS to your model endpoint. | The server sends the code snippets to port to it, for example `api.anthropic.com`. |
+| Allow outbound HTTPS to `api.eu.amplitude.com`, or turn usage analytics off. | The published image sends [usage analytics]({{< ref "/ai/server/data-and-security#understand-what-goes-to-gatlings-usage-analytics" >}}) to Gatling through Amplitude's EU endpoint, on port 443. A blocked destination never slows or fails a request: the server logs it once, at the INFO level. Set <code>GATLING_<wbr>ANALYTICS_<wbr>ENABLED=<wbr>false</code> to turn usage analytics off. Behind a proxy, add `-Dhttps.proxyHost=<host>` and `-Dhttps.proxyPort=<port>` to `JDK_JAVA_OPTIONS`, keeping the options the image sets there: the server doesn't read `HTTPS_PROXY`. |
 | Terminate TLS in front of the server, or give the server a certificate. | By default, the server serves plain HTTP: put an ingress controller or a load balancer in front of it, with a certificate for the hostname your users reach. Or [give the server a PKCS#12 key store]({{< ref "/ai/server/configuration/conversions-and-limits#serve-https-from-the-server" >}}), and it serves HTTPS itself on port 8080. |
 | Set `GATLING_SERVER_PUBLIC_BASE_URL` to the URL users reach. | The server builds the upload and download URLs and its OAuth protected resource metadata from it. It must be the HTTPS URL your users reach, served by your ingress or load balancer or by the server itself, not the container's address. |
 
@@ -69,8 +70,9 @@ canceled. For longer conversions, use the Helm chart on AKS.
 
 Your users' browsers open Gatling's sign-in page on `auth.gatling.io` when their AI assistant connects for the first
 time. Their AI assistants then call the server through your ingress or load balancer, or directly when the server
-serves HTTPS itself. The current release of the server doesn't call Gatling Enterprise, and the server needs no
-inbound connection from Gatling.
+serves HTTPS itself. Unless you turn usage analytics off, the server posts its usage events to Amplitude's EU endpoint.
+The current release of the server doesn't call Gatling Enterprise, and the server needs no inbound connection from
+Gatling.
 
 ## Next steps
 
