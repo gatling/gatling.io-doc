@@ -1,21 +1,21 @@
 ---
-title: Convert a JMeter test plan with Gatling AI Server
+title: Convert a test with Gatling AI Server
 menutitle: Convert
-seotitle: Convert a JMeter test plan to a Gatling Java project from your AI assistant
-description: Ask your AI assistant to convert a JMeter test plan with Gatling AI Server, then build and run the Gatling project you download.
-lead: Hand a JMeter test plan to your AI assistant and get back a Gatling Java project the server checked by compiling it.
+seotitle: Convert a JMeter, LoadRunner, or NeoLoad test to a Gatling Java project from your AI assistant
+description: Ask your AI assistant to convert a JMeter test plan, a LoadRunner script, or a NeoLoad project with Gatling AI Server, then build and run the Gatling project you download.
+lead: Hand a JMeter test plan, a LoadRunner script, or a NeoLoad project to your AI assistant and get back a Gatling Java project the server checked by compiling it.
 date: 2026-11-13T00:00:00+00:00
 ---
 
-Once your AI assistant is [connected to Gatling AI Server]({{< ref "/ai/server/connect" >}}), you convert a plan by
+Once your AI assistant is [connected to Gatling AI Server]({{< ref "/ai/server/connect" >}}), you convert a test by
 asking for it in plain language.
 
 ## Ask for a conversion
 
-Ask your assistant to convert a `.jmx` file, a folder, or a zip. For example, the repository of the
-[Helm chart](https://github.com/gatling/helm-gatling-ai-server) and of each
-[Terraform module]({{< ref "/ai/server/installation/terraform" >}}) holds a sample plan, `samples/EcommApp.zip`. From
-a clone of the one your operator installed from, ask:
+Ask your assistant to convert a JMeter `.jmx` file, a LoadRunner script, a NeoLoad project, a folder, or a zip. For
+example, the repository of the [Helm chart](https://github.com/gatling/helm-gatling-ai-server) and of each
+[Terraform module]({{< ref "/ai/server/installation/terraform" >}}) holds a sample JMeter plan,
+`samples/EcommApp.zip`. From a clone of the one your operator installed from, ask:
 
 ```text
 Convert samples/EcommApp.zip to a Gatling simulation.
@@ -26,6 +26,10 @@ The sample holds the JMeter plan of an e-commerce site and the two CSV files it 
 The assistant uploads the plan to the server, starts the conversion, and returns a summary with a link to download
 the Gatling project.
 
+A LoadRunner VuGen Web script converts the same way, from a zip of its folder or a single `Action.c`, and so does a
+NeoLoad project, from a zip of its folder, a `config.zip`, or an as-code YAML file. The assistant picks the conversion
+tool of the format, as [MCP tools]({{< ref "/ai/server/tools#convert-a-plan" >}}) describes.
+
 You don't have to zip anything yourself. To convert several plans at once, or a plan with the files it reads, such as
 CSV data files or scripts, point the assistant at the files or at their folder:
 
@@ -34,7 +38,8 @@ Convert every .jmx file in tests/ to Gatling simulations.
 ```
 
 The assistant zips the files, keeping their relative paths, uploads the zip once, and converts each plan from it, with
-one project per plan. By default, a zip holds at most 256 entries and an upload is at most 10 MiB.
+one project per plan. By default, an upload is at most 10 MiB, and a zip holds at most 256 entries, or 16,384 for a
+NeoLoad project.
 
 {{< alert info >}}
 When the server refuses a plan, it tells the assistant to show you the refusal, and not to change the plan or convert
@@ -60,10 +65,26 @@ Either zip holds a `README.md` that says what the conversion did. With the simul
 and none of the files the simulation reads: the `README.md` lists the files the simulation needs, and says where to put
 the simulation in your project.
 
+## Ask for the source tool's behavior
+
+By default, the server writes the simulation the way a Gatling user would, even where it then behaves differently from
+the source tool: for example, a new virtual user for each iteration rather than a loop. The project's `README.md` lists
+each such place, with the id that restores the source tool's behavior there.
+
+To get the source tool's behavior, ask for it, for example "convert it with parity", or name the ids from the
+`README.md`. The assistant passes the `fidelity` argument to the conversion:
+
+- `idiomatic`, the default: the code a Gatling user writes.
+- `parity`: code that behaves as the source tool does, at every such place.
+- `parity=<id>,<id>`: that code only at the places those ids name.
+
+Your operator can change the default.
+
 ## Choose who ports the code snippets
 
-The converter translates the plan's elements without a model. The code snippets it can't translate, such as JSR223 or
-BeanShell scripts, are ported to Java by a [model]({{< ref "/ai/server/introduction" >}}), in one of two ways:
+The converter translates the plan's elements without a model. The code snippets it can't translate, such as JMeter's
+JSR223 or BeanShell scripts, LoadRunner's C code, or NeoLoad's JavaScript, are ported to Java by a
+[model]({{< ref "/ai/server/introduction" >}}), in one of two ways:
 
 - **Endpoint (default)**
 
