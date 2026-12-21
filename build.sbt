@@ -11,7 +11,7 @@ private val gatlingMqttVersion = "3.17.0"
 private val gatlingGraphqlVersion = "3.17.0"
 private val gatlingJdbcVersion = "3.17.0"
 private val gatlingKafkaVersion = "3.17.0"
-private val awsSdkVersion = "2.60.4"
+private val awsSdkVersion = "2.61.4"
 // Must match the Oracle GraalVM JDK used to build the checks WebAssembly module (GraalVM Community lacks the WebAssembly backend)
 private val graalVmVersion = "25.6.5.1"
 
