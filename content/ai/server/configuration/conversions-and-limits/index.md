@@ -28,11 +28,23 @@ The following settings control what a conversion may do. Three terms come up:
 | `GATLING_CONVERSION_COMPLETION_MODES` | `endpoint,caller` | The completion modes a conversion may ask for, separated by commas: `endpoint`, `caller`, or both. Leaving `endpoint` out keeps every snippet away from the model endpoint. |
 | `GATLING_CONVERSION_ELICITATION_MODES` | `ask,never` | Whether a conversion may ask the user questions (`ask`), about its partially ported snippets and its JDBC and TCP requests, or not (`never`). A call that names neither runs as `never` when the server allows it, and as `ask` otherwise. |
 | `GATLING_GUARDIAN_STRICTNESS` | `standard` | How strictly the guardian screens the plan and every ported body: `standard` or `strict`. A conversion can raise the level, never lower it. |
+| `GATLING_CONVERSION_GUARDIAN_REPAIR` | `true` | Whether a ported body the guardian refuses for a model's slip, such as an API outside the porting rules or a host the plan doesn't name, goes back to the model once, with what the guardian found. With `false`, a refused body keeps its stub at once, with no second model call. A body that reaches a process, files, the network, or reflection keeps its stub either way. |
 | `GATLING_CONVERSION_REPAIR_ATTEMPTS` | `3` | How many times the snippets that don't compile are sent back to the model. |
 
 What a conversion's download holds is not a server setting: the AI assistant asks for the whole project (`project`) or
 the simulation file alone (`simulation_file_only`) with each conversion, as
-[Convert a plan]({{< ref "/ai/server/convert#download-the-project" >}}) describes.
+[Convert a test]({{< ref "/ai/server/convert#download-the-project" >}}) describes.
+
+## Choose the form of the simulation
+
+The following settings choose how every conversion writes its simulation. The AI assistant can name another value
+for one conversion, with the `fidelity` and `simulation_package` arguments of the
+[conversion tools]({{< ref "/ai/server/tools#convert-a-plan" >}}).
+
+| **Environment variable** | **Default** | **What it does** |
+| --- | --- | --- |
+| `GATLING_CONVERTER_FIDELITY` | `idiomatic` | What the simulation does where idiomatic Gatling behaves differently from the source tool. `idiomatic` writes the code a Gatling user writes, and names each such place in an INFO line of the conversion's report. `parity` writes code that behaves as the source tool does, at every such place. `parity=<id>,<id>` does so only at the places those INFO lines name, which the project's `README.md` lists. |
+| `GATLING_CONVERTER_SIMULATION_PACKAGE` | `converted` | The Java package every conversion writes its simulation in, with the helper classes it calls, which the project holds as sources beside it. The value is a Java package name of at most 128 characters. The server doesn't start with `java`, `io.gatling`, a package under either, or a package of the Java platform, such as `javax.crypto`. |
 
 ## Set the time limits of a conversion
 
@@ -44,15 +56,17 @@ The following settings bound how long a conversion takes, and how long its downl
 | `GATLING_CONVERSION_ANSWER_TIMEOUT` | `PT30M` | How long a conversion waits for the user's or the AI assistant's answer. |
 | `GATLING_CONVERSION_DOWNLOAD_TTL` | `PT15M` | How long a conversion's one-time download URL is valid. |
 
-## Configure the JMeter converter and the compilation
+## Configure the converters and the compilation
 
-The server checks every generated simulation by compiling it. The following settings tune how it reads a JMeter
-upload, and how it compiles:
+The server checks every generated simulation by compiling it. The following settings tune how it reads an upload,
+and how it compiles:
 
 | **Environment variable** | **Default** | **What it does** |
 | --- | --- | --- |
 | `GATLING_CONVERTER_JMETER_DEFAULT_SCRIPT_LANGUAGE` | `groovy` | The language of a JSR223 element that names none: `groovy`, `beanshell`, `javascript`, `jexl`, or `java`. |
-| `GATLING_CONVERTER_JMETER_MAX_ENTRIES` | `256` | The most entries, folders included, an uploaded zip may hold. |
+| `GATLING_CONVERTER_JMETER_MAX_ENTRIES` | `256` | The most entries, folders included, an uploaded JMeter zip may hold. |
+| `GATLING_CONVERTER_LOADRUNNER_MAX_ENTRIES` | `256` | The most entries, folders included, an uploaded LoadRunner zip may hold. |
+| `GATLING_CONVERTER_NEOLOAD_MAX_ENTRIES` | `16384` | The most entries, folders included, an uploaded NeoLoad zip may hold, the entries of its `config.zip` included. A NeoLoad project stored in `team/` holds one file per element. |
 | `GATLING_VALIDATION_RELEASE` | `21` | The Java release the generated simulations are compiled for, from 21 to 25. |
 | `GATLING_VALIDATION_MAX_CONCURRENT` | `4` | The most compilations at once. |
 

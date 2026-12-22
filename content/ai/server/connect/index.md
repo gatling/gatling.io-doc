@@ -109,4 +109,4 @@ tool call timeout, set it above 10 minutes.
 
 ## Next steps
 
-- [Convert a JMeter test plan]({{< ref "/ai/server/convert" >}}).
+- [Convert a test]({{< ref "/ai/server/convert" >}}).

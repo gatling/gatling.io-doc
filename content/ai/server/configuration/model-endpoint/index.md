@@ -29,6 +29,18 @@ settings tune the requests to the model endpoint:
 | `GATLING_MODEL_ENDPOINT_MAX_RETRIES` | `2` | How many times a failed request is retried, from 0 to 10. A request fails on an HTTP 408, 429, or 5xx answer, a timeout, or a connection failure. |
 | `GATLING_MODEL_ENDPOINT_RETRY_BACKOFF` | `PT1S` | The longest wait before the first retry. It doubles on each retry, up to 60 seconds. |
 
+## Attribute model calls to your users
+
+Your provider or your AI gateway can count the model calls per user when each request carries an id of the user who
+started the conversion. The id is the lowercase hexadecimal SHA-256 hash of the user's subject, the `sub` claim of
+their token, unsalted, 64 characters long: the server never sends the subject itself. The startup check of the model
+endpoint carries no id. Both settings are off unless you set them, and you can set both:
+
+| **Environment variable** | **Default** | **What it does** |
+| --- | --- | --- |
+| <code>GATLING_<wbr>MODEL_<wbr>ENDPOINT_<wbr>USER_<wbr>ATTRIBUTION_<wbr>BODY_<wbr>FIELD_<wbr>KEY</code> | None | The member of each request's JSON body that carries the id, as a dotted path whose missing objects the server creates: `safety_identifier` for OpenAI, `user` for OpenRouter, LiteLLM, or Azure OpenAI, or `metadata.user_id`. A provider that refuses unknown members, such as Mistral's API, which answers 422, needs the header instead. The server refuses to start when the path's first name is one it writes itself (`model`, `messages`, `max_tokens`, `max_completion_tokens`, `temperature`), or when one of its names is empty or has spaces around it. |
+| <code>GATLING_<wbr>MODEL_<wbr>ENDPOINT_<wbr>USER_<wbr>ATTRIBUTION_<wbr>HEADER_<wbr>KEY</code> | None | The request header that carries the id, such as `X-End-User-Id` or your AI gateway's own, like `Helicone-User-Id`. The server refuses to start when it names a header that the server or the HTTP layer sets, or one that carries credentials or tracing, such as `Authorization`, `api-key`, `x-api-key`, `Cookie`, `Host`, `Content-Type`, or `traceparent`, or when it isn't a valid header name. |
+
 ## Tune each model request
 
 The following settings shape each request that ports a snippet:
@@ -60,10 +72,10 @@ conversions spend in two ways: a quota for the whole server per window of time, 
 | `GATLING_WORKFLOW_MODEL_TOKEN_QUOTA` | `20000000` | The model tokens, prompt and answer, the server may spend per quota window. Every user shares it. Once it's spent, model calls fail until the next window. The quota must be at least 1: there's no unlimited value. To lift the cap, set a high number. The count starts over with each new pod, task, revision or instance. |
 | `GATLING_WORKFLOW_MODEL_TOKEN_QUOTA_PERIOD` | `P1D` | The length of the quota window, in whole seconds, at least one. Windows are fixed: `P1D` starts a new one at midnight UTC. |
 | `GATLING_CONVERSION_TOKENS_PER_FILE` | `1200000` | The model tokens one uploaded file may spend, before its snippets add theirs. |
-| `GATLING_CONVERSION_TOKENS_PER_SNIPPET` | `280000` | The model tokens each snippet adds to its file's bound. |
+| `GATLING_CONVERSION_TOKENS_PER_SNIPPET` | `500000` | The model tokens each snippet adds to its file's bound. |
 
 A file's bound is `GATLING_CONVERSION_TOKENS_PER_FILE`, plus `GATLING_CONVERSION_TOKENS_PER_SNIPPET` for each snippet
-the converter couldn't translate. With the defaults, a file of five snippets may spend 2,600,000 tokens. Past its
+the converter couldn't translate. With the defaults, a file of five snippets may spend 3,700,000 tokens. Past its
 bound, a file's remaining snippets aren't ported: they keep their stubs.
 
 ## Limit the model's share of a file
